@@ -1160,7 +1160,15 @@ const D6 = `7502|0|279|100826|d|4|1|Sejam realizados estudos técnicos para a im
 7699|0|428|231126|d|768|1|Campanha de busca ativa e cadastramento de moradores que não concluíram o ensino médio, para incentivar o ingresso na EJA…
 7700|0|429|231126|o|16|1|Identificar e sinalizar os pontos turísticos do município, com placas de sinalização turística marrons nas principais entradas da cidade…
 7701|0|430|231126|e|5122|1|Estudo de viabilidade para implantação do Centro Municipal de Calistenia e treinamento ao ar livre…
-7702|0|431|231126|i|1024|1|Adequação das faixas de pedestres sem acessibilidade, com construção de rampas de acesso…`;
+7702|0|431|231126|i|1024|1|Adequação das faixas de pedestres sem acessibilidade, com construção de rampas de acesso…
+7705|0|432|301126|a|4|1|Programa Municipal de abordagem social às pessoas em situação de rua (busca ativa, acolhimento e encaminhamento)…
+7706|0|433|301126|d|515|1|Verificação diária da frequência nas escolas municipais, com aviso aos pais na primeira falta não justificada…
+7707|0|434|301126|g|515|1|Policiamento preventivo diário no Hospital Municipal, pelo Programa Atividade Delegada (Governo de MT e PM)…
+7708|0|435|301126|s|640|1|Parte da devolução do duodécimo da Câmara para a saúde da mulher: mutirões de cirurgias eletivas e mamografias…
+7709|0|436|301126|o|515|1|À Mesa Diretora, canal digital de participação popular no portal da Câmara para sugestões e demandas…
+7710|0|437|301126|i|32|1|Rebaixamento da calçada junto à faixa de pedestre em frente à Secretaria Municipal de Saúde…
+7711|0|438|301126|i|1024|1|Revisão da iluminação pública e Superpostes entre o trevo da MT-344/Greenville e o Distrito Industrial…
+7712|1|7|301126|o|516|1|Pedido de informações sobre auditoria interna que aponta indícios de pagamentos acima do contrato à Lincar Locadora e Limpeza…`;
 
 const TIPS = ["IND", "REQ", "MOC", "MOÇ R", "PLO", "PLOLG", "PLC", "PDL", "PRE", "PELOM", "EMD"];
 const TIPN: Record<string, string> = { IND: "Indicação", REQ: "Requerimento", MOC: "Moção", "MOÇ R": "Moção (MOÇ R)", PLO: "Projeto de Lei Ordinária", PLOLG: "Projeto de Lei (PLOLG)", PLC: "Projeto de Lei Complementar", PDL: "Projeto de Decreto Legislativo", PRE: "Projeto de Resolução", PELOM: "Proposta de Emenda à Lei Orgânica", EMD: "Emenda" };
@@ -1400,10 +1408,9 @@ const EST: Est[] = [
 
 const PRAZOS: Prazo[] = [
   { id: "loa", titulo: "Emendas federais para 2027 (individuais e de bancada)", quando: "encerrado em 24/11/2026, às 20h de Cuiabá (21h de Brasília)", fim: "2026-11-25T00:00:00Z", fonte: "CMO – comunicado de 19/11/2026 (prazo prorrogado) e Cronograma da LOA 2027", href: "https://www.congressonacional.leg.br/pt_BR/web/cmo/comunicados/-/blogs/ldo-e-loa-2027-prorrogado-prazo-de-emendas", obs: "Prazo encerrado em 24/11, sem nova prorrogação. A relação oficial das emendas saiu em 25/11 (atualizada em 26/11) e nenhuma cita Campo Verde-MT; nas emendas individuais o município beneficiário costuma ser indicado só em 2027. Próximos passos do cronograma: relatórios setoriais até 30/11 e votação da LOA no Congresso em 17/12/2026." },
-  { id: "midr", titulo: "MIDR 00SX – Desenvolvimento Sustentável Local (5300020260036)", quando: "até 30/11/2026 (proposta voluntária)", fim: "2026-12-01T03:59:00Z", fonte: "Transferegov (programa 5300020260036, consulta de 30/11/2026)", href: TGOV, obs: "A própria prefeitura cadastra a proposta, sem emenda. Último dia: 30/11/2026 (sem prorrogação no Transferegov em 30/11). O Transferegov lista prefeituras entre os proponentes; não verificado para Campo Verde." },
-  { id: "almt", titulo: "Emendas estaduais para 2027 (ALMT)", quando: "01/12 a 07/12/2026", fim: "2026-12-08T03:59:00Z", fonte: "ALMT – Ato 023/2026 (DOE ALMT 05/11/2026), segundo notícias; texto do ato não aberto", href: "https://www.al.mt.gov.br", obs: "Prazo dos deputados estaduais. Nenhuma alteração publicada no DOE ALMT até a edição nº 3081, de 30/11/2026." },
-  { id: "agua", titulo: "Novo PAC Abastecimento de Água – financiamento (5600020260007)", quando: "até 31/12/2026", fim: "2027-01-01T03:59:00Z", fonte: "Transferegov (programa 5600020260007, consulta de 30/11/2026)", href: TGOV, obs: "Só para quem o Ministério das Cidades indicou. Não verificado se Campo Verde está na lista." },
-  { id: "alyne", titulo: "Saúde – Rede Alyne (atenção primária), por emenda (3600020260103)", quando: "aberto em 12/11, até 31/12/2026", fim: "2027-01-01T03:59:00Z", fonte: "Transferegov (programa 3600020260103, consulta de 30/11/2026)", href: TGOV, obs: "Programa novo do Ministério da Saúde para emendas. O Transferegov lista prefeituras entre os proponentes; não verificado para Campo Verde." },
+  { id: "almt", titulo: "Emendas estaduais para 2027 (ALMT)", quando: "01/12 a 07/12/2026", fim: "2026-12-08T03:59:00Z", fonte: "ALMT – Ato nº 023/2026/SPMD/MD/ALMT (DOE ALMT nº 2143, 05/11/2026; texto conferido em 01/12/2026)", href: "https://diariooficial.al.mt.gov.br/publicacoes/37837/", obs: "Prazo aberto desde 01/12/2026 para os deputados estaduais apresentarem emendas ao PL nº 1144/2026 (LOA 2027); encerra em 07/12/2026. Depois: pareceres da CCJR e da CFAEO em 15/12 e votação em segunda e da redação final em 16/12. Nenhuma alteração publicada no DOE ALMT até a edição nº 2160, de 01/12/2026." },
+  { id: "agua", titulo: "Novo PAC Abastecimento de Água – financiamento (5600020260007)", quando: "até 31/12/2026", fim: "2027-01-01T03:59:00Z", fonte: "Transferegov (programa 5600020260007, consulta de 01/12/2026)", href: TGOV, obs: "Só para quem o Ministério das Cidades indicou. Não verificado se Campo Verde está na lista." },
+  { id: "alyne", titulo: "Saúde – Rede Alyne (atenção primária), por emenda (3600020260103)", quando: "aberto em 12/11, até 31/12/2026", fim: "2027-01-01T03:59:00Z", fonte: "Transferegov (programa 3600020260103, consulta de 01/12/2026)", href: TGOV, obs: "Programa novo do Ministério da Saúde para emendas. O Transferegov lista prefeituras entre os proponentes; não verificado para Campo Verde." },
   { id: "pix", titulo: "Emendas Pix 2027 – aceite e plano de ação", quando: "prazo não divulgado", fim: "", fonte: "sai em portaria depois da LOA 2027", href: TGOV, obs: "" },
   { id: "sus", titulo: "Saúde fundo a fundo 2027 – cadastro no InvestSUS", quando: "prazo não divulgado", fim: "", fonte: "sai em portaria do Ministério da Saúde em 2027", href: "https://www.gov.br/saude", obs: "" },
   { id: "pac", titulo: "Novo PAC Seleções – próximo ciclo", quando: "prazo não divulgado", fim: "", fonte: "Governo Federal – Novo PAC", href: "https://www.gov.br/cidades", obs: "" },
@@ -1421,10 +1428,10 @@ const OPS: Op[] = [
     passos: ["A prefeitura escolhe uma obra grande e estruturante, com projeto pronto.", "O ofício vai para a coordenadora da bancada, Coronel Fernanda, com cópia para os parlamentares do seu partido.", "A bancada decide em reunião, com ata assinada pelos parlamentares.", "Depois da LOA, a prefeitura cadastra a proposta no Transferegov."],
     docs: ["Ofício", "Projeto e orçamento da obra", "Terreno regularizado"], links: [["Transferegov", TGOV]], quem: "bancada",
     dica: "É pouca vaga (8 emendas para todo o estado). Vale para obra que atende a região, não para pedido pequeno." },
-  { id: "almt", emoji: "🏛️", titulo: "Emendas estaduais (ALMT) para 2027", prazo: "almt", aplica: "Serve para a prefeitura", fonte: "ALMT – Ato 023/2026 (segundo notícias)",
-    valor: "Valor por deputado: não verificado (o texto do ato não foi aberto). Campo Verde recebeu cerca de R$ 14 mi em emendas estaduais em 2023–2026 (Radar do Voto – não verificado em fonte oficial).",
-    passos: ["Procure a secretaria municipal do tema e peça a ficha técnica / projeto (o quê, onde, quanto custa).", "Gere o ofício para o deputado estadual aqui embaixo.", "Ligue para a ALMT e peça o gabinete do deputado; mande o ofício antes de 01/12.", "O deputado apresenta a emenda entre 01 e 07/12/2026."],
-    docs: ["Ofício", "Ficha do projeto"], links: [["ALMT – deputados", "https://www.al.mt.gov.br/parlamento/deputados"]], quem: "est",
+  { id: "almt", emoji: "🏛️", titulo: "Emendas estaduais (ALMT) para 2027", prazo: "almt", aplica: "Serve para a prefeitura", fonte: "ALMT – Ato nº 023/2026/SPMD/MD/ALMT (DOE ALMT nº 2143, 05/11/2026)",
+    valor: "Valor por deputado: não verificado (o Ato 023/2026 traz só o calendário de tramitação). Campo Verde recebeu cerca de R$ 14 mi em emendas estaduais em 2023–2026 (Radar do Voto – não verificado em fonte oficial).",
+    passos: ["Procure a secretaria municipal do tema e peça a ficha técnica / projeto (o quê, onde, quanto custa).", "Gere o ofício para o deputado estadual aqui embaixo.", "Ligue para a ALMT e peça o gabinete do deputado; mande o ofício já: o prazo das emendas está aberto de 01/12 a 07/12/2026.", "O deputado apresenta a emenda até 07/12/2026."],
+    docs: ["Ofício", "Ficha do projeto"], links: [["ALMT – deputados", "https://www.al.mt.gov.br/parlamento/deputados"], ["Ato 023/2026 (DOE ALMT)", "https://diariooficial.al.mt.gov.br/publicacoes/37837/"]], quem: "est",
     dica: "Estradas e pontes estaduais (MT-551, MT-344, MT-404) são da SINFRA-MT: peça a emenda estadual já apontando a SINFRA." },
   { id: "pix", emoji: "⚡", titulo: "Emenda Pix (transferência especial)", prazo: "pix", aplica: "Serve para a prefeitura", fonte: "Transferegov – módulo Especiais (planos de ação e relatórios de gestão)",
     valor: "Campo Verde já aceitou R$ 14,1 mi em emendas Pix (2021–2026). Nas 4 emendas de 2021–2025, o relatório de gestão de 30/06/2026 mostra só R$ 27,5 mil executados e R$ 11,9 mi pendentes.",
@@ -1436,7 +1443,7 @@ const OPS: Op[] = [
     passos: ["A Secretaria de Saúde diz o que precisa: custeio, reforma de UBS ou equipamento.", "O prazo das emendas federais para 2027 encerrou em 24/11: confirme com o gabinete se a emenda foi apresentada.", "Em 2027 a Secretaria cadastra a proposta no InvestSUS, no prazo da portaria."],
     docs: ["Ofício", "Lista de equipamentos ou plano de custeio", "Dados da unidade de saúde (CNES)"], links: [["Ministério da Saúde", "https://www.gov.br/saude"]], quem: "saude",
     dica: "Como metade das emendas individuais tem que ir para a saúde, é o pedido mais fácil de ser atendido." },
-  { id: "agua", emoji: "💧", titulo: "Novo PAC Mobilidade e Água (financiamento)", prazo: "agua", aplica: "Restrito", fonte: "Transferegov – programas 5600020260007 e 5600020260028",
+  { id: "agua", emoji: "💧", titulo: "Novo PAC Mobilidade e Água (financiamento)", prazo: "agua", aplica: "Restrito", fonte: "Transferegov – programas 5600020260007 e 5600020260028 (consulta de 01/12/2026)",
     valor: "Valor: não informado. É financiamento (empréstimo), não doação.",
     passos: ["Água (5600020260007): só para proponentes indicados pelo Ministério das Cidades, até 31/12/2026.", "Mobilidade (5600020260028): o Transferegov lista só empresas públicas e consórcios, não prefeituras.", "Confira com o setor de convênios se Campo Verde está habilitada."],
     docs: ["Projeto de engenharia", "Capacidade de endividamento"], links: [["Transferegov", TGOV]], quem: "none",
@@ -1446,12 +1453,7 @@ const OPS: Op[] = [
     passos: ["Deixe terreno regularizado e projeto pronto.", "Quando o edital abrir, a prefeitura se inscreve no site do Novo PAC Seleções.", "Peça apoio político a um parlamentar durante a seleção."],
     docs: ["Projeto", "Terreno regularizado"], links: [["Ministério das Cidades", "https://www.gov.br/cidades"]], quem: "fed",
     dica: "Quem tem projeto pronto sai na frente quando o edital abre." },
-  { id: "midr", emoji: "🚜", titulo: "MIDR 00SX – proposta voluntária (máquinas, vicinais, produção)", prazo: "midr", aplica: "Prefeitura pode propor (não verificado para Campo Verde)", fonte: "Transferegov – programa 5300020260036 (consulta de 30/11/2026)",
-    valor: "Valor: não informado no Transferegov.",
-    passos: ["Veja no Manual da Ação 00SX do MIDR (anexo ao programa no Transferegov) se o projeto se encaixa: máquinas e equipamentos de apoio à produção, pavimentação de estradas vicinais, infraestrutura produtiva.", "Procure a Secretaria de Agricultura e Meio Ambiente ou a de Obras e peça a ficha técnica / projeto.", "A prefeitura cadastra a proposta voluntária no Transferegov até 30/11/2026.", "Peça apoio político a um parlamentar durante a análise."],
-    docs: ["Proposta no Transferegov", "Ficha do projeto", "Orçamento"], links: [["Transferegov", TGOV]], quem: "none",
-    dica: "Não depende de emenda: é a própria prefeitura que propõe. Combina com as indicações de estradas vicinais e máquinas." },
-  { id: "alyne", emoji: "🤱", titulo: "Saúde – Rede Alyne (emenda)", prazo: "alyne", aplica: "Prefeitura pode receber (não verificado para Campo Verde)", fonte: "Transferegov – programa 3600020260103 (consulta de 30/11/2026)",
+  { id: "alyne", emoji: "🤱", titulo: "Saúde – Rede Alyne (emenda)", prazo: "alyne", aplica: "Prefeitura pode receber (não verificado para Campo Verde)", fonte: "Transferegov – programa 3600020260103 (consulta de 01/12/2026)",
     valor: "Valor: conforme a emenda.",
     passos: ["A Secretaria Municipal de Saúde diz o que precisa na atenção primária e na saúde materno-infantil.", "Peça ao parlamentar a emenda para este programa.", "A Secretaria cadastra a proposta no Transferegov até 31/12/2026."],
     docs: ["Ofício", "Plano de trabalho", "Dados da unidade (CNES)"], links: [["Transferegov", TGOV]], quem: "saude",
@@ -1460,10 +1462,10 @@ const OPS: Op[] = [
 
 const OPORD: Record<string, string[]> = {
   saude: ["loa", "sus", "alyne", "bancada", "pix", "almt", "pac", "agua"],
-  estr: ["loa", "bancada", "almt", "midr", "pix", "agua", "pac", "sus"],
-  rural: ["almt", "midr", "loa", "bancada", "pix", "pac", "agua", "sus"],
+  estr: ["loa", "bancada", "almt", "pix", "agua", "pac", "sus"],
+  rural: ["almt", "loa", "bancada", "pix", "pac", "agua", "sus"],
   esporte: ["loa", "pix", "almt", "pac", "bancada", "sus", "agua"],
-  outro: ["loa", "pix", "almt", "bancada", "midr", "pac", "sus", "agua"],
+  outro: ["loa", "pix", "almt", "bancada", "pac", "sus", "agua"],
 };
 
 const EINFO: Record<string, EInfo> = {
@@ -1815,7 +1817,7 @@ export default function App() {
             {est.map((x: Est) => estMini(x, cor))}
             {prazoBloco(pz)}
             {sub("👣 Próximo passo")}
-            <div>Procure a <b>{(SEC[p.s] ?? SEC.F).nome}</b> e peça a ficha técnica / projeto desta pauta (o quê, onde, quanto custa). Depois gere o ofício abaixo e mande para {feds[0] ? feds[0].nome : "o parlamentar"} {pz === "almt" ? "ou para o deputado estadual antes de 01/12" : "pedindo que Campo Verde seja indicado como beneficiário de emenda já apresentada (o prazo federal para 2027 encerrou em 24/11)"}.</div>
+            <div>Procure a <b>{(SEC[p.s] ?? SEC.F).nome}</b> e peça a ficha técnica / projeto desta pauta (o quê, onde, quanto custa). Depois gere o ofício abaixo e mande para {feds[0] ? feds[0].nome : "o parlamentar"} {pz === "almt" ? "ou para o deputado estadual até 07/12 (prazo das emendas estaduais aberto)" : "pedindo que Campo Verde seja indicado como beneficiário de emenda já apresentada (o prazo federal para 2027 encerrou em 24/11)"}.</div>
             {ajuda(p.s)}
             {oficioBox(k, v, { objeto, ref, modal: MODAL[p.e], eixo: p.e }, pz === "almt" ? "est" : "fed")}
           </div>
@@ -2149,7 +2151,7 @@ export default function App() {
     const rows = EMT.filter((r: EmT) => anoEm === 0 || r[3] === anoEm);
     const per = anoEm === 0 ? "todos os anos" : `ano ${anoEm}`;
     const esf = [
-      { id: "F", nome: "🇧🇷 Federal – deputados federais, senadores, bancada, comissões e relator", cor: C[2 % C.length], nota: "Fonte: CGU – Portal da Transparência (arquivo de 18/11/2026, reconferido em 30/11/2026 com o arquivo de 26/11/2026: sem lançamentos novos). Valor = o que a Prefeitura, o Fundo Municipal de Saúde e entidades sem fins lucrativos de Campo Verde receberam; nas propostas de saúde de 2026 ainda sem pagamento, o valor aprovado. Período: 2015–2026 (ano da emenda)." },
+      { id: "F", nome: "🇧🇷 Federal – deputados federais, senadores, bancada, comissões e relator", cor: C[2 % C.length], nota: "Fonte: CGU – Portal da Transparência (arquivo de 18/11/2026, reconferido em 01/12/2026: o arquivo mais recente continua o de 26/11/2026, sem lançamentos novos). Valor = o que a Prefeitura, o Fundo Municipal de Saúde e entidades sem fins lucrativos de Campo Verde receberam; nas propostas de saúde de 2026 ainda sem pagamento, o valor aprovado. Período: 2015–2026 (ano da emenda)." },
       { id: "E", nome: "🏛️ Estadual – deputados da ALMT", cor: C[1 % C.length], nota: "Fonte: CGE-MT – Portal da Transparência de Mato Grosso (SIGCON/FIPLAN), consultado em 19/11/2026. Só convênios com proponente ou objeto exclusivo de Campo Verde. O portal cobre 2019–2026; os registros de Campo Verde começam em 2022." },
     ];
     const tot = somaT(rows);
