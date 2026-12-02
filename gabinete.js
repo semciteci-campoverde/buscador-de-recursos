@@ -343,3 +343,25 @@ Atenciosamente,
  };
  instalar();new MutationObserver(instalar).observe(document.body,{childList:true,subtree:true});
 })();
+
+
+/* Correção de posicionamento do guia de repasses */
+(()=>{
+ const montar=()=>{
+  if(document.querySelector('#brf-guia-repasses-ok'))return;
+  const titulo=[...document.querySelectorAll('#root div')].find(e=>e.children.length===0&&e.textContent.trim().startsWith('💰 Todas as emendas destinadas a Campo Verde'));
+  if(!titulo)return;
+  const itens=[
+   ['🇧🇷 Emenda federal','Autor, ano, objeto, valor aprovado, valor pago, beneficiário e registro oficial.'],
+   ['💳 Emenda Pix','Autor, plano de ação, valor recebido, finalidade e execução. Recebido não é obra concluída.'],
+   ['🏥 Fundo a fundo','Fundo de origem, competência, portaria, ação, valor, Fundo Municipal e aplicação.'],
+   ['📄 Convênio','Número, concedente, objeto, repasse, contrapartida, vigência e situação.'],
+   ['🏛️ Estadual','Órgão estadual, deputado quando identificado, instrumento, objeto, valor e situação.'],
+   ['🏗️ Programa direto','Órgão, programa, seleção/habilitação, objeto, valor, etapa e fonte oficial.']
+  ];
+  const box=document.createElement('section');box.id='brf-guia-repasses-ok';box.style.cssText='margin:12px 0 18px;padding:16px;border:2px solid #1264c4;border-radius:16px;background:linear-gradient(135deg,#f4f9ff,#fbf7ff);font-family:Nunito,Arial,sans-serif;color:#173966';
+  box.innerHTML='<b style="font-size:18px">🧾 Como entender cada repasse</b><p style="margin:6px 0 12px;line-height:1.45">Abra uma modalidade para ver os dados que tornam o repasse verificável: de onde veio, para que veio e em qual etapa está.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px">'+itens.map(x=>'<button style="text-align:left;background:#fff;border:2px solid #8db7ee;border-radius:12px;padding:12px;cursor:pointer;font:inherit;color:#173966"><b>'+x[0]+'</b><span hidden style="display:block;margin-top:8px;padding-top:8px;border-top:1px solid #d8e5f5;font-size:13px;line-height:1.4">'+x[1]+'</span><small style="display:block;margin-top:7px;color:#5423c4;font-weight:900">▼ Ver explicação</small></button>').join('')+'</div><p style="margin:12px 0 0;font-size:13px"><b>Regra:</b> anúncio ≠ recurso formalizado; recurso formalizado ≠ pagamento; pagamento ≠ execução.</p>';
+  titulo.before(box);box.querySelectorAll('button').forEach(b=>b.onclick=()=>{const d=b.querySelector('span'),s=b.querySelector('small');d.hidden=!d.hidden;s.textContent=d.hidden?'▼ Ver explicação':'▲ Fechar explicação'});
+ };
+ montar();new MutationObserver(montar).observe(document.body,{childList:true,subtree:true});
+})();
