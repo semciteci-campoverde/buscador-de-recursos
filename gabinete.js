@@ -112,3 +112,47 @@ Atenciosamente,
   esclarecer();
   const raiz=document.querySelector('#root');if(raiz)new MutationObserver(esclarecer).observe(raiz,{childList:true,subtree:true});
 })();
+
+
+/* Expansão dos quatro indicadores do topo */
+(()=>{
+  const dados=[
+    {chave:'13 vereadores',titulo:'👥 Composição da Câmara',texto:'Campo Verde conta com 13 vereadores no mandato atual. Toque nos cards dos vereadores abaixo para abrir as pautas, contatos oficiais, passo a passo e modelos de ofício.'},
+    {chave:'1095 proposições',titulo:'📜 Proposições no SAPL',texto:'São 1.095 proposições registradas no SAPL no período 2025–2026. Este número reúne indicações, requerimentos, moções, projetos e demais iniciativas legislativas consultadas no sistema oficial.'},
+    {chave:'R$ 14,1 mi aceitos',titulo:'⚡ Emendas Pix aceitas',texto:'R$ 14,1 milhões em transferências especiais (Emendas Pix) tiveram aceite registrado. O aceite é uma etapa; acompanhe plano de ação, pagamento e execução para confirmar a entrega do recurso.'},
+    {chave:'R$ 11,9 mi pendentes',titulo:'💤 Emendas Pix pendentes',texto:'R$ 11,9 milhões ainda estavam pendentes nas Emendas Pix de 2021–2025. O painel destaca este dado para orientar cobrança de andamento, conferência de plano de ação e regularização junto ao órgão responsável.'}
+  ];
+  const ativar=()=>{
+    dados.forEach(info=>{
+      const card=[...document.querySelectorAll('div')].find(el=>el.textContent.trim().startsWith(info.chave)&&el.textContent.trim().length<90&&!el.dataset.cvExpandido);
+      if(!card)return;
+      card.dataset.cvExpandido='1'; card.tabIndex=0; card.setAttribute('role','button'); card.setAttribute('aria-expanded','false');
+      card.style.cssText+=';cursor:pointer;transition:transform .18s ease,box-shadow .18s ease;border:2px solid rgba(255,255,255,.75);box-shadow:0 4px 12px rgba(0,0,0,.12);';
+      const abrir=()=>{
+        let detalhe=card.nextElementSibling;
+        if(detalhe&&detalhe.dataset&&detalhe.dataset.cvDetalhe===info.chave){const aberto=detalhe.hidden;detalhe.hidden=!aberto;card.setAttribute('aria-expanded',String(aberto));return;}
+        detalhe=document.createElement('div'); detalhe.dataset.cvDetalhe=info.chave; detalhe.style.cssText='width:100%;margin:8px 0 12px;padding:14px 16px;border-radius:12px;background:#fff;color:#173025;border:2px solid #4d8dff;box-shadow:0 8px 18px rgba(0,0,0,.12);font:700 14px/1.45 Nunito,Arial,sans-serif;';
+        detalhe.innerHTML='<strong style="display:block;font-size:16px;margin-bottom:4px">'+info.titulo+'</strong><span style="font-weight:600">'+info.texto+'</span>';
+        card.insertAdjacentElement('afterend',detalhe); card.setAttribute('aria-expanded','true');
+      };
+      card.addEventListener('click',abrir); card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abrir();}});
+    });
+  };
+  setTimeout(ativar,900); setTimeout(ativar,2200);
+})();
+
+
+/* Marca visual BRF e autoria */
+(()=>{
+  const instalarMarca=()=>{
+    if(document.querySelector('#marca-brf'))return;
+    const marca=document.createElement('div'); marca.id='marca-brf';
+    marca.innerHTML='<span class="brf-sigla">BRF</span><span class="brf-texto"><b>Buscador de Recursos</b><small>para Vereadores</small></span>';
+    marca.style.cssText='position:absolute;top:25px;right:28px;z-index:20;display:flex;align-items:center;gap:9px;padding:7px 12px;border:2px solid rgba(255,255,255,.82);border-radius:15px;background:rgba(14,43,132,.22);color:#fff;font-family:Nunito,Arial,sans-serif;box-shadow:0 5px 14px rgba(0,0,0,.16);';
+    const estilo=document.createElement('style');estilo.textContent='#marca-brf .brf-sigla{display:grid;place-items:center;width:40px;height:40px;border-radius:11px;background:#fff;color:#325cff;font-weight:1000;font-size:16px;letter-spacing:-1px}#marca-brf .brf-texto{display:grid;line-height:1.05;font-size:12px}#marca-brf small{font-size:10px;opacity:.92;margin-top:3px}@media(max-width:740px){#marca-brf{position:relative!important;top:auto!important;right:auto!important;margin:8px 16px 0 auto;width:max-content}.brf-texto{display:none!important}}';
+    document.head.append(estilo); document.body.append(marca);
+    const autoria=[...document.querySelectorAll('*')].find(el=>el.children.length===0&&el.textContent.includes('Desenvolvido por Rigoberto Ximenes Lopes'));
+    if(autoria)autoria.textContent='© BRF — Desenvolvido por Rigoberto Ximenes Lopes';
+  };
+  setTimeout(instalarMarca,700);setTimeout(instalarMarca,2000);
+})();
