@@ -1,1 +1,114 @@
-(()=>{const P=[['Clênio Joaquim','Zona rural e estradas'],['Dr. Gediel','Saúde'],['Fabiano Teruel','Estrutura da cidade'],['Janaina Nordestina','Saúde'],['João Fique Frio','Estrutura da cidade'],['Miguel De Paula','Estrutura da cidade'],['Paulinho da Fartura','Zona rural e estradas'],['Professora Socorro','Estrutura da cidade'],['Prof. Fabio Alves','Saúde'],['Rosangela Contadora','Saúde'],['Silvio Eventos','Estrutura da cidade'],['Zé Barbeiro','Estrutura da cidade'],['Zézinho da Farmacia','Estrutura da cidade']];const K='cv-gabinete-v1',get=()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')}catch{return{}}},put=x=>localStorage.setItem(K,JSON.stringify(x));function start(){let root=document.querySelector('#root');if(!root||!root.firstElementChild)return setTimeout(start,300);if(document.querySelector('#gabinete-inteligente'))return;let s=document.createElement('section');s.id='gabinete-inteligente';s.innerHTML=`<style>#gabinete-inteligente{font-family:Nunito,Arial,sans-serif;margin:24px 16px;padding:22px;border-radius:20px;background:#fff;border:1px solid #cfe2d7;box-shadow:0 8px 26px #16452a18;color:#173025}#gabinete-inteligente *{box-sizing:border-box}.gi-top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.gi-tag{background:#e8f5ed;color:#17633f;padding:5px 10px;border-radius:99px;font-size:12px;font-weight:900}.gi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:18px}.gi-card{padding:15px;border:1px solid #d9e8df;border-radius:14px;background:#fbfefc}.gi-card h3{margin:0 0 8px}.gi-card p,.gi-card small{color:#486154;line-height:1.45}.gi-card input,.gi-card select{width:100%;padding:10px;margin:4px 0;border:1px solid #b8cfbf;border-radius:8px;font:inherit}.gi-btn{background:#167047;color:#fff;border:0;border-radius:8px;padding:10px 12px;font-weight:800;cursor:pointer;margin:4px 4px 0 0}.gi-btn.light{background:#e7f4eb;color:#145d3a}.gi-alert{padding:10px;border-left:4px solid #df7a1d;background:#fff6eb;border-radius:8px;font-size:14px}.gi-task{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid #e7eee9;font-size:14px}.gi-note{margin-top:14px;padding:12px;background:#edf7f0;border-radius:10px;font-size:13px;line-height:1.45}@media(max-width:600px){#gabinete-inteligente{margin:18px 8px;padding:16px}}</style><div class='gi-top'><div><div class='gi-tag'>NOVA ÁREA OPERACIONAL</div><h2 style='margin:7px 0 3px'>📲 Centro de Ação do Gabinete</h2><p style='margin:0'>Transforme oportunidade em tarefa, registre demandas e prepare alertas personalizados.</p></div><span class='gi-tag'>Piloto seguro</span></div><div class='gi-grid'><article class='gi-card'><h3>👤 Perfil do vereador</h3><select id='gi-perfil'></select><p id='gi-foco'></p><button class='gi-btn light' id='gi-topo'>Abrir perfil no painel</button></article><article class='gi-card'><h3>✅ Próximas ações</h3><div id='gi-tarefas'></div><button class='gi-btn light' id='gi-limpar'>Limpar marcações</button></article><article class='gi-card'><h3>🔔 Resumo para WhatsApp</h3><div class='gi-alert'>ALMT: emendas estaduais para 2027 até 07/12. Priorize ficha técnica, valor, local e ofício.</div><p>O texto fica pronto para revisão humana; nada é enviado automaticamente.</p><button class='gi-btn' id='gi-copiar'>Copiar mensagem</button><button class='gi-btn light' id='gi-zap'>Abrir WhatsApp</button></article><article class='gi-card'><h3>📌 Banco de demandas</h3><input id='gi-demanda' placeholder='Ex.: Recuperação de estrada...' maxlength='120'><input id='gi-local' placeholder='Bairro ou comunidade' maxlength='80'><button class='gi-btn' id='gi-add'>Adicionar demanda</button><div id='gi-lista'></div></article></div><div class='gi-note'><b>Para alertas reais:</b> cadastrar contato com consentimento, definir temas e horários, conectar número oficial do WhatsApp Business/API e manter registro de envio e descadastro. Isso protege a LGPD e evita spam.</div>`;root.append(s);let sel=s.querySelector('#gi-perfil'),d=get();sel.innerHTML=P.map(x=>'<option '+(x[0]===(d.p||P[0][0])?'selected':'')+'>'+x[0]+'</option>').join('');let cur=()=>P.find(x=>x[0]===sel.value)||P[0];function render(){let[a,t]=cur(),d=get();d.p=a;put(d);s.querySelector('#gi-foco').innerHTML='Foco sugerido pelas pautas: <b>'+t+'</b>.';let steps=['Pedir ficha técnica à secretaria responsável','Definir valor, local e público atendido','Encaminhar ofício e confirmar recebimento'];s.querySelector('#gi-tarefas').innerHTML=steps.map((x,i)=>'<label class=gi-task><input type=checkbox data-t='+i+' '+(d['t'+a+i]?'checked':'')+'><span>'+x+'</span></label>').join('');s.querySelectorAll('[data-t]').forEach(x=>x.onchange=()=>{let d=get();d['t'+a+x.dataset.t]=x.checked;put(d)});let ds=(d.ds||[]).filter(x=>x.a===a);s.querySelector('#gi-lista').innerHTML=ds.map(x=>'<p><b>'+x.n+'</b><br><small>'+x.l+'</small></p>').join('')||'<small>Nenhuma demanda registrada ainda.</small>'}sel.onchange=render;s.querySelector('#gi-limpar').onclick=()=>{let d=get(),a=cur()[0];Object.keys(d).filter(x=>x.startsWith('t'+a)).forEach(x=>delete d[x]);put(d);render()};s.querySelector('#gi-add').onclick=()=>{let n=s.querySelector('#gi-demanda').value.trim(),l=s.querySelector('#gi-local').value.trim();if(!n)return alert('Informe a demanda.');let d=get();d.ds=d.ds||[];d.ds.push({a:cur()[0],n,l});put(d);s.querySelector('#gi-demanda').value='';s.querySelector('#gi-local').value='';render()};let msg=()=>{let[a,t]=cur();return '📲 Radar de Recursos – Campo Verde\n\nOlá, '+a+'.\nFoco do gabinete: '+t+'.\n\n⚠️ Prioridade: emendas estaduais da ALMT até 07/12.\nPróximo passo: solicite a ficha técnica e encaminhe o ofício.\n\nhttps://semciteci-campoverde.github.io/buscador-de-recursos/'};s.querySelector('#gi-copiar').onclick=()=>navigator.clipboard.writeText(msg()).then(()=>alert('Mensagem copiada para revisão.'));s.querySelector('#gi-zap').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(msg()),'_blank');s.querySelector('#gi-topo').onclick=()=>scrollTo({top:0,behavior:'smooth'});render()}start()})();
+(()=>{
+  const PERFIS=[['Clênio Joaquim','Zona rural e estradas'],['Dr. Gediel','Saúde'],['Fabiano Teruel','Estrutura da cidade'],['Janaina Nordestina','Saúde'],['João Fique Frio','Estrutura da cidade'],['Miguel De Paula','Estrutura da cidade'],['Paulinho da Fartura','Zona rural e estradas'],['Professora Socorro','Estrutura da cidade'],['Prof. Fabio Alves','Saúde'],['Rosangela Contadora','Saúde'],['Silvio Eventos','Estrutura da cidade'],['Zé Barbeiro','Estrutura da cidade'],['Zézinho da Farmácia','Estrutura da cidade']];
+  const TIPOS={
+    federal:{nome:'Federal',destino:'ministério, órgão federal ou emenda parlamentar',docs:[['projeto','Projeto ou plano de trabalho','Objetivo, etapas, metas e resultado esperado.'],['ficha','Ficha técnica da Prefeitura','Objeto, local, público atendido e secretaria responsável.'],['orcamento','Orçamento ou valor estimado','Planilha/orçamentos conforme a regra da oportunidade.'],['edital','Regras da oportunidade','Leia edital, portaria ou orientação do órgão antes de protocolar.'],['regularidade','Regularidade do Município','Certidões e cadastros solicitados pelo órgão ou plataforma.']]},
+    estadual:{nome:'Estadual',destino:'secretaria estadual, autarquia ou emenda estadual',docs:[['projeto','Projeto ou plano de trabalho','O problema, solução, metas, prazo e responsável.'],['ficha','Ficha técnica da Prefeitura','Objeto, local, público e área responsável.'],['orcamento','Valor estimado','Orçamento/planilha do serviço, obra ou equipamento.'],['regra','Edital ou programa estadual','Confira prazo, contrapartida e documentos específicos.'],['regularidade','Documentos institucionais exigidos','Peça à Prefeitura somente os que o edital solicitar.']]},
+    municipal:{nome:'Municipal',destino:'Prefeitura, secretaria municipal ou previsão orçamentária',docs:[['demanda','Demanda formalizada','Descrição do problema, bairro/comunidade e quem será atendido.'],['justificativa','Justificativa de interesse público','Por que a ação é necessária e qual resultado espera.'],['ficha','Ficha técnica da secretaria','Solução proposta, local, custo estimado e prazo.'],['orcamento','Estimativa de custo','Valor e fonte de referência da secretaria responsável.'],['orcamentoPublico','Previsão orçamentária','Verificar possibilidade em PPA, LDO, LOA ou programação da pasta.']]}
+  };
+  const CHAVE='cv-roteiro-vereador-v3';
+  const ler=()=>{try{return JSON.parse(localStorage.getItem(CHAVE)||'{}')}catch{return{}}};
+  const gravar=d=>localStorage.setItem(CHAVE,JSON.stringify(d));
+  const iniciar=()=>{
+    const raiz=document.querySelector('#root'); if(!raiz||!raiz.firstElementChild)return setTimeout(iniciar,300);
+    if(document.querySelector('#roteiro-vereador'))return;
+    const el=document.createElement('section');el.id='roteiro-vereador';
+    el.innerHTML=`<style>
+      #roteiro-vereador{font-family:Nunito,Arial,sans-serif;margin:28px 16px;padding:24px;border-radius:20px;background:#fff;border:1px solid #d5e6db;box-shadow:0 8px 28px #16522a14;color:#173025}#roteiro-vereador *{box-sizing:border-box}.rv-top{display:flex;gap:18px;align-items:flex-start;flex-wrap:wrap}.rv-label{display:inline-block;padding:5px 10px;border-radius:99px;background:#e9f6ee;color:#17633f;font-size:12px;font-weight:900;letter-spacing:.04em}.rv-top h2{margin:7px 0 4px;font-size:26px}.rv-top p{margin:0;color:#52675a;line-height:1.5;max-width:780px}.rv-progress{display:flex;flex-wrap:wrap;gap:7px;margin:20px 0 16px}.rv-progress span{padding:6px 10px;border-radius:99px;background:#f0f5f1;color:#52675a;font-size:12px;font-weight:800}.rv-progress span:first-child{background:#176f47;color:#fff}.rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.rv-card{border:1px solid #d8e8de;border-radius:15px;padding:17px;background:#fbfefc}.rv-num{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%;background:#176f47;color:#fff;font-weight:900;margin-right:7px}.rv-card h3{display:inline;font-size:17px}.rv-card p,.rv-card small{color:#51675a;line-height:1.45}.rv-card select,.rv-card input{width:100%;margin:10px 0 4px;padding:11px;border:1px solid #b9d0c1;border-radius:9px;background:#fff;font:inherit;color:#173025}.rv-check{display:flex;gap:9px;padding:9px 0;border-bottom:1px solid #e4eee7;font-size:14px;line-height:1.35}.rv-check:last-child{border-bottom:0}.rv-check input{width:auto;margin:2px 0}.rv-check b{display:block}.rv-btn{border:0;border-radius:9px;padding:10px 12px;background:#176f47;color:#fff;font-weight:900;cursor:pointer;font:inherit;margin:8px 5px 0 0}.rv-btn.light{background:#e7f4eb;color:#145d3a}.rv-modelo{margin-top:10px;padding:11px;border-radius:9px;background:#f1f8f3;color:#355643;font-size:13px;line-height:1.45;white-space:pre-line}.rv-summary{margin-top:16px;padding:16px;border-radius:14px;background:#f1f8f3;border-left:5px solid #e67c1e}.rv-summary h3{margin:0 0 5px}.rv-summary p{margin:4px 0;color:#405b4a;line-height:1.45}.rv-demand{font-size:13px;padding:8px 0;border-bottom:1px solid #e4eee7}.rv-demand:last-child{border:0}.rv-note{margin-top:14px;padding:12px;border-radius:10px;background:#fff7ed;color:#704018;font-size:13px;line-height:1.45}@media(max-width:600px){#roteiro-vereador{margin:18px 8px;padding:16px}.rv-top h2{font-size:22px}}
+    </style>
+    <div class='rv-top'><div><span class='rv-label'>ROTEIRO DO VEREADOR</span><h2>📌 Da oportunidade ao pedido completo</h2><p>Primeiro escolha de onde virá o recurso. Depois peça os documentos certos à Prefeitura, use o modelo adequado e registre o acompanhamento.</p></div></div>
+    <div class='rv-progress'><span>1. Definir recurso</span><span>2. Separar documentos</span><span>3. Usar modelo</span><span>4. Acompanhar</span></div>
+    <div class='rv-grid'>
+      <article class='rv-card'><span class='rv-num'>1</span><h3>Defina a oportunidade</h3><p>Escolha o vereador e a origem do dinheiro. Isso muda a documentação e o modelo de ofício.</p><select id='rv-perfil'></select><select id='rv-tipo'><option value='federal'>Recurso federal</option><option value='estadual'>Recurso estadual</option><option value='municipal'>Recurso municipal</option></select><p id='rv-foco'></p></article>
+      <article class='rv-card'><span class='rv-num'>2</span><h3>Documentos a pedir</h3><p id='rv-doc-intro'>Peça estes itens à Prefeitura antes de encaminhar o pedido.</p><div id='rv-docs'></div></article>
+      <article class='rv-card'><span class='rv-num'>3</span><h3>Modelos prontos</h3><p>Preencha os campos entre colchetes e revise antes de assinar ou enviar.</p><button class='rv-btn' id='rv-modelo-pref'>Modelo para Prefeitura</button><button class='rv-btn light' id='rv-modelo-orgao'>Modelo para órgão</button><div id='rv-modelo' class='rv-modelo'>Escolha um modelo acima.</div><button class='rv-btn light' id='rv-copiar-modelo'>Copiar modelo</button></article>
+      <article class='rv-card'><span class='rv-num'>4</span><h3>Registre e acompanhe</h3><p>Controle a demanda para não perder prazo, protocolo ou retorno.</p><input id='rv-demanda' placeholder='Ex.: Reforma da UBS...' maxlength='120'><input id='rv-local' placeholder='Bairro ou comunidade' maxlength='80'><button class='rv-btn' id='rv-adicionar'>Salvar demanda</button><div id='rv-demandas'></div></article>
+    </div>
+    <div class='rv-summary'><h3>📲 Resumo de encaminhamento</h3><p id='rv-resumo'></p><button class='rv-btn' id='rv-copiar'>Copiar resumo</button><button class='rv-btn light' id='rv-zap'>Abrir no WhatsApp</button></div>
+    <div class='rv-note'><b>Importante:</b> esta lista é um roteiro inicial. Cada edital, programa ou emenda pode exigir documentos adicionais. Antes do protocolo, confirme as regras e os prazos no órgão responsável.</div>`;
+    raiz.append(el);
+    const perfil=el.querySelector('#rv-perfil'),tipo=el.querySelector('#rv-tipo'),estado=ler();
+    perfil.innerHTML=PERFIS.map(([nome])=>`<option ${nome===(estado.perfil||PERFIS[0][0])?'selected':''}>${nome}</option>`).join('');tipo.value=estado.tipo||'federal';
+    const atual=()=>PERFIS.find(p=>p[0]===perfil.value)||PERFIS[0];
+    const chave=k=>`c-${atual()[0]}-${tipo.value}-${k}`;
+    const modelo=(qual)=>{const t=TIPOS[tipo.value],assunto=el.querySelector('#rv-demanda').value.trim()||'[descrever objeto do pedido]',local=el.querySelector('#rv-local').value.trim()||'[bairro/comunidade]';if(qual==='pref')return `ASSUNTO: Solicitação de ficha técnica – ${assunto}
+
+À Secretaria Municipal de [nome da secretaria],
+
+Solicito, para instrução de busca de recurso ${t.nome.toLowerCase()}, ficha técnica referente a ${assunto}, em ${local}, contendo: objeto, justificativa, público beneficiado, local, valor estimado, prazo e responsável técnico.
+
+Atenciosamente,
+[Vereador(a)]`;return `ASSUNTO: Solicitação de apoio/recurso – ${assunto}
+
+À/ao [destinatário – ${t.destino}],
+
+Solicito apoio para ${assunto}, no(a) ${local}. A iniciativa atenderá [público beneficiado] e está acompanhada de ficha técnica, justificativa e estimativa de custo.
+
+Solicito orientação sobre o procedimento, documentos complementares e prazo de protocolo.
+
+Atenciosamente,
+[Vereador(a)] – Câmara Municipal de Campo Verde/MT`;};
+    const caixa=(id,titulo,desc,marcado)=>`<label class='rv-check'><input type='checkbox' data-check='${id}' ${marcado?'checked':''}><span><b>${titulo}</b><small>${desc}</small></span></label>`;
+    function render(){
+      const [nome,foco]=atual(),d=ler(),t=TIPOS[tipo.value];d.perfil=nome;d.tipo=tipo.value;gravar(d);
+      el.querySelector('#rv-foco').innerHTML=`<b>Foco sugerido:</b> ${foco}. Transforme a pauta em objeto, local e público definido.`;
+      el.querySelector('#rv-doc-intro').textContent=`Para recurso ${t.nome.toLowerCase()}, solicite/organize estes itens:`;
+      const feito=k=>!!d[chave(k)];
+      el.querySelector('#rv-docs').innerHTML=t.docs.map(x=>caixa(x[0],x[1],x[2],feito(x[0]))).join('');
+      el.querySelectorAll('[data-check]').forEach(i=>i.onchange=()=>{const n=ler();n[chave(i.dataset.check)]=i.checked;gravar(n);render()});
+      const itens=(d.demandas||[]).filter(x=>x.nome===nome&&x.tipo===tipo.value);
+      el.querySelector('#rv-demandas').innerHTML=itens.length?itens.map(x=>`<div class='rv-demand'><b>${x.titulo}</b><br><small>📍 ${x.local||'Local a definir'} · ${t.nome}</small></div>`).join(''):'<small>Nenhuma demanda registrada neste tipo de recurso.</small>';
+      const faltam=t.docs.filter(x=>!feito(x[0])).length;
+      el.querySelector('#rv-resumo').textContent=`Vereador(a): ${nome}. Caminho escolhido: recurso ${t.nome.toLowerCase()}. Faltam ${faltam} documento(s)/informação(ões) deste roteiro. Próximo passo: ${faltam?'solicitar o primeiro item pendente à Prefeitura':'revisar o modelo, confirmar a regra da oportunidade e protocolar'}.`;
+    }
+    perfil.onchange=render;tipo.onchange=render;
+    el.querySelector('#rv-modelo-pref').onclick=()=>el.querySelector('#rv-modelo').textContent=modelo('pref');
+    el.querySelector('#rv-modelo-orgao').onclick=()=>el.querySelector('#rv-modelo').textContent=modelo('orgao');
+    el.querySelector('#rv-copiar-modelo').onclick=()=>navigator.clipboard.writeText(el.querySelector('#rv-modelo').textContent).then(()=>alert('Modelo copiado. Revise e personalize antes de enviar.'));
+    el.querySelector('#rv-adicionar').onclick=()=>{const titulo=el.querySelector('#rv-demanda').value.trim(),local=el.querySelector('#rv-local').value.trim();if(!titulo)return alert('Digite a demanda antes de salvar.');const d=ler();d.demandas=d.demandas||[];d.demandas.push({nome:atual()[0],tipo:tipo.value,titulo,local});gravar(d);el.querySelector('#rv-demanda').value='';el.querySelector('#rv-local').value='';render()};
+    el.querySelector('#rv-copiar').onclick=()=>navigator.clipboard.writeText(el.querySelector('#rv-resumo').textContent).then(()=>alert('Resumo copiado para revisão.'));
+    el.querySelector('#rv-zap').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(el.querySelector('#rv-resumo').textContent),'_blank');render();
+  };iniciar();
+})();
+
+(()=>{
+  const estilo=document.createElement('style');
+  estilo.textContent=`
+    .cv-card-forte{border:2px solid #2f7b57!important;box-shadow:0 5px 15px rgba(23,92,61,.14)!important;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;will-change:transform}
+    .cv-card-forte:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(23,92,61,.22)!important;filter:saturate(1.04)}
+    .cv-card-forte:active{transform:scale(.985)}
+    .cv-stat-card{border:2px solid rgba(255,255,255,.78)!important;box-shadow:0 3px 10px rgba(18,40,115,.22);transition:transform .18s ease,background .18s ease,box-shadow .18s ease;cursor:pointer}
+    .cv-stat-card:hover{transform:translateY(-2px) scale(1.025);background:rgba(255,255,255,.3)!important;box-shadow:0 8px 18px rgba(18,40,115,.3)}
+    .cv-stat-card:active{transform:scale(.96)}
+    @keyframes cv-cartao-pulso{0%{transform:scale(1)}45%{transform:scale(1.025)}100%{transform:scale(1)}}
+    .cv-cartao-pulso{animation:cv-cartao-pulso .34s ease}
+  `;
+  document.head.append(estilo);
+  const marcar=()=>{
+    document.querySelectorAll('#root div').forEach(el=>{const s=el.getAttribute('style')||'';if(s.includes('border-top')||s.includes('border-left')||s.includes('border: 2px solid'))el.classList.add('cv-card-forte')});
+    document.querySelectorAll('#root > div > div:first-child > div:last-child > span').forEach(el=>{el.classList.add('cv-stat-card');el.title='Indicador do painel'});
+  };
+  marcar();
+  const raiz=document.querySelector('#root');if(raiz)new MutationObserver(marcar).observe(raiz,{childList:true,subtree:true});
+  document.addEventListener('click',ev=>{const card=ev.target.closest('.cv-card-forte,.cv-stat-card');if(!card)return;card.classList.remove('cv-cartao-pulso');void card.offsetWidth;card.classList.add('cv-cartao-pulso')});
+})();
+
+
+(()=>{
+  const esclarecer=()=>{
+    document.querySelectorAll('.cv-card-forte').forEach(card=>{
+      if(!card.textContent.includes('Toque para ver mais'))return;
+      const resumo=[...card.querySelectorAll('div')].find(el=>el.children.length===0&&/^\d+ emenda\(s\) · R\$/.test(el.textContent.trim()));
+      if(!resumo||resumo.dataset.cvResumo)return;
+      const valores=[...card.querySelectorAll('div')].filter(el=>el.children.length===0&&/^R\$/.test(el.textContent.trim()));
+      const total=valores.length?valores[0].textContent.trim():'valor a conferir';
+      const pago=(resumo.textContent.match(/·\s*(R\$[^·]+?)\s*pagos/)||[])[1]||'R$ 0,00';
+      resumo.dataset.cvResumo='1';
+      resumo.textContent=`📍 Total destinado a Campo Verde: ${total} · Já pago: ${pago}. Toque para abrir cada emenda, situação e registro oficial.`;
+      resumo.style.fontWeight='700';
+      resumo.style.lineHeight='1.45';
+      resumo.title='Toque neste card para abrir os detalhes das emendas.';
+    });
+  };
+  esclarecer();
+  const raiz=document.querySelector('#root');if(raiz)new MutationObserver(esclarecer).observe(raiz,{childList:true,subtree:true});
+})();
