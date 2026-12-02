@@ -275,3 +275,10 @@ Atenciosamente,
  const aplicar=()=>[...document.querySelectorAll('#root div')].forEach(e=>{const m=(e.textContent||'').trim().match(/faltam\s+(\d+)\s+dias/i);if(!m||e.dataset.brfContagem)return;const card=e.parentElement;if(!card||card.querySelector(':scope > .brf-prazo-vivo'))return;const dias=Number(m[1]);e.dataset.brfContagem='1';card.style.position='relative';const selo=document.createElement('span');selo.className='brf-prazo-vivo '+(dias<=7?'atencao':'aberto');selo.textContent=dias<=7?'⚠️ Atenção: '+dias+' dias':'✅ Aberto';card.append(selo)});
  const css=document.createElement('style');css.textContent='.brf-prazo-vivo{position:absolute;right:10px;top:10px;z-index:10;padding:6px 10px;border-radius:99px;font:1000 12px Nunito,Arial,sans-serif;box-shadow:0 3px 8px #0002}.brf-prazo-vivo.aberto{background:#e8f8ee;color:#08763e;border:2px solid #05974d}.brf-prazo-vivo.atencao{background:#fff5d6;color:#8a4c00;border:2px solid #ec9b00;animation:brf-alerta 1.15s infinite}';document.head.append(css);aplicar();new MutationObserver(aplicar).observe(document.body,{childList:true,subtree:true});
 })();
+
+
+/* Mantém o selo somente no card do prazo */
+(()=>{
+ const limpar=()=>document.querySelectorAll('.brf-prazo-vivo').forEach(s=>{const t=(s.parentElement?.textContent||'');if(t.includes('Todas as emendas')||t.includes('Desenvolvido por Rigoberto')||t.includes('ROTEIRO DO VEREADOR'))s.remove()});
+ limpar();new MutationObserver(limpar).observe(document.body,{childList:true,subtree:true});
+})();
