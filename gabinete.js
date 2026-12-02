@@ -156,3 +156,22 @@ Atenciosamente,
   };
   setTimeout(instalarMarca,700);setTimeout(instalarMarca,2000);
 })();
+
+
+/* Correção: indicadores possuem ícone antes do texto */
+(()=>{
+ const itens=[
+ ['13 vereadores','👥 Composição da Câmara','Campo Verde conta com 13 vereadores no mandato atual.'],
+ ['1095 proposições','📜 Proposições no SAPL','São 1.095 proposições no SAPL entre 2025 e 2026.'],
+ ['R$ 14,1 mi aceitos','⚡ Emendas Pix aceitas','R$ 14,1 milhões tiveram aceite registrado; acompanhe pagamento e execução.'],
+ ['R$ 11,9 mi pendentes','💤 Emendas Pix pendentes','R$ 11,9 milhões ainda exigem acompanhamento, plano de ação ou regularização.']
+ ];
+ const ligar=()=>itens.forEach(([chave,titulo,texto])=>{
+  const alvo=[...document.querySelectorAll('span,div')].find(el=>el.textContent.trim().includes(chave)&&el.textContent.trim().length<100&&!el.dataset.brfDetalhe);
+  if(!alvo)return;
+  alvo.dataset.brfDetalhe='1';alvo.style.cursor='pointer';alvo.tabIndex=0;alvo.setAttribute('role','button');
+  const mostrar=()=>{let d=alvo.nextElementSibling;if(d&&d.dataset&&d.dataset.brfInfo===chave){d.hidden=!d.hidden;return;}d=document.createElement('div');d.dataset.brfInfo=chave;d.style.cssText='margin:8px 0 12px;padding:14px 16px;border:2px solid #4d8dff;border-radius:12px;background:#fff;color:#173025;font:700 14px/1.45 Nunito,Arial,sans-serif;box-shadow:0 8px 18px rgba(0,0,0,.12)';d.innerHTML='<strong style="display:block;font-size:16px">'+titulo+'</strong><span style="font-weight:600">'+texto+'</span>';alvo.insertAdjacentElement('afterend',d);};
+  alvo.addEventListener('click',mostrar);alvo.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();mostrar();}});
+ });
+ setTimeout(ligar,1000);setTimeout(ligar,2600);
+})();
