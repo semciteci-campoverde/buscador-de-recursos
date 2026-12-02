@@ -365,3 +365,77 @@ Atenciosamente,
  };
  montar();new MutationObserver(montar).observe(document.body,{childList:true,subtree:true});
 })();
+
+
+/* Assistente guiado de modelos de ofício */
+(()=>{
+ const boot=()=>{
+  const saida=document.querySelector('#rv-modelo');
+  if(!saida||document.querySelector('#brf-assistente-modelo'))return;
+  const card=saida.closest('.rv-card'); if(!card)return;
+  const caixa=document.createElement('div');caixa.id='brf-assistente-modelo';
+  caixa.style.cssText='margin:12px 0;padding:12px;border:2px solid #73ae8b;border-radius:12px;background:#f5fbf7;color:#173025';
+  caixa.innerHTML='<b style="font-size:15px">🧭 Monte o pedido passo a passo</b><p style="margin:5px 0 10px;font-size:13px;line-height:1.4">Informe a demanda e o sistema deixa o ofício quase pronto. Campos não preenchidos ficam sinalizados para revisão.</p><div class="brf-form-modelo"><label>Para quem vai?<select id="brf-destino"><option value="Gabinete de deputado federal ou senador">Gabinete de deputado federal / senador</option><option value="Gabinete de deputado estadual (ALMT)">Gabinete de deputado estadual (ALMT)</option><option value="Ministério ou órgão federal">Ministério / órgão federal</option><option value="Secretaria ou órgão estadual">Secretaria / órgão estadual</option><option value="Secretaria Municipal de Campo Verde">Secretaria Municipal de Campo Verde</option></select></label><label>Nome do destinatário<input id="brf-destinatario" placeholder="Ex.: Deputado(a) / Ministério / Secretário(a)"></label><label>Modalidade<select id="brf-modalidade"><option>Emenda parlamentar</option><option>Transferência especial (Pix)</option><option>Convênio / contrato de repasse</option><option>Programa / edital</option><option>Fundo a fundo (saúde)</option></select></label><label>Tipo de demanda<select id="brf-acao"><option>Obra nova</option><option>Reforma ou ampliação</option><option>Equipamento ou veículo</option><option>Custeio ou serviço</option><option>Tecnologia ou educação</option><option>Outro</option></select></label><label>Obra, equipamento ou objeto<input id="brf-objeto" placeholder="Ex.: reforma e ampliação da UBS..."></label><label>Local<input id="brf-localmodelo" placeholder="Bairro, comunidade ou unidade atendida"></label><label>Público beneficiado<input id="brf-publico" placeholder="Ex.: 1.200 moradores / 600 alunos"></label><label>Valor estimado<input id="brf-valor" placeholder="R$ ____ (se já houver orçamento)"></label><label>Secretaria responsável<input id="brf-secretaria" placeholder="Ex.: Secretaria Municipal de Obras"></label><label class="brf-full">Problema que será resolvido<textarea id="brf-problema" placeholder="Ex.: a unidade não comporta a demanda atual..."></textarea></label></div><button id="brf-gerar-completo" class="rv-btn" type="button">✨ Gerar ofício quase pronto</button>';
+  const css=document.createElement('style'); css.textContent='#brf-assistente-modelo .brf-form-modelo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}#brf-assistente-modelo label{font-size:12px;font-weight:800;color:#245438}#brf-assistente-modelo input,#brf-assistente-modelo select,#brf-assistente-modelo textarea{display:block;width:100%;box-sizing:border-box;margin-top:4px;padding:9px;border:1px solid #9fc8ad;border-radius:8px;background:#fff;font:inherit;color:#173025}#brf-assistente-modelo textarea{min-height:65px;resize:vertical}#brf-assistente-modelo .brf-full{grid-column:1/-1}@media(max-width:560px){#brf-assistente-modelo .brf-form-modelo{grid-template-columns:1fr}}';document.head.append(css);
+  card.insertBefore(caixa,saida);
+  const get=id=>document.querySelector(id)?.value.trim()||'[preencher]';
+  const gerar=()=>{
+   const vereador=document.querySelector('#rv-perfil')?.value||'[nome do vereador]';
+   const destino=get('#brf-destino'),nome=get('#brf-destinatario'),modalidade=get('#brf-modalidade'),acao=get('#brf-acao'),objeto=get('#brf-objeto'),local=get('#brf-localmodelo'),publico=get('#brf-publico'),valor=get('#brf-valor'),sec=get('#brf-secretaria'),problema=get('#brf-problema');
+   const tratamento=/deputado|senador/i.test(destino)?'A Sua Excelência o(a) Senhor(a)':'Ao(À) Senhor(a)';
+   const hoje=new Date().toLocaleDateString('pt-BR');
+   saida.textContent='OFÍCIO Nº ____/2026 – GAB/'+vereador.toUpperCase()+'\nCampo Verde-MT, '+hoje+'.\n\n'+tratamento+'\n'+nome+'\n'+destino+'\n\nASSUNTO: Solicitação de '+modalidade.toLowerCase()+' para '+objeto+'.\n\nSenhor(a),\n\nEu, '+vereador+', Vereador(a) do Município de Campo Verde-MT, venho solicitar apoio para viabilizar '+modalidade.toLowerCase()+' destinada a '+objeto+', caracterizada como '+acao.toLowerCase()+', a ser executada em '+local+'.\n\nJustificativa: '+problema+'.\nPúblico beneficiado: '+publico+'.\nSecretaria municipal responsável: '+sec+'.\nValor estimado: '+valor+'.\n\nA demanda poderá ser instruída pela Prefeitura com ficha técnica, plano de trabalho, orçamento, cronograma e demais documentos exigidos pelo órgão concedente.\n\nSolicito informar a disponibilidade de recurso, a forma de indicação, a documentação complementar e o prazo para protocolo.\n\nAtenciosamente,\n\n__________________________________\n'+vereador.toUpperCase()+'\nVereador(a) – Câmara Municipal de Campo Verde/MT';
+   saida.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  caixa.querySelector('#brf-gerar-completo').onclick=gerar;
+  document.querySelector('#rv-modelo-pref').onclick=()=>{document.querySelector('#brf-destino').value='Secretaria Municipal de Campo Verde';gerar()};
+  document.querySelector('#rv-modelo-orgao').onclick=gerar;
+  document.querySelector('#rv-copiar-modelo').onclick=()=>navigator.clipboard.writeText(saida.textContent).then(()=>alert('Ofício copiado. Revise campos sinalizados antes de encaminhar.'));
+ };
+ boot();new MutationObserver(boot).observe(document.body,{childList:true,subtree:true});
+})();
+
+
+/* Painel único com dados consolidados de emendas */
+(()=>{
+ const ajustar=()=>{
+  document.querySelector('#brf-guia-repasses')?.remove();
+  const guia=document.querySelector('#brf-guia-repasses-ok');
+  if(!guia||guia.dataset.brfDadosProntos)return;
+  guia.dataset.brfDadosProntos='1';
+  guia.innerHTML='<b style="font-size:18px">💰 Repasses e emendas já identificados para Campo Verde</b><p style="margin:6px 0 12px;line-height:1.45">Aqui estão os valores já cadastrados no painel. Abra os cards de parlamentares logo abaixo para ver cada registro com autor, ano, objeto, valor, pagamento e fonte oficial.</p><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px"><article class="brf-resumo-rep"><b>🇧🇷 Federal</b><strong>R$ 30.570.196,80</strong><span>38 emendas identificadas</span><small>R$ 24.500.167,80 pagos</small></article><article class="brf-resumo-rep"><b>🏛️ Estadual</b><strong>R$ 4.010.574,91</strong><span>18 emendas identificadas</span><small>R$ 1.799.999,98 pagos</small></article><article class="brf-resumo-rep"><b>📊 Total do painel</b><strong>R$ 34.580.771,71</strong><span>56 emendas identificadas</span><small>R$ 26.300.167,78 pagos</small></article></div><p style="margin:12px 0 0;font-size:13px;line-height:1.45"><b>Como ler:</b> destinado é o valor registrado para Campo Verde; pago é o valor liberado. Execução da obra ou serviço precisa ser conferida no instrumento e na Prefeitura. Transferências fundo a fundo e convênios sem emenda parlamentar serão exibidos em bloco próprio somente após conferência da fonte oficial.</p>';
+  const css=document.createElement('style');css.textContent='#brf-guia-repasses-ok .brf-resumo-rep{display:grid;gap:5px;background:#fff;border:2px solid #8db7ee;border-radius:12px;padding:13px;color:#173966}.brf-resumo-rep strong{font-size:21px;color:#087c57}.brf-resumo-rep span{font-size:13px;font-weight:800}.brf-resumo-rep small{font-weight:800;color:#536782}';document.head.append(css);
+ };
+ ajustar();new MutationObserver(ajustar).observe(document.body,{childList:true,subtree:true});
+})();
+
+
+/* Abas de repasses por esfera */
+(()=>{
+ const montar=()=>{
+  if(document.querySelector('#brf-abas-repasses'))return;
+  const federal=[...document.querySelectorAll('div')].find(e=>e.children.length===0&&e.textContent.trim()==='BR Federal');
+  const estadual=[...document.querySelectorAll('div')].find(e=>e.children.length===0&&e.textContent.trim()==='Estadual (ALMT)');
+  if(!federal||!estadual)return;
+  const base=federal.closest('div[style]')?.parentElement?.parentElement||federal.parentElement?.parentElement;
+  if(!base)return;
+  const area=document.createElement('section');area.id='brf-abas-repasses';area.style.cssText='margin:14px 0;padding:15px;border:2px solid #1264c4;border-radius:16px;background:#f6faff;color:#163d78;font-family:Nunito,Arial,sans-serif';
+  area.innerHTML='<b style="font-size:18px">📂 Repasses por esfera</b><p style="margin:5px 0 12px;line-height:1.4">Escolha a esfera. A aba mostra o resumo e abre os registros detalhados já existentes no painel.</p><div style="display:flex;gap:8px;flex-wrap:wrap"><button data-esfera="federal" class="brf-aba-rep ativa">🇧🇷 Governo Federal</button><button data-esfera="estadual" class="brf-aba-rep">🏛️ Governo do Estado</button></div><div id="brf-conteudo-rep" style="margin-top:12px"></div>';
+  const css=document.createElement('style');css.textContent='#brf-abas-repasses .brf-aba-rep{border:2px solid #3c78cf;border-radius:99px;padding:9px 13px;background:#fff;color:#174992;font:900 14px Nunito,Arial,sans-serif;cursor:pointer}#brf-abas-repasses .brf-aba-rep.ativa{background:#1264c4;color:#fff}.brf-registro-rep{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:7px 0;padding:10px;border:1px solid #a8c6ef;border-radius:10px;background:#fff;cursor:pointer}.brf-registro-rep:hover{border-color:#1264c4;box-shadow:0 4px 10px #2461ad22}.brf-registro-rep b{display:block}.brf-registro-rep small{display:block;color:#536782;margin-top:3px}.brf-registro-rep span{color:#1264c4;font-weight:900;font-size:12px}';document.head.append(css);
+  const pegar=(esfera)=>{
+   const chave=esfera==='federal'?/Deputado federal|Senador|Bancada|Comissão|Relator/i:/Deputado estadual|ALMT|Governo do Estado/i;
+   const todos=[...document.querySelectorAll('div')].filter(e=>{const t=(e.textContent||'').trim();return t.includes('Toque para ver mais')&&t.length<560&&chave.test(t)});
+   return todos.filter(e=>!todos.some(outro=>outro!==e&&e.contains(outro)));
+  };
+  const abrir=(esfera)=>{
+   area.querySelectorAll('button').forEach(b=>b.classList.toggle('ativa',b.dataset.esfera===esfera));
+   const conf=esfera==='federal'?{titulo:'🇧🇷 Repasses e emendas federais',total:'R$ 30.570.196,80',itens:'38 emendas identificadas',pagos:'R$ 24.500.167,80 pagos',alvo:federal}:{titulo:'🏛️ Repasses e emendas estaduais',total:'R$ 4.010.574,91',itens:'18 emendas identificadas',pagos:'R$ 1.799.999,98 pagos',alvo:estadual};
+   const lista=pegar(esfera);const saida=area.querySelector('#brf-conteudo-rep');
+   saida.innerHTML='<div style="padding:13px;border-radius:12px;background:#fff;border:2px solid #78a7e7"><b style="font-size:17px">'+conf.titulo+'</b><strong style="display:block;margin-top:5px;font-size:25px;color:#087c57">'+conf.total+'</strong><span style="font-weight:800">'+conf.itens+' · '+conf.pagos+'</span><p style="margin:9px 0 0;font-size:13px;line-height:1.4">Toque em um registro para abrir a ficha completa: autor, ano, objeto, valor destinado, valor pago, situação e fonte oficial.</p></div><div class="brf-lista-rep" style="margin-top:10px">'+(lista.length?lista.map((c,i)=>{const linhas=c.textContent.trim().split(/\n+/).map(x=>x.trim()).filter(Boolean);return '<button type="button" class="brf-registro-rep" data-reg="'+i+'"><span><b>'+linhas.slice(0,2).join(' · ')+'</b><small>'+linhas.slice(2,5).join(' · ')+'</small></span><span>Ver ficha ›</span></button>'}).join(''):'<p style="padding:10px;background:#fff;border-radius:10px">Os registros detalhados estão sendo organizados nesta esfera. Use o card-resumo abaixo para abrir a relação já publicada.</p>')+'</div>';
+   saida.querySelectorAll('[data-reg]').forEach((b,i)=>b.onclick=()=>{lista[i].scrollIntoView({behavior:'smooth',block:'center'});lista[i].click()});
+   if(!lista.length)saida.querySelector('.brf-lista-rep p').onclick=()=>{conf.alvo.scrollIntoView({behavior:'smooth',block:'center'});conf.alvo.parentElement?.click()};
+  };
+  area.querySelectorAll('button').forEach(b=>b.onclick=()=>abrir(b.dataset.esfera));abrir('federal');base.before(area);
+ };
+ montar();new MutationObserver(montar).observe(document.body,{childList:true,subtree:true});
+})();
