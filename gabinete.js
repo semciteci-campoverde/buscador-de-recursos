@@ -439,3 +439,10 @@ Atenciosamente,
  };
  montar();new MutationObserver(montar).observe(document.body,{childList:true,subtree:true});
 })();
+
+
+/* Remove selo duplicado de prazo */
+(()=>{
+ const limpar=()=>document.querySelectorAll('.brf-prazo-vivo').forEach(s=>s.parentElement?.querySelectorAll('.brf-prazo').forEach(x=>x.remove()));
+ limpar();new MutationObserver(limpar).observe(document.body,{childList:true,subtree:true});
+})();
