@@ -282,3 +282,5 @@ Atenciosamente,
  const limpar=()=>document.querySelectorAll('.brf-prazo-vivo').forEach(s=>{const t=(s.parentElement?.textContent||'');if(t.includes('Todas as emendas')||t.includes('Desenvolvido por Rigoberto')||t.includes('ROTEIRO DO VEREADOR'))s.remove()});
  limpar();new MutationObserver(limpar).observe(document.body,{childList:true,subtree:true});
 })();
+
+(()=>{const limpar=()=>document.querySelectorAll('.brf-prazo').forEach(s=>{if((s.parentElement?.textContent||'').includes('Todas as emendas'))s.remove()});limpar();new MutationObserver(limpar).observe(document.body,{childList:true,subtree:true})})();
