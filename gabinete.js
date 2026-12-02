@@ -175,3 +175,26 @@ Atenciosamente,
  });
  setTimeout(ligar,1000);setTimeout(ligar,2600);
 })();
+
+
+/* Abertura garantida dos indicadores do topo */
+(()=>{
+ const itens=[
+  ['13 vereadores','👥 Composição da Câmara','Campo Verde conta com 13 vereadores no mandato atual. Abra os cards dos vereadores para consultar pautas, contatos, passo a passo e modelos de ofício.'],
+  ['1095 proposições','📜 Proposições no SAPL','São 1.095 proposições no SAPL entre 2025 e 2026, incluindo indicações, requerimentos, moções, projetos e demais iniciativas legislativas.'],
+  ['R$ 14,1 mi aceitos','⚡ Emendas Pix aceitas','R$ 14,1 milhões tiveram aceite registrado. Ainda é preciso acompanhar plano de ação, pagamento e execução.'],
+  ['R$ 11,9 mi pendentes','💤 Emendas Pix pendentes','R$ 11,9 milhões exigem acompanhamento, conferência do plano de ação ou regularização junto ao órgão responsável.']
+ ];
+ const abrir=info=>{
+  let caixa=document.querySelector('#brf-indicador-detalhe');
+  if(!caixa){caixa=document.createElement('section');caixa.id='brf-indicador-detalhe';caixa.style.cssText='position:fixed;z-index:99999;left:16px;right:16px;top:86px;max-width:700px;margin:auto;padding:20px;border:3px solid #4d8dff;border-radius:16px;background:#fff;color:#173025;box-shadow:0 18px 45px rgba(0,0,0,.28);font:700 15px/1.45 Nunito,Arial,sans-serif';document.body.append(caixa)}
+  caixa.innerHTML='<button aria-label=Fechar style=\'float:right;border:0;border-radius:9px;background:#e7f0ff;color:#174b9e;font-size:20px;font-weight:900;cursor:pointer;padding:2px 10px\'>×</button><h3 style=\'margin:0 32px 7px 0;font-size:20px\'>'+info[1]+'</h3><p style=\'margin:0;font-weight:600\'>'+info[2]+'</p>';
+  caixa.querySelector('button').onclick=()=>caixa.remove();
+ };
+ document.addEventListener('click',ev=>{
+  const caminho=ev.composedPath?ev.composedPath():[ev.target];
+  const el=caminho.find(no=>no&&no.nodeType===1&&no.textContent&&no.textContent.trim().length<120&&itens.some(x=>no.textContent.includes(x[0])));
+  const info=itens.find(x=>el&&el.textContent.includes(x[0]));
+  if(info)abrir(info);
+ },true);
+})();
