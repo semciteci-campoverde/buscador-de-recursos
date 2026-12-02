@@ -198,3 +198,15 @@ Atenciosamente,
   if(info)abrir(info);
  },true);
 })();
+
+
+/* Identidade visual BRF em destaque */
+(()=>{
+ const instalar=()=>{
+  const raiz=document.querySelector('#root');if(!raiz||document.querySelector('#brf-logo-principal'))return;
+  const marca=document.createElement('section');marca.id='brf-logo-principal';
+  marca.innerHTML='<div class=\'brf-selo\'>BR<span>F</span></div><div class=\'brf-nome\'><strong>Buscador de Recursos</strong><span>para Vereadores</span><small>Desenvolvido por Rigoberto Ximenes Lopes</small></div>';
+  marca.style.cssText='display:flex;align-items:center;gap:14px;margin:14px 16px 0;padding:12px 18px;border-radius:18px;background:linear-gradient(110deg,#092c98,#5222cf,#8b24d8);color:#fff;border:2px solid #bfa9ff;box-shadow:0 9px 22px rgba(56,25,156,.28);font-family:Nunito,Arial,sans-serif';
+  const css=document.createElement('style');css.textContent='#brf-logo-principal .brf-selo{width:62px;height:62px;display:grid;place-items:center;border-radius:16px;background:#fff;color:#123ba6;font-weight:1000;font-size:27px;letter-spacing:-2px;box-shadow:inset 0 0 0 4px #7a29df}#brf-logo-principal .brf-selo span{color:#7a29df}#brf-logo-principal .brf-nome{display:grid;line-height:1.04}#brf-logo-principal strong{font-size:22px;letter-spacing:-.5px}#brf-logo-principal .brf-nome span{font-size:16px;font-weight:900;color:#f1e9ff;margin-top:3px}#brf-logo-principal small{font-size:12px;font-weight:800;opacity:.95;margin-top:6px}@media(max-width:560px){#brf-logo-principal{margin:8px!important;padding:10px 12px!important;gap:10px!important}#brf-logo-principal .brf-selo{width:50px;height:50px;font-size:22px}#brf-logo-principal strong{font-size:17px}#brf-logo-principal .brf-nome span{font-size:13px}#brf-logo-principal small{font-size:10px}}';document.head.append(css);raiz.prepend(marca);
+ };setTimeout(instalar,500);setTimeout(instalar,1600);
+})();
