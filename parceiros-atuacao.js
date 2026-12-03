@@ -35,17 +35,16 @@
   };
   const montar = () => {
     try {
-      const tituloPrioridades = ocultarSecao('Minhas 3 prioridades agora');
-      ocultarSecao('Emendas que ajudou a trazer');
-      if (!tituloPrioridades || document.getElementById('brf-parceiros-atuacao')) return;
+      const tituloParceiros = procurarTitulo('Mapa do poder');
+      if (!tituloParceiros || document.getElementById('brf-parceiros-atuacao')) return;
       const nome = nomeSelecionado();
       const lista = parceiros[normalizar(nome)];
       if (!lista) return;
       const painel = document.createElement('section');
       painel.id = 'brf-parceiros-atuacao';
       painel.innerHTML = '<h2>🤝 Parceiros de atuação legislativa</h2><p>Os três vereadores que mais aparecem com <b>'+nome.replace(/[&<>]/g,'')+'</b> nas mesmas matérias oficiais. Não é ranking geral.</p><div class="brf-parceiros-grid">'+lista.map((p,i)=>'<article><span>#'+(i+1)+' · colaboração</span><strong>'+p[0]+'</strong><small>'+p[1]+' matéria(s) em conjunto</small></article>').join('')+'</div><small class="brf-parceiros-nota">Base: proposições do SAPL de 2025–2026. Colaboração = autoria ou coautoria registrada na mesma matéria.</small>';
-      const referencia = tituloPrioridades.parentElement;
-      referencia.insertBefore(painel, tituloPrioridades);
+      const referencia = tituloParceiros.parentElement;
+      referencia.insertBefore(painel, tituloParceiros);
     } catch (erro) { console.warn('Painel de parceiros não pôde ser montado.', erro); }
   };
   window.addEventListener('load', () => {
