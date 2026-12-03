@@ -104,3 +104,34 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   else setTimeout(executar,350);
   new MutationObserver(esconderMarcaAntiga).observe(document.documentElement,{childList:true,subtree:true});
 })();
+
+
+/* Repetição controlada: garante que o card seja encontrado após o React concluir a renderização. */
+(()=> {
+  const nomes={
+    "clenio-joaquim":"Clênio Joaquim","miguel-de-paula":"Miguel De Paula",
+    "professora-socorro":"Professora Socorro","prof-fabio-alves":"Prof. Fabio Alves",
+    "rosangela-contadora":"Rosangela Contadora","silvio-eventos":"Silvio Eventos",
+    "ze-barbeiro":"Zé Barbeiro","zezinho-da-farmacia":"Zézinho da Farmacia",
+    "dr-gediel":"Dr. Gediel","fabiano-moura":"Fabiano Moura",
+    "janaina-riva":"Janaina Riva","joao-pedro":"João Pedro","paulinho":"Paulinho"
+  };
+  let tentativas=0;
+  const abrir=()=>{
+    const slug=new URLSearchParams(location.search).get("vereador");
+    const nome=nomes[slug];
+    if(!nome) return true;
+    const cards=[...document.querySelectorAll("div")].filter(el=>{
+      const t=(el.innerText||"").trim();
+      return t.includes(nome)&&t.includes("Toque para abrir")&&t.length<600;
+    });
+    const card=cards.sort((a,b)=>(a.innerText||"").length-(b.innerText||"").length)[0];
+    if(!card) return false;
+    card.dispatchEvent(new MouseEvent("click",{bubbles:true,cancelable:true,view:window}));
+    return true;
+  };
+  const relogio=setInterval(()=>{
+    tentativas++;
+    if(abrir()||tentativas>=40) clearInterval(relogio);
+  },250);
+})();
