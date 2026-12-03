@@ -25,29 +25,32 @@
   function montarAtalhoPautas() {
     try {
       if (document.getElementById('brf-atalho-titulos')) return true;
-      const candidatos = Array.from(document.querySelectorAll('#root *')).filter(el => el.textContent.trim().includes('Moções (homenagens)')).sort((a,b) => a.textContent.length - b.textContent.length);
-      const ancora = candidatos[0] ? (candidatos[0].closest('button,a') || candidatos[0]) : null;
-      if (!ancora) return false;
+      const root=document.getElementById('root');
+      if (!root) return false;
+      const painel=Array.from(root.querySelectorAll('*')).filter(el => {
+        const texto=el.textContent || '';
+        return texto.includes('Pautas na Câmara') && texto.includes('Moções (homenagens)');
+      }).sort((a,b)=>a.textContent.length-b.textContent.length)[0];
+      if (!painel) return false;
       const botao = document.createElement('button');
       botao.type = 'button';
       botao.id = 'brf-atalho-titulos';
-      botao.innerHTML = '🏅 Títulos de Cidadão <b>oficiais</b>';
+      botao.innerHTML = '🏅 Títulos de Cidadão <b>Campo-Verdense</b>';
       botao.addEventListener('click', () => {
         let modal = document.getElementById('brf-modal-titulos');
         if (!modal) {
           modal = document.createElement('div');
           modal.id = 'brf-modal-titulos';
-          modal.innerHTML = '<div class="brf-modal-caixa" role="dialog" aria-modal="true"><button class="brf-modal-fechar" aria-label="Fechar">×</button><h2>🏅 Títulos de Cidadão Campo-Verdense</h2><p>Matérias oficiais localizadas no SAPL da Câmara. Os nomes dos agraciados devem ser conferidos no texto original de cada decreto para não haver omissões.</p><details open><summary><b>Projeto de Decreto Legislativo nº 1/2026</b><span>Concede Título de Cidadão Campo-Verdense</span></summary><div><p><b>Autoria:</b> coletiva — Silvio Eventos, Clênio Joaquim, Dr. Gediel, Fabiano Teruel, Janaina Nordestina, João Fique Frio, Miguel De Paula, Paulinho da Fartura, Professora Socorro, Prof. Fabio Alves, Rosangela Contadora, Zé Barbeiro e Zézinho da Farmacia.</p><p><b>Registro:</b> matéria nº 7355 no SAPL; a ordem do dia registra aprovação por unanimidade.</p><a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/materia/7355">Abrir matéria oficial ↗</a> <a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/sessao/488/ordemdia">Abrir ordem do dia ↗</a></div></details><a class="brf-modal-pesquisa" target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/norma/pesquisar?ano=&assuntos=&data_0=&data_1=&data_publicacao_0=&data_publicacao_1=&ementa=&numero=&salvar=Pesquisar&tipo=">Consultar todos os títulos no SAPL ↗</a></div>';
+          modal.innerHTML = '<div class="brf-modal-caixa" role="dialog" aria-modal="true"><button class="brf-modal-fechar" aria-label="Fechar">×</button><h2>🏅 Títulos de Cidadão Campo-Verdense</h2><p>Matérias oficiais localizadas no SAPL da Câmara. Os nomes dos agraciados devem ser conferidos no texto original de cada decreto para não haver omissões.</p><details open><summary><b>Projeto de Decreto Legislativo nº 1/2026</b><span>Concede Título de Cidadão Campo-Verdense</span></summary><div><p><b>Autoria:</b> coletiva — os 13 vereadores da legislatura.</p><p><b>Registro:</b> matéria nº 7355 no SAPL; a ordem do dia registra aprovação por unanimidade.</p><a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/materia/7355">Abrir matéria oficial ↗</a> <a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/sessao/488/ordemdia">Abrir ordem do dia ↗</a></div></details><a class="brf-modal-pesquisa" target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/norma/pesquisar?ano=&assuntos=&data_0=&data_1=&data_publicacao_0=&data_publicacao_1=&ementa=&numero=&salvar=Pesquisar&tipo=">Consultar todos os títulos no SAPL ↗</a></div>';
           document.body.appendChild(modal);
           modal.querySelector('.brf-modal-fechar').addEventListener('click', () => modal.remove());
           modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
         }
       });
-      ancora.insertAdjacentElement('afterend', botao);
+      painel.appendChild(botao);
       return true;
     } catch (erro) { console.warn('Atalho de títulos indisponível.', erro); return true; }
   }
-
   window.addEventListener('load', () => {
     let n=0;
     const timer=setInterval(() => { const card=montar(); const atalho=montarAtalhoPautas(); if ((card && atalho) || ++n >= 18) clearInterval(timer); }, 500);
