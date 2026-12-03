@@ -25,7 +25,8 @@
   function montarAtalhoPautas() {
     try {
       if (document.getElementById('brf-atalho-titulos')) return true;
-      const ancora = Array.from(document.querySelectorAll('#root *')).find(el => el.children.length === 0 && el.textContent.trim().startsWith('Moções (homenagens)'));
+      const candidatos = Array.from(document.querySelectorAll('#root *')).filter(el => el.textContent.trim().includes('Moções (homenagens)')).sort((a,b) => a.textContent.length - b.textContent.length);
+      const ancora = candidatos[0] ? (candidatos[0].closest('button,a') || candidatos[0]) : null;
       if (!ancora) return false;
       const botao = document.createElement('button');
       botao.type = 'button';
@@ -42,7 +43,7 @@
           modal.addEventListener('click', e => { if (e.target === modal) modal.remove(); });
         }
       });
-      ancora.parentElement.insertAdjacentElement('afterend', botao);
+      ancora.insertAdjacentElement('afterend', botao);
       return true;
     } catch (erro) { console.warn('Atalho de títulos indisponível.', erro); return true; }
   }
