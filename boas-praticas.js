@@ -66,3 +66,41 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 (()=>{function corrigirMarca(){const antiga=document.querySelector('#brf-marca-oficial');if(antiga)antiga.remove();const atual=document.querySelector('#brf-logo-visivel');if(!atual)return;if(!document.querySelector('#brf-logo-unico-css')){const s=document.createElement('style');s.id='brf-logo-unico-css';s.textContent='#brf-logo-visivel{top:12px!important;right:22px!important;padding:10px 15px!important;gap:12px!important;border-radius:18px!important}.brf-logo-box{width:58px!important;height:58px!important;border-radius:14px!important;font-size:22px!important}.brf-logo-copy b{font-size:15px!important}.brf-logo-copy span{font-size:11px!important}.brf-logo-copy em{font-size:10px!important}@media(max-width:760px){#brf-logo-visivel{margin:10px 16px 0!important}.brf-logo-box{width:48px!important;height:48px!important;font-size:19px!important}}';document.head.appendChild(s)}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(corrigirMarca,500));else setTimeout(corrigirMarca,500);new MutationObserver(corrigirMarca).observe(document.documentElement,{childList:true,subtree:true})})();
 (()=>{const mapa={'Clênio Joaquim':'clenio-joaquim','Dr. Gediel':'dr-gediel','Fabiano Teruel':'fabiano-teruel','Janaina Nordestina':'janaina-nordestina','João Fique Frio':'joao-fique-frio','Miguel De Paula':'miguel-de-paula','Paulinho da Fartura':'paulinho-da-fartura','Professora Socorro':'professora-socorro','Prof. Fabio Alves':'prof-fabio-alves','Rosangela Contadora':'rosangela-contadora','Silvio Eventos':'silvio-eventos','Zé Barbeiro':'ze-barbeiro','Zézinho da Farmacia':'zezinho-da-farmacia'};function acaoDireta(e){if(new URLSearchParams(location.search).get('vereador'))return;let no=e.target;while(no&&no!==document.body){const texto=no.textContent||'';if(texto.includes('Toque para abrir')&&texto.length<700){const achado=Object.entries(mapa).find(([nome])=>texto.includes(nome));if(achado){e.preventDefault();e.stopImmediatePropagation();location.href='./?vereador='+achado[1];return}}no=no.parentElement}}document.addEventListener('click',acaoDireta,true)})();
 (()=>{function umaMarca(){if(document.querySelector('#brf-regra-logo-unica'))return;const s=document.createElement('style');s.id='brf-regra-logo-unica';s.textContent='#brf-marca-oficial{display:none!important;visibility:hidden!important}#brf-logo-visivel{display:flex!important}';document.head.appendChild(s)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',umaMarca);else umaMarca()})();
+
+/* Correção final: abrir automaticamente o painel individual a partir do link do vereador. */
+(()=> {
+  const nomes={
+    "clenio-joaquim":"Clênio Joaquim",
+    "miguel-de-paula":"Miguel De Paula",
+    "professora-socorro":"Professora Socorro",
+    "prof-fabio-alves":"Prof. Fabio Alves",
+    "rosangela-contadora":"Rosangela Contadora",
+    "silvio-eventos":"Silvio Eventos",
+    "ze-barbeiro":"Zé Barbeiro",
+    "zezinho-da-farmacia":"Zézinho da Farmacia",
+    "dr-gediel":"Dr. Gediel",
+    "fabiano-moura":"Fabiano Moura",
+    "janaina-riva":"Janaina Riva",
+    "joao-pedro":"João Pedro",
+    "paulinho":"Paulinho"
+  };
+  const esconderMarcaAntiga=()=>document.querySelectorAll("#brf-marca-oficial").forEach(el=>{
+    el.style.setProperty("display","none","important");
+    el.style.setProperty("visibility","hidden","important");
+  });
+  const abrirVereador=()=>{
+    const slug=new URLSearchParams(location.search).get("vereador");
+    const nome=nomes[slug];
+    if(!nome) return;
+    const candidatos=[...document.querySelectorAll("div,button,article")];
+    const card=candidatos.find(el=>{
+      const txt=(el.innerText||"").trim();
+      return txt.includes(nome)&&txt.includes("Toque para abrir")&&txt.length<700;
+    });
+    if(card) card.click();
+  };
+  const executar=()=>{esconderMarcaAntiga(); abrirVereador()};
+  if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",()=>setTimeout(executar,350));
+  else setTimeout(executar,350);
+  new MutationObserver(esconderMarcaAntiga).observe(document.documentElement,{childList:true,subtree:true});
+})();
