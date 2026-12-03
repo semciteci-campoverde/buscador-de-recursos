@@ -1,0 +1,18 @@
+(()=>{const dados={
+"clenio-joaquim":{n:"Clênio Joaquim",c:"Clênio José dos Reis",p:"PSDB",v:"510",id:77,t:"(66) 98111-6083",e:"não informado no SAPL"},
+"dr-gediel":{n:"Dr. Gediel",c:"Gediel Candido da Silva",p:"REPUBLICANOS",v:"1.212",id:79,t:"(66) 99637-6299",e:"gedielcandido.medi2016@mail.com"},
+"fabiano-teruel":{n:"Fabiano Teruel",c:"Fabiano Costa Teruel",p:"PSDB",v:"659",id:78,t:"(66) 99657-9750",e:"fabianoteruel11@gmail.com"},
+"janaina-nordestina":{n:"Janaina Nordestina",c:"Maria Janaina Santos Guilherme",p:"PSDB",v:"822",id:69,t:"não informado no SAPL",e:"janaina.nordestina@campoverde.mt.leg.br"},
+"joao-fique-frio":{n:"João Fique Frio",c:"João Narciso Gomes",p:"PL",v:"432",id:40,t:"(66) 99979-3984",e:"nasa-jv@hotmail.com"},
+"miguel-de-paula":{n:"Miguel De Paula",c:"Miguel De Paula Oliveira",p:"REPUBLICANOS",v:"790",id:68,t:"não informado no SAPL",e:"migueldepaulaoliveira@gmail.com"},
+"paulinho-da-fartura":{n:"Paulinho da Fartura",c:"Paulo Rodrigues Galvão",p:"MDB",v:"457",id:70,t:"não informado no SAPL",e:"paulogalvao2008@hotmail.com"},
+"professora-socorro":{n:"Professora Socorro",c:"Socorro dos Santos Souza",p:"MDB",v:"393",id:53,t:"não informado no SAPL",e:"socorrosantossouza@hotmail.com"},
+"prof-fabio-alves":{n:"Prof. Fabio Alves",c:"Fabio Alves dos Santos",p:"UNIÃO",v:"779",id:71,t:"não informado no SAPL",e:"proffabioalves@hotmail.com"},
+"rosangela-contadora":{n:"Rosangela Contadora",c:"Rosangela Aparecida Correia",p:"PSB",v:"394",id:81,t:"(66) 99965-0949",e:"rosangelacorreia198@hotmail.com"},
+"silvio-eventos":{n:"Silvio Eventos",c:"Francisco Silvio Pereira Cruz",p:"UNIÃO",v:"764",id:8,t:"não informado no SAPL",e:"silvioevento@hotmail.com"},
+"ze-barbeiro":{n:"Zé Barbeiro",c:"José Humberto dos Santos",p:"PP",v:"647",id:18,t:"não informado no SAPL",e:"não informado no SAPL"},
+"zezinho-da-farmacia":{n:"Zézinho da Farmácia",c:"José Antonio de Lima",p:"UNIÃO",v:"911",id:80,t:"(66) 98411-4560",e:"não informado no SAPL"}};
+const d=dados[new URLSearchParams(location.search).get("vereador")], app=document.getElementById("app");
+if(!d){app.innerHTML='<section class="erro"><b>Vereador não localizado.</b><br><br><a href="./">Voltar ao painel</a></section>';return}
+const sapl='https://sapl.campoverde.mt.leg.br/parlamentar/'+d.id;
+app.innerHTML='<section class="perfil"><span class="tag">'+d.p+'</span><h1>'+d.n+'</h1><p><b>'+d.c+'</b></p><div class="grid"><article class="card"><h2>👥 Mandato</h2><p>'+d.v+' votos na eleição de 2024.</p></article><article class="card"><h2>☎️ Contato registrado</h2><p>'+d.t+'<br>'+d.e+'</p></article><article class="card"><h2>🏛️ Fonte oficial</h2><p>Perfil parlamentar nº '+d.id+' no SAPL da Câmara Municipal.</p></article></div><section class="acoes"><h2>📜 Ações legislativas do vereador</h2><p>Consulte a relação oficial e completa das matérias vinculadas ao parlamentar.</p><ul><li>Projetos de lei e participação como autor ou coautor;</li><li>Indicações, requerimentos, moções e demais proposições;</li><li>Tramitação, ementa, data, situação e documentos oficiais;</li><li>Registros de homenagens e títulos quando constarem no SAPL.</li></ul><a class="botao" target="_blank" rel="noopener" href="'+sapl+'">Abrir atuação oficial no SAPL</a><a class="botao voltar" href="./">Voltar aos vereadores</a><p class="fonte">Os dados de autoria, coautoria e tramitação devem ser conferidos na fonte oficial antes de uso público.</p></section></section>'})();
