@@ -27,14 +27,28 @@ const registros=[
 ['2025','Paulo Rodrigues Galvão','Roberto Mastro Pietro'],['2025','Paulo Rodrigues Galvão','Odilon de Brito Filho'],
 ['2025','Rosangela Aparecida Correia','Magno Ronnis Evangelista da Silva'],['2025','Rosangela Aparecida Correia','Candido Loureiro de Lima'],
 ['2025','Socorro dos Santos Souza','Mercedes Tonel Morari'],['2025','Socorro dos Santos Souza','Everaldo Gonçalves de Oliveira'],
-['2025','Câmara Municipal','Marcelo de Oliveira e Silva (Marcelo Padeiro)'],['2025','Câmara Municipal','João José de Matos (Deputado Dr. João)'],['2025','Câmara Municipal','Luiz Americo Rodrigues']
+['2025','Câmara Municipal','Marcelo de Oliveira e Silva (Marcelo Padeiro)'],['2025','Câmara Municipal','João José de Matos (Deputado Dr. João)'],['2025','Câmara Municipal','Luiz Americo Rodrigues'],
+['2026','Clênio José dos Reis','Élida Dorvalina Rodrigues Barbosa'],['2026','Clênio José dos Reis','Geraldo Jose Alcantara'],
+['2026','Fabiano Costa Teruel','Roberto Paulo Garavaso'],['2026','Fabiano Costa Teruel','Angela de Fatima Xavier Pupo'],
+['2026','Fábio Alves dos Santos','Everton Junior Pereira'],['2026','Fábio Alves dos Santos','Rafael de Souza Silva'],
+['2026','Francisco Silvio Pereira Cruz','Dileta Maria Denti'],['2026','Francisco Silvio Pereira Cruz','Elizabete Terezinha Montagner Souza'],
+['2026','Gediel Candido da Silva','Paulo Inacio da Silva'],['2026','Gediel Candido da Silva','Analice Xavier Pereira Loyola'],
+['2026','João Narciso Gomes','Michel do Nascimento Miranda'],['2026','João Narciso Gomes','Janete Scainc'],
+['2026','José Antonio de Lima','Jarbas Maccari'],['2026','José Antonio de Lima','Pedro Paulo de Oliveira Carvalho'],
+['2026','José Humberto dos Santos','Joabe Almeida Macêdo'],['2026','José Humberto dos Santos','Gilvan Souza Gomes'],
+['2026','Maria Janaina Santos Guilherme','Lazaro Alves de Freitas'],['2026','Maria Janaina Santos Guilherme','Marcos Antonio Rodrigues de Sousa'],
+['2026','Miguel de Paula Oliveira','Leandro Augusto Felippos Teodoro'],['2026','Miguel de Paula Oliveira','Wanderley May'],
+['2026','Paulo Rodrigues Galvão','Dorivaldo Aparecido Dias'],['2026','Paulo Rodrigues Galvão','Adair Gilsandro Hanzen'],
+['2026','Rosangela Aparecida Correia de Souza','Max Joel Russi'],['2026','Rosangela Aparecida Correia de Souza','Divino Donizete da Cunha'],
+['2026','Socorro dos Santos Souza','Padre Neriton Patrick do Espirito Santo'],['2026','Socorro dos Santos Souza','Josiely de Oliveira Corrêa'],
+['2026','Mesa Diretora','Alan Resende Porto'],['2026','Mesa Diretora','Jeracir Laurindo']
 ];
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function render(lista){return lista.map(r=>'<tr><td>'+esc(r[2])+'</td><td>'+esc(r[1])+'</td><td>'+r[0]+'</td></tr>').join('')||'<tr><td colspan="3">Nenhum nome encontrado.</td></tr>'}
 function abrir(){
  if(document.getElementById('brf-cidadao-direto'))return;
  const m=document.createElement('div');m.id='brf-cidadao-direto';
- m.innerHTML='<section><button class="x" aria-label="Fechar">×</button><h2>🏅 Cidadãos Campo-Verdenses agraciados</h2><p><b>68 pessoas com indicação identificada</b> nos textos oficiais de 2022 e 2025. Pesquise pelo nome da pessoa ou por quem indicou.</p><input id="brf-busca-cidadao" placeholder="Pesquisar pessoa ou vereador indicador"><div class="brf-cidadao-tabela"><table><thead><tr><th>Agraciado(a)</th><th>Indicado por</th><th>Ano</th></tr></thead><tbody></tbody></table></div><p class="fonte"><b>Fontes:</b> <a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/media/sapl/public/materialegislativa/2022/4657/proj._decreto_01.2022_cid..pdf">Projeto de Decreto Legislativo 001/2022 ↗</a> · <a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/media/sapl/public/materialegislativa/2025/6584/projeto_de_decreto_legislativo_no_01.2025.pdf">Projeto de Decreto Legislativo 01/2025 ↗</a></p><p class="aviso">A lista é parcial por ano: só inclui nomes extraídos integralmente dos dois textos oficiais acima. Outros anos serão inseridos após conferência do decreto e da indicação.</p></section>';
+ m.innerHTML='<section><button class="x" aria-label="Fechar">×</button><h2>🏅 Cidadãos Campo-Verdenses agraciados</h2><p><b>96 pessoas com indicação identificada</b> nos textos oficiais de 2022, 2025 e 2026. Pesquise pelo nome da pessoa ou por quem indicou.</p><input id="brf-busca-cidadao" placeholder="Pesquisar pessoa ou vereador indicador"><div class="brf-cidadao-tabela"><table><thead><tr><th>Agraciado(a)</th><th>Indicado por</th><th>Ano</th></tr></thead><tbody></tbody></table></div><p class="fonte"><b>Fontes:</b> <a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/media/sapl/public/materialegislativa/2022/4657/proj._decreto_01.2022_cid..pdf">Projeto de Decreto Legislativo 001/2022 ↗</a> · <a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/media/sapl/public/materialegislativa/2025/6584/projeto_de_decreto_legislativo_no_01.2025.pdf">Projeto de Decreto Legislativo 01/2025 ↗</a> · <a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/media/sapl/public/materialegislativa/2026/7355/projeto_de_decreto_legislativo_no_01.2026.pdf">Projeto de Decreto Legislativo 01/2026 ↗</a></p><p class="aviso">A lista é parcial por ano: só inclui nomes extraídos integralmente dos três textos oficiais acima. Outros anos serão inseridos após conferência do decreto e da indicação.</p></section>';
  document.body.appendChild(m);
  const corpo=m.querySelector('tbody'),busca=m.querySelector('#brf-busca-cidadao');
  const atualizar=()=>{const q=busca.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();corpo.innerHTML=render(registros.filter(r=>r.join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q)))};
