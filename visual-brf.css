@@ -3,7 +3,7 @@ html,body{background:#eef4f7!important}
 body{position:relative;background-image:radial-gradient(circle at 12% 8%,#d9efff 0,transparent 25rem),radial-gradient(circle at 88% 18%,#f0e5ff 0,transparent 29rem),linear-gradient(135deg,#edf8ff 0%,#f7f9fb 47%,#f4edff 100%)!important}
 body::before{content:"";position:fixed;z-index:2;pointer-events:none;width:220px;height:220px;opacity:.095;background:url("https://sapl.campoverde.mt.leg.br/media/sapl/public/casa/logotipo/Bras%C3%A3o_de_Campo_Verde.png") center/contain no-repeat;filter:saturate(1.15);animation:brf-brasao-em-movimento 22s ease-in-out infinite alternate}
 body::after{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.18;background-image:linear-gradient(rgba(17,90,142,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(17,90,142,.07) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,transparent,black 16%,black 85%,transparent)}
-#root{position:relative;z-index:1}\n#brf-marca-unica,#brf-ideias-brasil,#brf-cidadao-flutuante,#brf-sessoes-btn,#brf-ideias-modal,#brf-cidadao-direto,#brf-sessoes-modal{position:relative;z-index:3}
+#root{position:relative;z-index:1}
 @keyframes brf-brasao-em-movimento{0%{transform:translate(5vw,7vh) rotate(-7deg)}25%{transform:translate(77vw,10vh) rotate(7deg)}55%{transform:translate(70vw,70vh) rotate(-5deg)}78%{transform:translate(8vw,63vh) rotate(6deg)}100%{transform:translate(45vw,35vh) rotate(-4deg)}}
 /* Profundidade sutil: cards não perdem contraste nem legibilidade. */
 #root div[style*="border-radius"][style*="padding"]{box-shadow:0 9px 0 rgba(18,77,115,.10),0 16px 28px rgba(22,69,99,.12);transform:translateZ(0);transition:transform .2s ease,box-shadow .2s ease}
