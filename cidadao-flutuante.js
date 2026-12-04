@@ -1,20 +1,45 @@
 (() => {
-  'use strict';
-  function montar(){
-    if(document.getElementById('brf-cidadao-flutuante')) return;
-    const b=document.createElement('button');
-    b.id='brf-cidadao-flutuante'; b.type='button';
-    b.innerHTML='🏅 <span>Títulos de Cidadão<br><b>Campo-Verdense</b></span>';
-    b.onclick=()=>{
-      if(document.getElementById('brf-cidadao-direto')) return;
-      const m=document.createElement('div');m.id='brf-cidadao-direto';
-      m.innerHTML='<section><button class="x" aria-label="Fechar">×</button><h2>🏅 Títulos de Cidadão Campo-Verdense</h2><p>Consulta oficial de títulos concedidos pela Câmara Municipal de Campo Verde.</p><details open><summary><b>Projeto de Decreto Legislativo nº 1/2026</b><span>Concede Título de Cidadão Campo-Verdense</span></summary><div><p><b>Autoria:</b> coletiva — os 13 vereadores da legislatura.</p><p><b>Registro:</b> matéria nº 7355 no SAPL. A ordem do dia da Câmara registra aprovação por unanimidade.</p><a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/materia/7355">Abrir matéria oficial ↗</a> <a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/sessao/488/ordemdia">Abrir ordem do dia ↗</a></div></details><a class="todos" target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/norma/pesquisar?ano=&assuntos=&data_0=&data_1=&data_publicacao_0=&data_publicacao_1=&ementa=&numero=&salvar=Pesquisar&tipo=">Consultar todos os títulos no SAPL ↗</a></section>';
-      document.body.appendChild(m);
-      m.querySelector('.x').onclick=()=>m.remove();
-      m.onclick=e=>{if(e.target===m)m.remove()};
-    };
-    document.body.appendChild(b);
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',montar,{once:true});else montar();
-  setTimeout(montar,1000);
+'use strict';
+const registros=[
+['2022','Alaene Francisca Fernandes Costa','Dr. Wallace Fernando Gomes Leão'],['2022','Alaene Francisca Fernandes Costa','Geraldo Ebert'],['2022','Alaene Francisca Fernandes Costa','Dr.ª Melissa Lindorfer'],
+['2022','Cleberson Rodrigues G. de Oliveira','Rafaela Dagonni Gasparelli Mata'],['2022','Cleberson Rodrigues G. de Oliveira','Gladir Tomazelli'],['2022','Cleberson Rodrigues G. de Oliveira','Rogger Batista de Moura'],
+['2022','Denival Francisco de Paula','Ilda Cocco'],['2022','Denival Francisco de Paula','Eva Cilene Pereira'],['2022','Denival Francisco de Paula','Decio Carolindo de Souza'],
+['2022','Fabio Alves dos Santos','Ivan Cesar dos Santos'],['2022','Fabio Alves dos Santos','Andrea Luciane Albano Nunes'],['2022','Fabio Alves dos Santos','Marcos Jose de Souza'],
+['2022','Francisco Silvio Pereira Cruz','Altair Timoteo Araujo'],['2022','Francisco Silvio Pereira Cruz','Ilvani da Silva Araujo'],['2022','Francisco Silvio Pereira Cruz','Lori Maria Butzen'],
+['2022','Gregório Dourado Filho','Ijailda Morais de Lima'],['2022','Gregório Dourado Filho','Suely Evaristo Temistocles'],['2022','Gregório Dourado Filho','Laudir Alberto Duranti'],
+['2022','Juscelino Neves de Souza','Marineis Dourado de Caires'],['2022','Juscelino Neves de Souza','Jovecino Ozebre Garcia'],['2022','Juscelino Neves de Souza','Cicero Alves dos Santos'],
+['2022','Maria Janaina S. Guilherme','Edna Queiroz da Silva'],['2022','Maria Janaina S. Guilherme','Alexandre Lopes de Oliveira'],['2022','Maria Janaina S. Guilherme','Claudivaldo Lucio da Paz'],
+['2022','Miguel de Paula Oliveira','Adelina de Siqueira Borges'],['2022','Miguel de Paula Oliveira','Maria Salete Bertoncello'],['2022','Miguel de Paula Oliveira','Godson Porto'],
+['2022','Paulo Rodrigues Galvão','Osvaldo Maciel de Lima'],['2022','Paulo Rodrigues Galvão','Pastor Nivaldo Jose dos Santos'],['2022','Paulo Rodrigues Galvão','Cesario Pedro Pinto'],
+['2022','Socorro dos Santos Souza','Aparecida Maria Borges Bezerra (Tetê Bezerra)'],['2022','Socorro dos Santos Souza','Edmilson Yorio Otake'],['2022','Socorro dos Santos Souza','Lélia Marlene Coty'],
+['2022','Valerindo Martins Sampaio','Sgt PM Ref Deusdete Pereira Gardez'],['2022','Valerindo Martins Sampaio','Augusto Schwanke Angeli'],['2022','Valerindo Martins Sampaio','Euripedes Roberto Honorio'],
+['2022','Câmara Municipal','Ten Cel PM Anderson Luiz da Silva'],['2022','Câmara Municipal','Maurytania Celeste Brito dos Santos Bauermeister'],['2022','Câmara Municipal','Eduardo de Oliveira (Fumaça)'],
+['2025','Clênio José dos Reis','Zenaide Alves Santana Guimarães'],['2025','Clênio José dos Reis','Dilma Martins Schroeter'],
+['2025','Fabiano Costa Teruel','Janete Caires Medeiros Maria'],['2025','Fabiano Costa Teruel','Anderson Buch'],
+['2025','Fábio Alves dos Santos','Mario Roney de Jesus Sousa'],['2025','Fábio Alves dos Santos','Leonardo Ribeiro Albuquerque'],
+['2025','Francisco Silvio Pereira Cruz','Dulcenea Aparecida Bisco Panice'],['2025','Francisco Silvio Pereira Cruz','Erika Maryama Saleh'],
+['2025','Gediel Candido da Silva','Jamili Sandrini Gabardo'],['2025','Gediel Candido da Silva','Marcos Guimaraes da Silva'],
+['2025','João Narciso Gomes','Rosilene Lopes'],['2025','João Narciso Gomes','Pedro Henrique Soares de Oliveira'],
+['2025','José Antonio de Lima','Delson Cechini Evangelista'],['2025','José Antonio de Lima','Alexsandro Laurindo'],
+['2025','José Humberto dos Santos','Bruno Henrique Zucon dos Santos'],['2025','José Humberto dos Santos','Ednaldo Mendes Gonçalves'],
+['2025','Maria Janaina Santos Guilherme','Rozeli Francelino da Silva'],['2025','Maria Janaina Santos Guilherme','Maria da Conceição Ramos'],
+['2025','Miguel de Paula Oliveira','Nilcin Ferreira de Souza'],['2025','Miguel de Paula Oliveira','Roberto Rocha'],
+['2025','Paulo Rodrigues Galvão','Roberto Mastro Pietro'],['2025','Paulo Rodrigues Galvão','Odilon de Brito Filho'],
+['2025','Rosangela Aparecida Correia','Magno Ronnis Evangelista da Silva'],['2025','Rosangela Aparecida Correia','Candido Loureiro de Lima'],
+['2025','Socorro dos Santos Souza','Mercedes Tonel Morari'],['2025','Socorro dos Santos Souza','Everaldo Gonçalves de Oliveira'],
+['2025','Câmara Municipal','Marcelo de Oliveira e Silva (Marcelo Padeiro)'],['2025','Câmara Municipal','João José de Matos (Deputado Dr. João)'],['2025','Câmara Municipal','Luiz Americo Rodrigues']
+];
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function render(lista){return lista.map(r=>'<tr><td>'+esc(r[2])+'</td><td>'+esc(r[1])+'</td><td>'+r[0]+'</td></tr>').join('')||'<tr><td colspan="3">Nenhum nome encontrado.</td></tr>'}
+function abrir(){
+ if(document.getElementById('brf-cidadao-direto'))return;
+ const m=document.createElement('div');m.id='brf-cidadao-direto';
+ m.innerHTML='<section><button class="x" aria-label="Fechar">×</button><h2>🏅 Cidadãos Campo-Verdenses agraciados</h2><p><b>68 pessoas com indicação identificada</b> nos textos oficiais de 2022 e 2025. Pesquise pelo nome da pessoa ou por quem indicou.</p><input id="brf-busca-cidadao" placeholder="Pesquisar pessoa ou vereador indicador"><div class="brf-cidadao-tabela"><table><thead><tr><th>Agraciado(a)</th><th>Indicado por</th><th>Ano</th></tr></thead><tbody></tbody></table></div><p class="fonte"><b>Fontes:</b> <a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/media/sapl/public/materialegislativa/2022/4657/proj._decreto_01.2022_cid..pdf">Projeto de Decreto Legislativo 001/2022 ↗</a> · <a target="_blank" rel="noopener" href="https://sapl.campoverde.mt.leg.br/media/sapl/public/materialegislativa/2025/6584/projeto_de_decreto_legislativo_no_01.2025.pdf">Projeto de Decreto Legislativo 01/2025 ↗</a></p><p class="aviso">A lista é parcial por ano: só inclui nomes extraídos integralmente dos dois textos oficiais acima. Outros anos serão inseridos após conferência do decreto e da indicação.</p></section>';
+ document.body.appendChild(m);
+ const corpo=m.querySelector('tbody'),busca=m.querySelector('#brf-busca-cidadao');
+ const atualizar=()=>{const q=busca.value.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();corpo.innerHTML=render(registros.filter(r=>r.join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes(q)))};
+ atualizar();busca.oninput=atualizar;m.querySelector('.x').onclick=()=>m.remove();m.onclick=e=>{if(e.target===m)m.remove()};
+}
+function montar(){if(document.getElementById('brf-cidadao-flutuante'))return;const b=document.createElement('button');b.id='brf-cidadao-flutuante';b.type='button';b.innerHTML='🏅 <span>Títulos de Cidadão<br><b>Campo-Verdense</b></span>';b.onclick=abrir;document.body.appendChild(b)}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',montar,{once:true});else montar();setTimeout(montar,800);
 })();
