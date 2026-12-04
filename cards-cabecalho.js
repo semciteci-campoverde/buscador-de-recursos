@@ -10,7 +10,8 @@
     document.getElementById('brf-detalhe-cabecalho')?.remove();
     const modal=document.createElement('div');
     modal.id='brf-detalhe-cabecalho';
-    modal.innerHTML='<div class="brf-detalhe-caixa" role="dialog" aria-modal="true"><button aria-label="Fechar" class="brf-detalhe-fechar">×</button><h2>'+item.titulo+'</h2><p>'+item.texto+'</p><div class="brf-detalhe-regra"><b>Leitura segura:</b> anúncio, aceite, valor formalizado, pagamento e execução são etapas diferentes.</div><a target="_blank" rel="noopener" href="'+item.fonte+'">Abrir fonte oficial ↗</a></div>';
+    const regra=item.chave.includes('Pix')?'<div class="brf-detalhe-regra"><b>Leitura segura:</b> aceite, pagamento e execução são etapas diferentes; confira cada lançamento individual.</div>':'';
+    modal.innerHTML='<div class="brf-detalhe-caixa" role="dialog" aria-modal="true"><button aria-label="Fechar" class="brf-detalhe-fechar">×</button><h2>'+item.titulo+'</h2><p>'+item.texto+'</p><div class="brf-detalhe-conteudo">'+item.detalhe+'</div>'+regra+'<a target="_blank" rel="noopener" href="'+item.fonte+'">Abrir fonte oficial ↗</a></div>';
     document.body.appendChild(modal);
     modal.querySelector('.brf-detalhe-fechar').onclick=()=>modal.remove();
     modal.onclick=e=>{if(e.target===modal)modal.remove()};
