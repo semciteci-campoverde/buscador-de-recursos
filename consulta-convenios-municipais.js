@@ -25,7 +25,7 @@
       info.textContent = 'Fonte: Prefeitura de Campo Verde. Consulta: ' + new Date(data.consultado_em).toLocaleString('pt-BR',{timeZone:'America/Cuiaba'}) + '. Lista parcial de convênios; não representa todos os repasses. Confira valores, beneficiários e autoria na fonte.';
       function render() {
         const q = norm(search.value);
-        const rows = data.registros.filter(x => norm([x.numero,x.data,x.titulo,x.objeto,x.categoria,x.subcategoria].join(' ')).includes(q));
+        const rows = data.registros.filter(x => norm([x.numero,x.data,x.titulo,x.objeto,x.categoria,x.subcategoria,x.concedente,x.convenente].join(' ')).includes(q));
         count.textContent = rows.length + ' de ' + data.total + ' registros encontrados';
         list.replaceChildren();
         rows.forEach(x => {
@@ -34,7 +34,7 @@
           const summary=document.createElement('summary');
           summary.textContent=[x.numero, x.data, x.titulo].filter(Boolean).join(' · ');
           const body=document.createElement('div'); body.className='brf-direto-info';
-          for (const [label, value] of [['Objeto',x.objeto],['Categoria',x.categoria],['Órgão ou entidade informada',x.subcategoria]]) {
+          for (const [label, value] of [['Objeto',x.objeto],['Categoria',x.categoria],['Subcategoria',x.subcategoria],['Concedente',x.concedente],['Convenente',x.convenente],['Vigência',x.vigencia],['Valor total do convênio',x.valor_total],['Valor do concedente',x.valor_concedente],['Contrapartida do convenente',x.valor_convenente],['Valor do aditivo',x.valor_aditivo],['Valores repassados (portal municipal)',x.valores_repassados],['Valores recebidos (portal municipal)',x.valores_recebidos]]) {
             if (!value) continue;
             const p=document.createElement('p'); const b=document.createElement('b');
             b.textContent=label+': '; p.append(b,document.createTextNode(value)); body.append(p);
