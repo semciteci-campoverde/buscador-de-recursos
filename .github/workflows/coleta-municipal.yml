@@ -2,13 +2,14 @@ name: Coleta do portal municipal
 on:
   push:
     branches: [correcao-confiabilidade-20261208]
+    paths: ['scripts/coletar_convenios_municipais.py', '.github/workflows/coleta-municipal.yml']
   pull_request:
     paths: ['scripts/coletar_convenios_municipais.py', '.github/workflows/coleta-municipal.yml']
   schedule:
     - cron: '15 12,22 * * *'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   coleta:
     runs-on: ubuntu-latest
@@ -29,3 +30,13 @@ jobs:
         with:
           name: coleta-municipal
           path: dados/convenios-municipais.json
+      - name: Atualizar base do site
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/convenios-municipais.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza índice de convênios municipais"
+            git push
+          fi
