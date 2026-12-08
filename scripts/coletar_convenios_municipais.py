@@ -9,7 +9,7 @@ from pathlib import Path
 
 BASE = 'https://transparencia.campoverde.mt.gov.br'
 PREFIX = '/Convenios/Convenios--acordos-repassados/'
-LABELS = ['Nº', 'Data', 'Categoria', 'Subcategoria', 'Título', 'Objeto do Convênio', 'Documentos']
+LABELS = ['Nº', 'Data', 'Categoria', 'Subcategoria', 'Concedente', 'Convenente', 'Vigência', 'Valor Total do Convênio', 'Valor Total do Concedente', 'Valor Total do Convenente', 'Valor do Aditivo', 'Valores Repassados', 'Valores Recebidos', 'Título', 'Objeto do Convênio', 'Documentos']
 class Parser(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -63,7 +63,7 @@ def collect(fetcher=fetch):
             fields={m.group(1):text[m.end():matches[i+1].start()].strip() if i+1<len(matches) else text[m.end():].strip() for i,m in enumerate(matches)}
             href=urljoin(BASE+'/',row['href'])
             if urlparse(href).hostname != urlparse(BASE).hostname: raise ValueError('Link fora da fonte')
-            item={'id':row['id'],'fonte':href,'numero':fields.get('Nº',''),'data':fields.get('Data',''),'categoria':fields.get('Categoria',''),'subcategoria':fields.get('Subcategoria',''),'titulo':fields.get('Título',''),'objeto':fields.get('Objeto do Convênio','')}
+            item={'id':row['id'],'fonte':href,'numero':fields.get('Nº',''),'data':fields.get('Data',''),'categoria':fields.get('Categoria',''),'subcategoria':fields.get('Subcategoria',''),'concedente':fields.get('Concedente',''),'convenente':fields.get('Convenente',''),'vigencia':fields.get('Vigência',''),'valor_total':fields.get('Valor Total do Convênio',''),'valor_concedente':fields.get('Valor Total do Concedente',''),'valor_convenente':fields.get('Valor Total do Convenente',''),'valor_aditivo':fields.get('Valor do Aditivo',''),'valores_repassados':fields.get('Valores Repassados',''),'valores_recebidos':fields.get('Valores Recebidos',''),'titulo':fields.get('Título',''),'objeto':fields.get('Objeto do Convênio','')}
             if not item['numero'] or not item['data'] or not item['titulo']: raise ValueError('Campos obrigatorios ausentes')
             if item['id'] in records and records[item['id']]!=item: raise ValueError('Identificador duplicado com dados divergentes')
             records[item['id']]=item
