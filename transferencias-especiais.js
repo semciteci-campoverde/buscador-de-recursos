@@ -11,7 +11,7 @@
   const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const fmt=x=>typeof x==='number'?x.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'Não informado';
   const line=(box,label,value)=>{if(value===null||value===undefined||value==='')return;const p=document.createElement('p'),b=document.createElement('b');b.textContent=label+': ';p.append(b,document.createTextNode(String(value)));box.append(p)};
-  fetch('./dados/transferencias-especiais.json',{cache:'no-cache'})
+  fetch(location.hostname.endsWith('.github.io') ? 'https://raw.githubusercontent.com/semciteci-campoverde/buscador-de-recursos/main/dados/transferencias-especiais.json?t='+Date.now() : './dados/transferencias-especiais.json',{cache:'no-cache'})
     .then(r=>{if(!r.ok)throw Error('Falha');return r.json()})
     .then(data=>{
       if(!Array.isArray(data.planos)||data.planos.length!==data.total_planos)throw Error('Dados incompletos');
