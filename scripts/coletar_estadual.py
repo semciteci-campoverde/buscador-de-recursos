@@ -43,10 +43,6 @@ def main():
     root="/api/v1/sigcon/convenios/"
     years=get(root+"anos")
     if not isinstance(years,list) or not years or not all(isinstance(y,int) for y in years): raise ValueError("Lista de exercícios inválida")
-    # Exercícios mais antigos estão sujeitos a falhas de consulta no portal.
-    # A limitação é explicitada na interface e não representa cobertura integral.
-    years=[y for y in years if y >= 2019]
-    if not years: raise ValueError("Nenhum exercício desde 2019 disponível")
     found={}; total_pages=0
     for year in sorted(set(years),reverse=True):
         print("Consultando exercício",year,flush=True)
@@ -74,7 +70,7 @@ def main():
         if len(seen)!=total: raise ValueError("Paginação não coincide com o total")
     result={"fonte":PORTAL+"/convenios","consultado_em":datetime.now(timezone.utc).isoformat(),
       "exercicios":sorted(set(years)),
-      "cobertura":"Busca textual por Campo Verde no portal SIGCON a partir de 2019, filtrada novamente no proponente ou objeto. Menção não comprova que todo o valor beneficie Campo Verde; não cobre todos os repasses estaduais. Confirme valores e situação no portal.",
+      "cobertura":"Busca textual por Campo Verde no portal SIGCON, filtrada novamente no proponente ou objeto. Menção não comprova que todo o valor beneficie Campo Verde; não cobre todos os repasses estaduais. Confirme valores e situação no portal.",
       "total":len(found),"registros":sorted(found.values(),key=lambda x:(x.get("exercicio") or 0,x.get("conv_id") or 0),reverse=True)}
     dest=Path("dados/convenios-estaduais.json");dest.parent.mkdir(exist_ok=True)
     tmp=dest.with_suffix(".tmp");tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(dest)
