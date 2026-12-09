@@ -22,6 +22,7 @@
         groups.get(key).push(p);
       }
       info.textContent='Fonte: Transferegov · consulta em '+new Date(data.consultado_em).toLocaleString('pt-BR',{timeZone:'America/Cuiaba'})+'. Abrange somente planos especiais destinados ao CNPJ da Prefeitura. Valores registrados em planos não comprovam pagamento. Uma emenda pode ter mais de um plano; não some os planos automaticamente.';
+      if (!Number.isFinite(Date.parse(data.consultado_em)) || Date.now()-Date.parse(data.consultado_em)>30*60*60*1000) info.textContent += ' ⚠️ Dados possivelmente desatualizados: confirme na fonte oficial.';
       const source=document.createElement('a');source.href='https://api-publica.transferegov.gestao.gov.br/especiais/docs';source.target='_blank';source.rel='noopener noreferrer';source.textContent='Consultar API oficial ↗';sec.insertBefore(source,search);
       function render(){
         const q=norm(search.value);list.replaceChildren();let shown=0;
