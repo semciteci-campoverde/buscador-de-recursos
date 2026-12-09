@@ -39,9 +39,14 @@
             const p=document.createElement('p'); const b=document.createElement('b');
             b.textContent=label+': '; p.append(b,document.createTextNode(value)); body.append(p);
           }
-          try { const u=new URL(x.fonte); if(u.protocol==='https:' && u.hostname==='transparencia.campoverde.mt.gov.br') {
-            const a=document.createElement('a'); a.href=u.href; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent='Consultar documentos oficiais ↗'; body.append(a);
-          }} catch (_) {}
+          [x.fonte,...(x.fontes_relacionadas || [])].forEach((fonte,i) => {
+            try { const u=new URL(fonte); if(u.protocol==='https:' && u.hostname==='transparencia.campoverde.mt.gov.br') {
+              const p=document.createElement('p'); const a=document.createElement('a');
+              a.href=u.href; a.target='_blank'; a.rel='noopener noreferrer';
+              a.textContent=i ? 'Consultar registro relacionado ↗' : 'Consultar documentos oficiais ↗';
+              p.append(a); body.append(p);
+            }} catch (_) {}
+          });
           details.append(summary,body); list.append(details);
         });
       }
