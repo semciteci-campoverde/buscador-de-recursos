@@ -1,7 +1,7 @@
 name: Testar interface BRF
 on:
   push:
-    branches: [correcao-confiabilidade-20261208, integracao-federal-20261209]
+    branches: [correcao-confiabilidade-20261208, integracao-federal-20261209, aviso-dados-desatualizados, verificacao-fontes-20261209]
   pull_request:
   workflow_dispatch:
 permissions:
