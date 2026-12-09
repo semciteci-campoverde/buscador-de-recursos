@@ -1294,7 +1294,7 @@ const PEDEM: Record<string, PedEm[]> = {
 };
 const brl = (n: number): string => n.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
-// ===== Todas as emendas destinadas a Campo Verde =====
+// ===== Emendas identificadas para Campo Verde =====
 // [esfera, parlamentar, cargo, ano, tipo, objeto, valor, status, código, beneficiário, código p/ link CGU, valor pago]
 // Federal: CGU – Portal da Transparência (arquivo de 18/11/2026: por favorecido + parcerias FNS). Estadual: CGE-MT – SIGCON/FIPLAN, consultado em 19/11/2026.
 type EmT = [string, string, string, number, string, string, number, string, string, string, string, number];
@@ -2173,14 +2173,14 @@ export default function App() {
     );
     return (
       <div>
-        {h("💰 Todas as emendas destinadas a Campo Verde", C[3 % C.length])}
-        <div style={{ fontSize: 15, marginBottom: 8 }}>Separadas por esfera e por parlamentar. Toque em um parlamentar para ver cada emenda: ano, objeto, tipo, valor, situação e o link do registro oficial.</div>
+        {h("💰 Emendas identificadas para Campo Verde", C[3 % C.length])}
+        <div style={{ fontSize: 15, marginBottom: 8 }}>Dados parciais de consultas anteriores, sujeitos a atualização. Os valores incluem etapas distintas. Consulte a fonte oficial antes de usar as informações. Toque em um parlamentar para ver os registros.</div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 12 }}>
           <button onClick={() => setAnoEm(0)} style={chip(C[3 % C.length], anoEm === 0)}>Todos os anos</button>
           {anos.map((a: number) => <button key={a} onClick={() => setAnoEm(a)} style={chip(C[3 % C.length], anoEm === a)}>{a}</button>)}
         </div>
         <div style={grid}>
-          {stat(`Total geral · ${per}`, brl(tot), `${rows.length} emendas · ${brl(pagoT(rows))} com pagamento registrado`, C[3 % C.length])}
+          {stat(`Total dos registros · ${per}`, brl(tot), `${rows.length} emendas · ${brl(pagoT(rows))} com pagamento registrado`, C[3 % C.length])}
           {esf.map((e: { id: string; nome: string; cor: string; nota: string }) => { const l = rows.filter((r: EmT) => r[0] === e.id); return stat(e.id === "F" ? "🇧🇷 Federal" : "🏛️ Estadual (ALMT)", brl(somaT(l)), `${l.length} emendas · ${new Set(l.map((r: EmT) => r[1])).size} autores · ${brl(pagoT(l))} pagos`, e.cor); })}
           {stat("🏙️ Municipal", "—", "Campo Verde não possui emendas impositivas de vereadores", C[0])}
         </div>
