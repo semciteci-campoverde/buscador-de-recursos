@@ -23,6 +23,7 @@
     .then(data => {
       if (!Array.isArray(data.registros) || data.registros.length !== data.total) throw Error('Base incompleta');
       info.textContent = 'Fonte: Prefeitura de Campo Verde. Consulta: ' + new Date(data.consultado_em).toLocaleString('pt-BR',{timeZone:'America/Cuiaba'}) + '. Lista parcial de convênios; não representa todos os repasses. Confira valores, beneficiários e autoria na fonte.';
+      if (!Number.isFinite(Date.parse(data.consultado_em)) || Date.now()-Date.parse(data.consultado_em)>30*60*60*1000) info.textContent += ' ⚠️ Dados possivelmente desatualizados: confirme na fonte oficial.';
       function render() {
         const q = norm(search.value);
         const rows = data.registros.filter(x => norm([x.numero,x.data,x.titulo,x.objeto,x.categoria,x.subcategoria,x.concedente,x.convenente].join(' ')).includes(q));
