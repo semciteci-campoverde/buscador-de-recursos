@@ -1,0 +1,41 @@
+name: Validar filtro estadual
+on:
+  push:
+    branches: [verificacao-fontes-20261209]
+    paths: ['.github/workflows/testar-filtro-estadual.yml']
+permissions:
+  contents: read
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          python - <<'PY'
+          import re, json, urllib.request, urllib.parse, unicodedata
+          base='https://transparencia.cge.mt.gov.br'
+          html=urllib.request.urlopen(base+'/convenios',timeout=30).read().decode()
+          main=re.search(r'<script[^>]+src="(/assets/[^"]+\.js)"',html).group(1)
+          body=urllib.request.urlopen(base+main,timeout=30).read().decode()
+          key=re.search(r'"X-API-Key":typeof import\.meta<"u"&&"([^"]+)"',body).group(1)
+          headers={'X-API-Key':key,'Accept':'application/json','Origin':base}
+          api='https://transparencia-api.cge.mt.gov.br/api/v1/sigcon/convenios/'
+          def get(path,params):
+              req=urllib.request.Request(api+path+'?'+urllib.parse.urlencode(params),headers=headers)
+              with urllib.request.urlopen(req,timeout=90) as response: return json.load(response)
+          def fetch(search):
+              params={'ano':2026}
+              if search: params['search']=search
+              total=get('total',params)[0]['total']
+              allrows=[]
+              for offset in range(0,total,250):
+                  allrows+=get('listagem',dict(params,limit=250,offset=offset))
+              if len(allrows)!=total: raise Exception('pagina incompleta')
+              return allrows
+          norm=lambda s: ''.join(c for c in unicodedata.normalize('NFKD',str(s or '')) if not unicodedata.combining(c)).upper()
+          allrows=fetch(None); filtered=fetch('CAMPO VERDE')
+          expected={r['conv_id'] for r in allrows if 'CAMPO VERDE' in norm(r.get('conv_ent_prop')) or 'CAMPO VERDE' in norm(r.get('conv_objeto'))}
+          actual={r['conv_id'] for r in filtered}
+          print('total geral',len(allrows),'relacionados',len(expected),'retornados pelo filtro',len(actual),'omitidos',len(expected-actual))
+          if expected-actual: raise Exception('O filtro estadual omitiu registros de Campo Verde')
+          PY
