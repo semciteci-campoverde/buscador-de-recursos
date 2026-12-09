@@ -38,6 +38,6 @@ const {chromium}=require('playwright');
   await page.addInitScript(() => { const original=Date.now; Date.now=()=>original()+31*60*60*1000; });
   await page.reload({waitUntil:'load'});
   await page.getByText('Dados possivelmente desatualizados:',{exact:false}).first().waitFor({timeout:15000});
-  ok((await page.getByText('Dados possivelmente desatualizados:',{exact:false}).count())===3,'alerta não apareceu nas três fontes');
+  ok((await page.getByText('Dados possivelmente desatualizados:',{exact:false}).count())===4,'alerta não apareceu nas quatro fontes');
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
