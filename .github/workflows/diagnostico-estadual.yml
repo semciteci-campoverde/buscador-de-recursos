@@ -20,6 +20,9 @@ jobs:
           source=urllib.request.urlopen(base+path,timeout=30).read().decode()
           m=re.search(r'"X-API-Key":typeof import\.meta<"u"&&"([^"]+)"',source)
           if not m: raise ValueError('Não foi possível identificar a configuração pública de acesso')
+          for hit in re.finditer(r'getConvenios',source):
+              if hit.start()>source.find('getConvenios')+500:
+                  print('CALLSITE',source[max(hit.start()-1800,0):hit.start()+500])
           headers={'X-API-Key':m.group(1),'Accept':'application/json','Origin':base}
           api='https://transparencia-api.cge.mt.gov.br'
           for path,query in [('/api/v1/sigcon/convenios/anos',{}),('/api/v1/sigcon/convenios/listagem',{'ano':'2026','limit':'2','offset':'0'})]:
