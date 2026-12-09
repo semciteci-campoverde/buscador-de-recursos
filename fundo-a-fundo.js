@@ -8,7 +8,7 @@ const count=document.createElement('p'),list=document.createElement('div');sec.a
 const norm=x=>String(x??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const fmt=x=>typeof x==='number'?x.toLocaleString('pt-BR',{style:'currency',currency:'BRL'}):'Não informado';
 const line=(box,label,value)=>{if(value===null||value===undefined||value==='')return;const p=document.createElement('p'),b=document.createElement('b');b.textContent=label+': ';p.append(b,document.createTextNode(String(value)));box.append(p)};
-fetch('./dados/fundo-a-fundo.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Falha');return r.json()}).then(d=>{
+fetch(location.hostname.endsWith('.github.io') ? 'https://raw.githubusercontent.com/semciteci-campoverde/buscador-de-recursos/main/dados/fundo-a-fundo.json?t='+Date.now() : './dados/fundo-a-fundo.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Falha');return r.json()}).then(d=>{
  if(!Array.isArray(d.planos)||d.planos.length!==d.total_planos)throw Error('Dados incompletos');
  info.textContent='Fonte: Transferegov · consulta em '+new Date(d.consultado_em).toLocaleString('pt-BR',{timeZone:'America/Cuiaba'})+'. Abrange os planos deste módulo para o município, não todos os repasses fundo a fundo. Valores dos planos não comprovam pagamento.';
  let link=document.createElement('a');link.href='https://api-publica.transferegov.gestao.gov.br/fundoafundo/docs';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Consultar API oficial ↗';sec.insertBefore(link,search);
