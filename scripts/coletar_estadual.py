@@ -46,13 +46,13 @@ def main():
     found={}; total_pages=0
     for year in sorted(set(years),reverse=True):
         print("Consultando exercício",year,flush=True)
-        total_obj=get(root+"total",{"ano":year})
+        total_obj=get(root+"total",{"ano":year,"search":"CAMPO VERDE"})
         if not isinstance(total_obj,list) or len(total_obj)!=1 or not isinstance(total_obj[0].get("total"),int): raise ValueError("Total inválido para o exercício")
         total=total_obj[0]["total"]
         if total<0 or total>100000: raise ValueError("Quantidade inesperada no exercício")
         offset=0; seen=set()
         while offset<total:
-            rows=get(root+"listagem",{"ano":year,"limit":250,"offset":offset})
+            rows=get(root+"listagem",{"ano":year,"search":"CAMPO VERDE","limit":250,"offset":offset})
             total_pages+=1
             if not isinstance(rows,list) or not rows or len(rows)>250: raise ValueError("Página inválida ou incompleta")
             for row in rows:
@@ -70,7 +70,7 @@ def main():
         if len(seen)!=total: raise ValueError("Paginação não coincide com o total")
     result={"fonte":PORTAL+"/convenios","consultado_em":datetime.now(timezone.utc).isoformat(),
       "exercicios":sorted(set(years)),
-      "cobertura":"Convênios no portal SIGCON com menção a Campo Verde no proponente ou objeto. Menção não comprova que todo o valor beneficie Campo Verde; não cobre todos os repasses estaduais. Confirme valores e situação no portal.",
+      "cobertura":"Busca textual por Campo Verde no portal SIGCON, filtrada novamente no proponente ou objeto. Menção não comprova que todo o valor beneficie Campo Verde; não cobre todos os repasses estaduais. Confirme valores e situação no portal.",
       "total":len(found),"registros":sorted(found.values(),key=lambda x:(x.get("exercicio") or 0,x.get("conv_id") or 0),reverse=True)}
     dest=Path("dados/convenios-estaduais.json");dest.parent.mkdir(exist_ok=True)
     tmp=dest.with_suffix(".tmp");tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(dest)
