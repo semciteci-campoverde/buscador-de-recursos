@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Indexa convênios públicos SIGCON que mencionam Campo Verde."""
-import json, re, sys, unicodedata
+import json, re, sys, time, unicodedata
+from urllib.error import HTTPError, URLError
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -15,9 +16,17 @@ FIELDS=("conv_id","conv_numero","conv_ent_concede","conv_ent_prop","conv_objeto"
 def normalize(value):
     return ''.join(c for c in unicodedata.normalize("NFKD",str(value or "")) if not unicodedata.combining(c)).upper()
 def read(url,headers=None):
-    with urlopen(Request(url,headers=headers or {"User-Agent":"BRF-CampoVerde/1.0"}),timeout=60) as response:
-        if response.status!=200: raise ValueError("Resposta HTTP inesperada")
-        data=response.read(15000001)
+    data=None
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url,headers=headers or {"User-Agent":"BRF-CampoVerde/1.0"}),timeout=90) as response:
+                if response.status!=200: raise ValueError("Resposta HTTP inesperada")
+                data=response.read(15000001)
+            break
+        except (HTTPError, URLError, TimeoutError) as exc:
+            if isinstance(exc, HTTPError) and exc.code < 500: raise
+            if attempt == 2: raise
+            time.sleep(2*(attempt+1))
     if len(data)>15000000: raise ValueError("Resposta acima do limite")
     return data
 def main():
@@ -36,6 +45,7 @@ def main():
     if not isinstance(years,list) or not years or not all(isinstance(y,int) for y in years): raise ValueError("Lista de exercícios inválida")
     found={}; total_pages=0
     for year in sorted(set(years),reverse=True):
+        print("Consultando exercício",year,flush=True)
         total_obj=get(root+"total",{"ano":year})
         if not isinstance(total_obj,list) or len(total_obj)!=1 or not isinstance(total_obj[0].get("total"),int): raise ValueError("Total inválido para o exercício")
         total=total_obj[0]["total"]
