@@ -2,7 +2,7 @@
   "fonte": "https://api-publica.transferegov.gestao.gov.br/especiais/docs",
   "beneficiario": "Município de Campo Verde - MT",
   "consulta_cnpj": "24950495000188",
-  "consultado_em": "2026-12-09T11:49:01.823285+00:00",
+  "consultado_em": "2026-12-09T12:00:52.774112+00:00",
   "cobertura": "Planos de transferências especiais do Transferegov para o CNPJ da Prefeitura. Valores dos planos não são comprovação de pagamento. A mesma emenda pode ter mais de um plano; não some os planos automaticamente.",
   "total_planos": 7,
   "planos": [
