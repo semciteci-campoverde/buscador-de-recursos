@@ -18,7 +18,7 @@
   root.append(title, info, search, count, list);
   document.body.appendChild(root);
   const norm = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  fetch('./dados/convenios-municipais.json', {cache:'no-cache'})
+  fetch(location.hostname.endsWith('.github.io') ? 'https://raw.githubusercontent.com/semciteci-campoverde/buscador-de-recursos/main/dados/convenios-municipais.json?t='+Date.now() : './dados/convenios-municipais.json', {cache:'no-cache'})
     .then(r => { if (!r.ok) throw Error('Fonte indisponível'); return r.json(); })
     .then(data => {
       if (!Array.isArray(data.registros) || data.registros.length !== data.total) throw Error('Base incompleta');
