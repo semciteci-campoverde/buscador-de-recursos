@@ -21,6 +21,9 @@ jobs:
           for path in scripts:
               if not path.startswith('/assets/'): continue
               source=urllib.request.urlopen(urllib.parse.urljoin(base,path),timeout=30).read().decode()
+              for term in ('/api/v1/sigcon/convenios/listagem','/api/v1/sigcon/convenios/total'):
+                  for hit in re.finditer(re.escape(term),source):
+                      print('CONTEXTO',term,source[max(0,hit.start()-1200):hit.end()+1200])
               hits=set(re.findall(r'https?://[^"\\\x27\s<>]{8,180}',source))
               hits.update(re.findall(r'["\x27](/api/[^"\x27\s]{3,120})["\x27]',source))
               for value in sorted(hits):
