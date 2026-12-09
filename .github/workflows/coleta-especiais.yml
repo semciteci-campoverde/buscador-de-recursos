@@ -1,0 +1,41 @@
+name: Coleta Transferegov especiais
+on:
+  push:
+    branches: [integracao-federal-20261209]
+    paths: ['scripts/coletar_especiais.py', '.github/workflows/coleta-especiais.yml']
+  pull_request:
+    paths: ['scripts/coletar_especiais.py', '.github/workflows/coleta-especiais.yml']
+  schedule:
+    - cron: '25 12,22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/coletar_especiais.py
+      - run: python scripts/coletar_especiais.py
+      - name: Validar dados e sigilo de campos não usados
+        run: |
+          python -c "import json; d=json.load(open('dados/transferencias-especiais.json')); assert len(d['planos'])==d['total_planos']; assert all('numero_conta_plano_acao' not in x for x in d['planos'])"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transferencias-especiais
+          path: dados/transferencias-especiais.json
+      - name: Atualizar base
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/transferencias-especiais.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza planos de transferências especiais"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
