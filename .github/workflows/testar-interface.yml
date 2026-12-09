@@ -1,0 +1,25 @@
+name: Testar interface BRF
+on:
+  push:
+    branches: [correcao-confiabilidade-20261208]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  interface:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Instalar navegador de testes
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Testar aplicativo no navegador
+        run: |
+          python3 -m http.server 8765 > /tmp/brf-http.log 2>&1 &
+          node tests/testar-interface.cjs

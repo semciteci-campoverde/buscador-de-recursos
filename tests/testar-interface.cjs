@@ -1,0 +1,26 @@
+const {chromium}=require('playwright');
+(async () => {
+  const browser=await chromium.launch({headless:true});
+  const page=await browser.newPage({viewport:{width:1280,height:800}});
+  const failures=[];
+  page.on('pageerror', e => failures.push(e.message));
+  const ok=(condition,message)=>{if(!condition)throw new Error(message)};
+  await page.goto('http://127.0.0.1:8765/',{waitUntil:'load'});
+  await page.getByText('Emendas identificadas para Campo Verde',{exact:false}).first().waitFor();
+  await page.locator('#brf-diretos-seguros').waitFor();
+  await page.locator('#brf-consulta-municipal').waitFor();
+  const input=page.getByLabel('Pesquisar convênios municipais');
+  await page.getByText(/\d+ de \d+ registros encontrados/).waitFor({timeout:15000});
+  await input.fill('Romancini');
+  await page.getByText(/1 de \d+ registros encontrados/).waitFor();
+  await page.locator('#brf-consulta-municipal details summary').click();
+  await page.getByText('R$ 658.138,44',{exact:false}).last().waitFor();
+  ok((await page.locator('#brf-consulta-municipal a').first().getAttribute('href')).includes('campo-verde-881'),'link de fonte incorreto');
+  await page.locator('#brf-diretos-seguros [data-grupo="estadual"]').click();
+  await page.getByText('Ginásio Joubert Isaías Romancini — piso e assentos').waitFor();
+  await page.getByRole('button',{name:'2026',exact:true}).first().click();
+  ok(await page.getByText('Emendas identificadas para Campo Verde',{exact:false}).count()>0,'filtro interrompeu painel');
+  ok(!failures.length,'Erro JavaScript: '+failures.join('; '));
+  console.log('OK: busca, dados, links, filtros e painel de repasses');
+  await browser.close();
+})().catch(e=>{console.error(e);process.exit(1)});
