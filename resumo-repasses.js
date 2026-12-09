@@ -10,7 +10,7 @@
   function montar() {
     try {
       if (document.getElementById('brf-resumo-diretos')) return true;
-      const titulo = Array.from(document.querySelectorAll('#root *')).find(el => el.children.length === 0 && el.textContent.trim().includes('Todas as emendas destinadas a Campo Verde'));
+      const titulo = Array.from(document.querySelectorAll('#root *')).find(el => el.children.length === 0 && el.textContent.trim().includes('Emendas identificadas para Campo Verde'));
       if (!titulo || !document.getElementById('brf-diretos-seguros')) return false;
       const resumo = document.createElement('section');
       resumo.id = 'brf-resumo-diretos';
