@@ -1,8 +1,8 @@
 {
   "fonte": "https://transparencia.campoverde.mt.gov.br/Convenios/Convenios--acordos-repassados/",
-  "consultado_em": "2026-12-08T20:41:23.392964+00:00",
+  "consultado_em": "2026-12-09T11:36:20.115090+00:00",
   "paginas": 16,
-  "total": 157,
+  "total": 156,
   "cobertura": "Somente convênios publicados no portal municipal. Não abrange automaticamente todas as emendas, transferências estaduais, federais ou fundo a fundo. Valores e autoria requerem conferência.",
   "registros": [
     {
@@ -424,25 +424,6 @@
       "objeto": "CONSTRUÇÃO DE UNIDADE ESCOLAR COM 24 SALAS - CENTRO EDUCACIONAL INTEGRADO - CEI, LOCALIZADO NO MUNICÍPIO DE CAMPO VERDE - MT."
     },
     {
-      "id": "878",
-      "fonte": "https://transparencia.campoverde.mt.gov.br/Convenios/Convenios--acordos-repassados/Prefeitura-municipal-de-campo-verde-878",
-      "numero": "1223/2025",
-      "data": "15/12/2025",
-      "categoria": "CONVÊNIO 1223/2025",
-      "subcategoria": "TERMO DE CONVÊNIO",
-      "concedente": "",
-      "convenente": "",
-      "vigencia": "",
-      "valor_total": "",
-      "valor_concedente": "",
-      "valor_convenente": "",
-      "valor_aditivo": "",
-      "valores_repassados": "",
-      "valores_recebidos": "",
-      "titulo": "PREFEITURA MUNICIPAL DE CAMPO VERDE",
-      "objeto": "AQUISIÇÃO E INSTALAÇÃO DE PISO MODULAR ESPORTIVOS E ASSENTOS INDIVIDUAIS PARA ARQUIBANCADAS, A SEREM IMPLANTADOS NO GINÁSIO MUNICIPAL DE ESPORTES JOUBERT ISAÍAS ROMANCINI EM CAMPO VERDE/MT."
-    },
-    {
       "id": "881",
       "fonte": "https://transparencia.campoverde.mt.gov.br/Convenios/Convenios--acordos-repassados/Prefeitura-municipal-de-campo-verde-881",
       "numero": "1223",
@@ -459,7 +440,10 @@
       "valores_repassados": "R$ 2.653,56",
       "valores_recebidos": "R$ 658.138,44",
       "titulo": "Prefeitura Municipal de Campo Verde",
-      "objeto": "AQUISIÇÃO E INSTALAÇÃO DE PISO MODULAR ESPORTIVOS E ASSENTOS INDIVIDUAIS PARA ARQUIBANCADAS, A SEREM IMPLANTADOS NO GINÁSIO MUNICIPAL DE ESPORTES JOUBERT ISAÍAS ROMANCINI EM CAMPO VERDE/MT."
+      "objeto": "AQUISIÇÃO E INSTALAÇÃO DE PISO MODULAR ESPORTIVOS E ASSENTOS INDIVIDUAIS PARA ARQUIBANCADAS, A SEREM IMPLANTADOS NO GINÁSIO MUNICIPAL DE ESPORTES JOUBERT ISAÍAS ROMANCINI EM CAMPO VERDE/MT.",
+      "fontes_relacionadas": [
+        "https://transparencia.campoverde.mt.gov.br/Convenios/Convenios--acordos-repassados/Prefeitura-municipal-de-campo-verde-878"
+      ]
     },
     {
       "id": "2103",
