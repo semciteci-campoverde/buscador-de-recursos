@@ -1,7 +1,7 @@
 name: Coleta Transferegov especiais
 on:
   push:
-    branches: [integracao-federal-20261209, verificacao-fontes-20261209]
+    branches: [integracao-federal-20261209, verificacao-fontes-20261209, resiliencia-federal-20261209]
     paths: ['scripts/coletar_especiais.py', 'scripts/coletar_fundo.py', '.github/workflows/coleta-especiais.yml']
   pull_request:
     paths: ['scripts/coletar_especiais.py', 'scripts/coletar_fundo.py', '.github/workflows/coleta-especiais.yml']
