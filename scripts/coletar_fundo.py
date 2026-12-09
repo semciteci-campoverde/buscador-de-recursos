@@ -21,7 +21,8 @@ FIELDS = ("id_plano_acao", "codigo_plano_acao", "data_inicio_vigencia_plano_acao
 def main():
     page, expected, records, seen = 1, None, [], set()
     while True:
-        params = {"codigo_ibge_municipio_ente_recebedor_plano_acao": IBGE,
+        params = {"nome_municipio_ente_recebedor_plano_acao": "Campo Verde",
+                  "uf_ente_recebedor_plano_acao": "MT",
                   "pagina": page, "tamanho_da_pagina": 200}
         url = BASE + "planos-acao?" + urlencode(params)
         with urlopen(Request(url, headers={"Accept":"application/json","User-Agent":"BRF-CampoVerde/1.0"}),timeout=45) as response:
