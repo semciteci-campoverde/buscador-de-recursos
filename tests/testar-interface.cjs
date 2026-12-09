@@ -15,7 +15,7 @@ const {chromium}=require('playwright');
   await page.getByText(/1 de \d+ registros encontrados/).waitFor();
   await page.locator('#brf-consulta-municipal details summary').click();
   await page.getByText('R$ 658.138,44',{exact:false}).last().waitFor();
-  ok((await page.locator('#brf-consulta-municipal a').getAttribute('href')).includes('campo-verde-881'),'link de fonte incorreto');
+  ok((await page.locator('#brf-consulta-municipal a').first().getAttribute('href')).includes('campo-verde-881'),'link de fonte incorreto');
   await page.locator('#brf-diretos-seguros [data-grupo="estadual"]').click();
   await page.getByText('Ginásio Joubert Isaías Romancini — piso e assentos').waitFor();
   await page.getByRole('button',{name:'2026',exact:true}).first().click();
