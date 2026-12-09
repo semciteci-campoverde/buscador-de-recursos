@@ -68,7 +68,33 @@ def collect(fetcher=fetch):
             if item['id'] in records and records[item['id']]!=item: raise ValueError('Identificador duplicado com dados divergentes')
             records[item['id']]=item
         if page>=last: break
-    return list(records.values()),last
+    # Agrupa somente quando data, número/ano e objeto extenso coincidirem.
+    # Registros que não possuem evidência suficiente permanecem separados.
+    grouped={}
+    for item in records.values():
+        num=re.fullmatch(r'0*(\d+)(?:\s*/\s*(\d{4}))?',item['numero'].strip())
+        date=re.fullmatch(r'\d{2}/\d{2}/(\d{4})',item['data'])
+        obj=' '.join(item['objeto'].casefold().split())
+        if num and date and len(obj)>=35:
+            year=num.group(2) or date.group(1)
+            key=(int(num.group(1)),year,item['data'],obj)
+        else:
+            key=('id',item['id'])
+        if key not in grouped:
+            grouped[key]=item
+        else:
+            old=grouped[key]
+            # Se dados financeiros ou partes discordarem, não presume duplicidade.
+            fields=('concedente','convenente','valor_total','valor_concedente','valor_convenente')
+            conflict=any(old.get(k) and item.get(k) and old[k].casefold()!=item[k].casefold() for k in fields)
+            if conflict:
+                grouped[('id',item['id'])]=item
+                continue
+            score=lambda x: sum(bool(x.get(k)) for k in fields)
+            best,other=(item,old) if score(item)>score(old) else (old,item)
+            best['fontes_relacionadas']=list(dict.fromkeys(best.get('fontes_relacionadas',[])+[other['fonte']]+other.get('fontes_relacionadas',[])))
+            grouped[key]=best
+    return list(grouped.values()),last
 
 if __name__=='__main__':
     try:
