@@ -10,23 +10,24 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - name: Identificar dados públicos do portal
+      - name: Conferir resposta pública
         run: |
           python - <<'PY'
-          import re, urllib.request, urllib.parse
+          import re, urllib.request, urllib.parse, json
           base='https://transparencia.cge.mt.gov.br'
-          h=urllib.request.urlopen(base+'/convenios',timeout=30).read().decode()
-          scripts=re.findall(r'<script[^>]+src="([^"]+)"',h)
-          print('Scripts identificados:',scripts)
-          for path in scripts:
-              if not path.startswith('/assets/'): continue
-              source=urllib.request.urlopen(urllib.parse.urljoin(base,path),timeout=30).read().decode()
-              for term in ('getConvenios(',):
-                  for hit in list(re.finditer(re.escape(term),source))[1:5]:
-                      print('CHAMADA',source[max(0,hit.start()-1400):hit.end()+500])
-              hits=set(re.findall(r'https?://[^"\\\x27\s<>]{8,180}',source))
-              hits.update(re.findall(r'["\x27](/api/[^"\x27\s]{3,120})["\x27]',source))
-              for value in sorted(hits):
-                  if any(x in value.lower() for x in ('conven','sigcon','transparencia','api.')):
-                      print(value[:200])
+          html=urllib.request.urlopen(base+'/convenios',timeout=30).read().decode()
+          path=re.search(r'<script[^>]+src="(/assets/[^"]+\.js)"',html).group(1)
+          source=urllib.request.urlopen(base+path,timeout=30).read().decode()
+          m=re.search(r'"X-API-Key":typeof import\.meta<"u"&&"([^"]+)"',source)
+          if not m: raise ValueError('Não foi possível identificar a configuração pública de acesso')
+          headers={'X-API-Key':m.group(1),'Accept':'application/json','Origin':base}
+          api='https://transparencia-api.cge.mt.gov.br'
+          for path,query in [('/api/v1/sigcon/convenios/anos',{}),('/api/v1/sigcon/convenios/listagem',{'ano':'2026','limit':'2','offset':'0'})]:
+            req=urllib.request.Request(api+path+'?'+urllib.parse.urlencode(query),headers=headers)
+            try:
+              with urllib.request.urlopen(req,timeout=60) as resp:
+                obj=json.load(resp)
+              print('ROTA',path,'TIPO',type(obj).__name__,'TAMANHO',len(obj))
+              print('AMOSTRA',json.dumps(obj[:1] if isinstance(obj,list) else obj,ensure_ascii=False)[:4000])
+            except Exception as exc: print('ERRO',path,str(exc))
           PY
