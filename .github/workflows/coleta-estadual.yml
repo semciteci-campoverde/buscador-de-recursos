@@ -20,6 +20,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m py_compile scripts/coletar_estadual.py
+      - run: python tests/test_estadual.py
       - run: python scripts/coletar_estadual.py
       - name: Validar índice estadual
         run: |
