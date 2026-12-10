@@ -8,21 +8,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
-      - name: Verificar documentação oficial
+      - name: Conferir respostas
         run: |
           python - <<'PY'
-          import json,urllib.request
-          urls=['https://api-publica.transferegov.gestao.gov.br/parcerias/openapi.json','https://api-publica.transferegov.gestao.gov.br/discricionarias/openapi.json','https://sapl.campoverde.mt.leg.br/api/norma/tiponormajuridica/']
+          import json,urllib.request,urllib.parse
+          urls=[
+           'https://api-publica.transferegov.gestao.gov.br/discricionarias/propostas?cod_munic_ibge=5102678&tamanho_da_pagina=2&pagina=1',
+           'https://api-publica.transferegov.gestao.gov.br/parcerias/proposta?cd_ibge_recebedor=5102678&tamanho_da_pagina=2&pagina=1',
+           'https://sapl.campoverde.mt.leg.br/api/norma/tiponormajuridica/',
+           'https://sapl.campoverde.mt.leg.br/api/norma/normajuridica/?page=1'
+          ]
           for url in urls:
             try:
-              with urllib.request.urlopen(url,timeout=50) as r: d=json.load(r)
+              with urllib.request.urlopen(url,timeout=60) as r: data=json.load(r)
               print('FONTE',url)
-              if 'paths' in d:
-                for path,methods in d['paths'].items():
-                  if any(s in path.lower() for s in ('parceria','instrumento','convenio','programa','proposta')):
-                    for meth,details in methods.items():
-                      if meth=='get':
-                        print(path, [(p.get('name'),p.get('description','')[:80]) for p in details.get('parameters',[])])
-              else: print(json.dumps(d,ensure_ascii=False)[:12000])
-            except Exception as e: print(type(e).__name__,str(e))
+              if 'norma/tiponorma' in url: print(json.dumps(data,ensure_ascii=False)[:8000])
+              elif isinstance(data,dict):
+                print('ESTRUTURA',list(data.keys()))
+                for key,value in data.items():
+                  if isinstance(value,list): print('QUANTIDADE',key,len(value),'CAMPOS', list(value[0].keys()) if value and isinstance(value[0],dict) else [])
+                  elif not isinstance(value,dict): print(key,str(value)[:200])
+              elif isinstance(data,list): print('LISTA',len(data),'CAMPOS',list(data[0].keys()) if data else [])
+            except Exception as e: print('ERRO',type(e).__name__,str(e))
           PY
