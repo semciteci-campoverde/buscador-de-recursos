@@ -4,14 +4,16 @@ jobs:
   consultar:
     runs-on: ubuntu-latest
     steps:
-      - name: Consultar documentação e fonte
+      - name: Examinar base pública
         run: |
           python - <<'PY'
-          import urllib.request
-          base='https://apiapex.tesouro.gov.br/aria/v1/transferencias_constitucionais/custom/'
-          for endpoint in ['estados','municipios?p_nome=CAMPO%20VERDE','transferencias','por_estado_municipio?p_municipio=5102678&p_ano=2026']:
-            try:
-              with urllib.request.urlopen(base+endpoint,timeout=45) as r:
-                print(endpoint, r.status, r.read(3000).decode())
-            except Exception as e: print(endpoint,repr(e))
+          from urllib.request import urlopen
+          url='https://www.tesourotransparente.gov.br/ckan/dataset/3b5a779d-78f5-4602-a6b7-23ece6d60f27/resource/d69ff32a-6681-4114-81f0-233bb6b17f58/download/fpm-por-municipio.csv'
+          try:
+            with urlopen(url,timeout=60) as r:
+              print('STATUS',r.status,'CONTENT',r.headers.get('Content-Type'))
+              for i in range(4): print(repr(r.readline(10000)))
+          except Exception as exc:
+            print('FALHA',repr(exc))
+            raise
           PY
