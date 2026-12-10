@@ -1,0 +1,332 @@
+{
+  "consultado_em": "2026-12-10T13:39:48.448813-04:00",
+  "fonte": "Câmara Municipal de Campo Verde – API dados abertos despesas_v1",
+  "fonte_url": "https://www.gp.srv.br/transparencia_campoverde/servlet/api_dados_abertos?2",
+  "escopo": "Despesas orçamentárias por natureza; não inclui necessariamente todas as saídas financeiras ou despesas extraorçamentárias.",
+  "anos": [
+    {
+      "ano": 2023,
+      "meses_conferidos": 12,
+      "totais": {
+        "vlr_empenhado": 6903299.03,
+        "vlr_liquidado": 6903299.03,
+        "vlr_pago": 6903299.03
+      },
+      "categorias": [
+        {
+          "codigo": "3190110000",
+          "descricao": "VENCIMENTOS E VANTAGENS FIXAS ¿ PESSOAL CIVIL",
+          "vlr_empenhado": 3994876.08,
+          "vlr_liquidado": 3994876.08,
+          "vlr_pago": 3994876.08
+        },
+        {
+          "codigo": "3190130000",
+          "descricao": "OBRIGAÇÕES PATRONAIS",
+          "vlr_empenhado": 589322.97,
+          "vlr_liquidado": 589322.97,
+          "vlr_pago": 589322.97
+        },
+        {
+          "codigo": "3191130000",
+          "descricao": "OBRIGAÇÕES PATRONAIS",
+          "vlr_empenhado": 264153.71,
+          "vlr_liquidado": 264153.71,
+          "vlr_pago": 264153.71
+        },
+        {
+          "codigo": "3390140000",
+          "descricao": "DIÁRIAS - CIVIL",
+          "vlr_empenhado": 8850.0,
+          "vlr_liquidado": 8850.0,
+          "vlr_pago": 8850.0
+        },
+        {
+          "codigo": "3390300000",
+          "descricao": "MATERIAL DE CONSUMO",
+          "vlr_empenhado": 43553.69,
+          "vlr_liquidado": 43553.69,
+          "vlr_pago": 43553.69
+        },
+        {
+          "codigo": "3390390000",
+          "descricao": "OUTROS SERVIÇOS DE TERCEIROS ¿ PESSOA JURÍDICA",
+          "vlr_empenhado": 228504.76,
+          "vlr_liquidado": 228504.76,
+          "vlr_pago": 228504.76
+        },
+        {
+          "codigo": "3390400000",
+          "descricao": "SERVIÇOS DE TECNOLOGIA DA INFORMAÇÃO E COMUNICAÇÃO - PESSOA JURÍDICA",
+          "vlr_empenhado": 39375.0,
+          "vlr_liquidado": 39375.0,
+          "vlr_pago": 39375.0
+        },
+        {
+          "codigo": "3390460000",
+          "descricao": "AUXÍLIO-ALIMENTAÇÃO",
+          "vlr_empenhado": 287672.3,
+          "vlr_liquidado": 287672.3,
+          "vlr_pago": 287672.3
+        },
+        {
+          "codigo": "3390930000",
+          "descricao": "INDENIZAÇÕES E RESTITUIÇÕES",
+          "vlr_empenhado": 1255681.86,
+          "vlr_liquidado": 1255681.86,
+          "vlr_pago": 1255681.86
+        },
+        {
+          "codigo": "4490520000",
+          "descricao": "EQUIPAMENTOS E MATERIAL PERMANENTE",
+          "vlr_empenhado": 191308.66,
+          "vlr_liquidado": 191308.66,
+          "vlr_pago": 191308.66
+        }
+      ]
+    },
+    {
+      "ano": 2024,
+      "meses_conferidos": 12,
+      "totais": {
+        "vlr_empenhado": 6899537.22,
+        "vlr_liquidado": 6899537.22,
+        "vlr_pago": 6899537.22
+      },
+      "categorias": [
+        {
+          "codigo": "3190110000",
+          "descricao": "VENCIMENTOS E VANTAGENS FIXAS ¿ PESSOAL CIVIL",
+          "vlr_empenhado": 4370306.76,
+          "vlr_liquidado": 4370306.76,
+          "vlr_pago": 4370306.76
+        },
+        {
+          "codigo": "3190130000",
+          "descricao": "OBRIGAÇÕES PATRONAIS",
+          "vlr_empenhado": 262389.26,
+          "vlr_liquidado": 262389.26,
+          "vlr_pago": 262389.26
+        },
+        {
+          "codigo": "3191130000",
+          "descricao": "OBRIGAÇÕES PATRONAIS",
+          "vlr_empenhado": 281506.31,
+          "vlr_liquidado": 281506.31,
+          "vlr_pago": 281506.31
+        },
+        {
+          "codigo": "3390140000",
+          "descricao": "DIÁRIAS - CIVIL",
+          "vlr_empenhado": 13050.0,
+          "vlr_liquidado": 13050.0,
+          "vlr_pago": 13050.0
+        },
+        {
+          "codigo": "3390300000",
+          "descricao": "MATERIAL DE CONSUMO",
+          "vlr_empenhado": 44794.17,
+          "vlr_liquidado": 44794.17,
+          "vlr_pago": 44794.17
+        },
+        {
+          "codigo": "3390390000",
+          "descricao": "OUTROS SERVIÇOS DE TERCEIROS ¿ PESSOA JURÍDICA",
+          "vlr_empenhado": 340558.1,
+          "vlr_liquidado": 340558.1,
+          "vlr_pago": 340558.1
+        },
+        {
+          "codigo": "3390460000",
+          "descricao": "AUXÍLIO-ALIMENTAÇÃO",
+          "vlr_empenhado": 296376.31,
+          "vlr_liquidado": 296376.31,
+          "vlr_pago": 296376.31
+        },
+        {
+          "codigo": "3390930000",
+          "descricao": "INDENIZAÇÕES E RESTITUIÇÕES",
+          "vlr_empenhado": 1279260.31,
+          "vlr_liquidado": 1279260.31,
+          "vlr_pago": 1279260.31
+        },
+        {
+          "codigo": "4490520000",
+          "descricao": "EQUIPAMENTOS E MATERIAL PERMANENTE",
+          "vlr_empenhado": 11296.0,
+          "vlr_liquidado": 11296.0,
+          "vlr_pago": 11296.0
+        }
+      ]
+    },
+    {
+      "ano": 2025,
+      "meses_conferidos": 12,
+      "totais": {
+        "vlr_empenhado": 8092145.94,
+        "vlr_liquidado": 8092145.94,
+        "vlr_pago": 8092145.94
+      },
+      "categorias": [
+        {
+          "codigo": "3190110000",
+          "descricao": "VENCIMENTOS E VANTAGENS FIXAS ¿ PESSOAL CIVIL",
+          "vlr_empenhado": 5007189.66,
+          "vlr_liquidado": 5007189.66,
+          "vlr_pago": 5007189.66
+        },
+        {
+          "codigo": "3190130000",
+          "descricao": "OBRIGAÇÕES PATRONAIS",
+          "vlr_empenhado": 496645.27,
+          "vlr_liquidado": 496645.27,
+          "vlr_pago": 496645.27
+        },
+        {
+          "codigo": "3191130000",
+          "descricao": "OBRIGAÇÕES PATRONAIS",
+          "vlr_empenhado": 272563.41,
+          "vlr_liquidado": 272563.41,
+          "vlr_pago": 272563.41
+        },
+        {
+          "codigo": "3390140000",
+          "descricao": "DIÁRIAS - CIVIL",
+          "vlr_empenhado": 50850.0,
+          "vlr_liquidado": 50850.0,
+          "vlr_pago": 50850.0
+        },
+        {
+          "codigo": "3390300000",
+          "descricao": "MATERIAL DE CONSUMO",
+          "vlr_empenhado": 62461.81,
+          "vlr_liquidado": 62461.81,
+          "vlr_pago": 62461.81
+        },
+        {
+          "codigo": "3390330000",
+          "descricao": "PASSAGENS E DESPESAS COM LOCOMOÇÃO",
+          "vlr_empenhado": 28177.89,
+          "vlr_liquidado": 28177.89,
+          "vlr_pago": 28177.89
+        },
+        {
+          "codigo": "3390390000",
+          "descricao": "OUTROS SERVIÇOS DE TERCEIROS ¿ PESSOA JURÍDICA",
+          "vlr_empenhado": 413271.62,
+          "vlr_liquidado": 413271.62,
+          "vlr_pago": 413271.62
+        },
+        {
+          "codigo": "3390460000",
+          "descricao": "AUXÍLIO-ALIMENTAÇÃO",
+          "vlr_empenhado": 372658.28,
+          "vlr_liquidado": 372658.28,
+          "vlr_pago": 372658.28
+        },
+        {
+          "codigo": "3390930000",
+          "descricao": "INDENIZAÇÕES E RESTITUIÇÕES",
+          "vlr_empenhado": 1339416.6,
+          "vlr_liquidado": 1339416.6,
+          "vlr_pago": 1339416.6
+        },
+        {
+          "codigo": "4490520000",
+          "descricao": "EQUIPAMENTOS E MATERIAL PERMANENTE",
+          "vlr_empenhado": 48911.4,
+          "vlr_liquidado": 48911.4,
+          "vlr_pago": 48911.4
+        }
+      ]
+    },
+    {
+      "ano": 2026,
+      "meses_conferidos": 12,
+      "totais": {
+        "vlr_empenhado": 10192577.88,
+        "vlr_liquidado": 9209438.49,
+        "vlr_pago": 9153262.96
+      },
+      "categorias": [
+        {
+          "codigo": "3190110000",
+          "descricao": "VENCIMENTOS E VANTAGENS FIXAS ¿ PESSOAL CIVIL",
+          "vlr_empenhado": 5052112.79,
+          "vlr_liquidado": 5052112.79,
+          "vlr_pago": 5052112.79
+        },
+        {
+          "codigo": "3190130000",
+          "descricao": "OBRIGAÇÕES PATRONAIS",
+          "vlr_empenhado": 650399.64,
+          "vlr_liquidado": 650399.64,
+          "vlr_pago": 597704.61
+        },
+        {
+          "codigo": "3191130000",
+          "descricao": "OBRIGAÇÕES PATRONAIS",
+          "vlr_empenhado": 262674.84,
+          "vlr_liquidado": 262674.84,
+          "vlr_pago": 262674.84
+        },
+        {
+          "codigo": "3390140000",
+          "descricao": "DIÁRIAS - CIVIL",
+          "vlr_empenhado": 96000.0,
+          "vlr_liquidado": 96000.0,
+          "vlr_pago": 96000.0
+        },
+        {
+          "codigo": "3390300000",
+          "descricao": "MATERIAL DE CONSUMO",
+          "vlr_empenhado": 63125.42,
+          "vlr_liquidado": 60224.75,
+          "vlr_pago": 60224.75
+        },
+        {
+          "codigo": "3390330000",
+          "descricao": "PASSAGENS E DESPESAS COM LOCOMOÇÃO",
+          "vlr_empenhado": 111822.11,
+          "vlr_liquidado": 76345.88,
+          "vlr_pago": 76345.88
+        },
+        {
+          "codigo": "3390390000",
+          "descricao": "OUTROS SERVIÇOS DE TERCEIROS ¿ PESSOA JURÍDICA",
+          "vlr_empenhado": 810229.23,
+          "vlr_liquidado": 612665.1,
+          "vlr_pago": 609184.6
+        },
+        {
+          "codigo": "3390460000",
+          "descricao": "AUXÍLIO-ALIMENTAÇÃO",
+          "vlr_empenhado": 384331.58,
+          "vlr_liquidado": 384331.58,
+          "vlr_pago": 384331.58
+        },
+        {
+          "codigo": "3390930000",
+          "descricao": "INDENIZAÇÕES E RESTITUIÇÕES",
+          "vlr_empenhado": 1397167.56,
+          "vlr_liquidado": 1397167.56,
+          "vlr_pago": 1397167.56
+        },
+        {
+          "codigo": "4490510000",
+          "descricao": "OBRAS E INSTALAÇÕES",
+          "vlr_empenhado": 1309900.0,
+          "vlr_liquidado": 562701.64,
+          "vlr_pago": 562701.64
+        },
+        {
+          "codigo": "4490520000",
+          "descricao": "EQUIPAMENTOS E MATERIAL PERMANENTE",
+          "vlr_empenhado": 54814.71,
+          "vlr_liquidado": 54814.71,
+          "vlr_pago": 54814.71
+        }
+      ]
+    }
+  ]
+}
