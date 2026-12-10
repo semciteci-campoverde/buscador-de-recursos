@@ -21,11 +21,7 @@ jobs:
           python-version: '3.12'
       - name: Coletar e conferir despesas oficiais
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            python scripts/coletar_despesas_camara.py --ano 2026
-          else
-            python scripts/coletar_despesas_camara.py
-          fi
+          python scripts/coletar_despesas_camara.py
       - uses: actions/upload-artifact@v4
         with:
           name: despesas-camara
