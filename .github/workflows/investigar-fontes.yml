@@ -1,25 +1,30 @@
-name: Conferência dos nomes em decretos
+name: Leitura dos decretos digitalizados
 on:
   push:
     branches: [integracao-repasses-homenagens-20261210]
     paths: ['.github/workflows/investigar-fontes.yml']
 jobs:
-  conferencia:
+  leitura:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
-      - run: python -m pip install pypdf
-      - name: Ler decretos oficiais
+      - run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-por
+      - name: Extrair texto para conferência
         run: |
           python - <<'PY'
-          import urllib.request,io
-          from pypdf import PdfReader
+          import urllib.request,subprocess,tempfile,os
           urls=['https://sapl.campoverde.mt.leg.br/media/sapl/public/normajuridica/2024/4853/decreto_leg._131-24.pdf','https://sapl.campoverde.mt.leg.br/media/sapl/public/normajuridica/2023/4628/decreto_leg._128-2023.pdf']
           for u in urls:
             print('DOCUMENTO',u,flush=True)
             try:
-              with urllib.request.urlopen(u,timeout=60) as r: data=r.read(10000000)
-              reader=PdfReader(io.BytesIO(data))
-              print('TEXTO',('\\n'.join((p.extract_text() or '') for p in reader.pages))[:20000],flush=True)
+              with tempfile.TemporaryDirectory() as d:
+                pdf=os.path.join(d,'documento.pdf')
+                with urllib.request.urlopen(u,timeout=60) as r: data=r.read(10000000)
+                open(pdf,'wb').write(data)
+                subprocess.run(['pdftoppm','-r','180','-png',pdf,os.path.join(d,'p')],check=True,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL,timeout=90)
+                for name in sorted(os.listdir(d)):
+                  if name.endswith('.png'):
+                    t=subprocess.run(['tesseract',os.path.join(d,name),'stdout','-l','por'],capture_output=True,text=True,timeout=90)
+                    print('PAGINA',name,'TEXTO',t.stdout[:15000],flush=True)
             except Exception as e:print('ERRO',repr(e),flush=True)
           PY
