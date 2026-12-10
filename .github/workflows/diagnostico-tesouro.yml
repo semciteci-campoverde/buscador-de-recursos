@@ -1,0 +1,17 @@
+name: Diagnóstico Tesouro
+on: [pull_request, workflow_dispatch]
+jobs:
+  consultar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar documentação e fonte
+        run: |
+          python - <<'PY'
+          import urllib.request
+          base='https://apiapex.tesouro.gov.br/aria/v1/transferencias_constitucionais/custom/'
+          for endpoint in ['estados','municipios?p_nome=CAMPO%20VERDE','transferencias','por_estado_municipio?p_municipio=5102678&p_ano=2026']:
+            try:
+              with urllib.request.urlopen(base+endpoint,timeout=45) as r:
+                print(endpoint, r.status, r.read(3000).decode())
+            except Exception as e: print(endpoint,repr(e))
+          PY
