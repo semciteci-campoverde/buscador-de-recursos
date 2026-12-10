@@ -1,0 +1,13 @@
+name: Diagnóstico despesas Câmara
+on: [pull_request]
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar esquema
+        run: |
+          python - <<'PY'
+          import urllib.request
+          u='https://www.gp.srv.br/transparencia_campoverde/static/Resources/jsonSchema/despesa_v1.json'
+          with urllib.request.urlopen(u,timeout=45) as r: print(r.read(100000).decode('utf-8'))
+          PY
