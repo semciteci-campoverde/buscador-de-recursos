@@ -49,7 +49,7 @@ def coletar(dest=Path('dados/transferencias-tesouro.json')):
                     modified=r.headers.get('Last-Modified')
                     parsed=extrair(io.TextIOWrapper(r,encoding='latin-1',newline=''))
                 break
-            except Exception:
+            except (OSError, TimeoutError):
                 if attempt == 2: raise
                 time.sleep(2*(attempt+1))
         fontes.append({'nome':nome,'url':BASE+caminho,'atualizacao_arquivo':modified, **parsed})
