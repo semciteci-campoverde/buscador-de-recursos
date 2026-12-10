@@ -18,15 +18,28 @@ def month(year, month):
     if not isinstance(rows, list) or not rows or rows[0].get('orgao_descricao') != 'DESPESAS':
         raise ValueError(f'Resposta incompleta para {year}/{month}')
     categories = {}
+    current = None
     for row in rows:
         label = str(row.get('orgao_descricao', ''))
         match = re.match(r'^(\d{10})\s*-\s*(.+)$', label)
-        if not match:
+        if match:
+            code, title = match.groups()
+            current = categories.setdefault(code, {'codigo': code, 'descricao': title, 'credores':{}, **{field:D(0) for field in FIELDS}})
+            for field in FIELDS:
+                current[field] += amount(row.get(field))
             continue
-        code, title = match.groups()
-        item = categories.setdefault(code, {'codigo': code, 'descricao': title, **{field:D(0) for field in FIELDS}})
+        creditor = re.match(r'^01\s*-\s*(.+)$', label)
+        if current is not None and creditor:
+            name = creditor.group(1).strip()
+            dest = current['credores'].setdefault(name, {'nome':name, **{field:D(0) for field in FIELDS}})
+            for field in FIELDS:
+                dest[field] += amount(row.get(field))
+        else:
+            current = None
+    for item in categories.values():
         for field in FIELDS:
-            item[field] += amount(row.get(field))
+            if abs(sum((c[field] for c in item['credores'].values()), D(0)) - item[field]) > D('0.05'):
+                raise ValueError(f"Detalhes dos credores não conferem com a categoria {item['codigo']} em {year}/{month}")
     for field in FIELDS:
         if abs(sum((x[field] for x in categories.values()), D(0)) - amount(rows[0].get(field))) > D('0.05'):
             raise ValueError(f'Categorias não conferem com total {field} de {year}/{month}')
@@ -42,10 +55,19 @@ def collect(years):
             groups, total = month(year, m)
             for field in FIELDS: totals[field] += total[field]
             for code, group in groups.items():
-                dest = annual.setdefault(code, {'codigo': code, 'descricao': group['descricao'], **{field:D(0) for field in FIELDS}})
+                dest = annual.setdefault(code, {'codigo': code, 'descricao': group['descricao'], 'credores':{}, **{field:D(0) for field in FIELDS}})
                 for field in FIELDS: dest[field] += group[field]
+                for name, creditor in group['credores'].items():
+                    person = dest['credores'].setdefault(name, {'nome':name,'meses':[], **{field:D(0) for field in FIELDS}})
+                    for field in FIELDS: person[field] += creditor[field]
+                    person['meses'].append({'mes':m, **{field:float(creditor[field]) for field in FIELDS}})
         conv = lambda x: {k:float(v) if isinstance(v,D) else v for k,v in x.items()}
-        result.append({'ano':year,'meses_conferidos':last,'totais':conv(totals),'categorias':[conv(x) for x in sorted(annual.values(),key=lambda x:x['codigo'])]})
+        cats=[]
+        for item in sorted(annual.values(),key=lambda x:x['codigo']):
+            record=conv(item)
+            record['credores']=[conv(x) for x in sorted(item['credores'].values(),key=lambda x:(-x['vlr_pago'],x['nome']))]
+            cats.append(record)
+        result.append({'ano':year,'meses_conferidos':last,'totais':conv(totals),'categorias':cats})
     return {'consultado_em':today.isoformat(), 'fonte':'Câmara Municipal de Campo Verde – API dados abertos despesas_v1', 'fonte_url':'https://www.gp.srv.br/transparencia_campoverde/servlet/api_dados_abertos?2', 'escopo':'Despesas orçamentárias por natureza; não inclui necessariamente todas as saídas financeiras ou despesas extraorçamentárias.', 'anos':result}
 
 if __name__ == '__main__':
