@@ -1,4 +1,4 @@
-name: Diagnóstico de títulos
+name: Conferência de decretos
 on:
   push:
     branches: [integracao-repasses-homenagens-20261210]
@@ -8,15 +8,17 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Conferir decretos no SAPL
+      - name: Verificar decretos
         run: |
           python - <<'PY'
-          import json,urllib.request
-          base='https://sapl.campoverde.mt.leg.br/api/norma/normajuridica/'
-          for param in ['?tipo=3&page=1','?tipo=3&ementa__icontains=cidadao&page=1','?tipo=3&ementa=Cidadão&page=1']:
-            try:
-              with urllib.request.urlopen(base+param,timeout=45) as r:d=json.load(r)
-              print('CONSULTA',param,'PAGINAÇÃO',d.get('pagination'))
-              for x in d.get('results',[])[:4]:print('NORMA',x['id'],x['ano'],x['numero'],x['tipo'],repr(x.get('ementa','')[:200]))
-            except Exception as e:print('ERRO',repr(e))
+          import json,urllib.request,unicodedata
+          base='https://sapl.campoverde.mt.leg.br/api/norma/normajuridica/?tipo=3&page='
+          rows=[]
+          for page in range(1,15):
+            with urllib.request.urlopen(base+str(page),timeout=45) as r:d=json.load(r)
+            rows.extend(d['results'])
+          def norm(s):return ''.join(c for c in unicodedata.normalize('NFKD',s or '') if not unicodedata.combining(c)).upper()
+          found=[r for r in rows if 'CIDADA' in norm(r.get('ementa'))]
+          print('TOTAL',len(rows),'TITULO',len(found))
+          for x in found: print('NORMA',x['id'],x['ano'],x['numero'],repr(x['ementa'][:130]),'ARQUIVO',x.get('texto_integral'))
           PY
