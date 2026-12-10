@@ -1,0 +1,35 @@
+name: Coleta Tesouro Nacional
+on:
+  pull_request:
+    paths: ['scripts/coletar_tesouro.py', 'tests/test_tesouro.py', '.github/workflows/coleta-tesouro.yml']
+  schedule:
+    - cron: '35 13,23 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python tests/test_tesouro.py
+      - run: python scripts/coletar_tesouro.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: transferencias-tesouro
+          path: dados/transferencias-tesouro.json
+      - name: Atualizar base
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/transferencias-tesouro.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza transferências do Tesouro"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
