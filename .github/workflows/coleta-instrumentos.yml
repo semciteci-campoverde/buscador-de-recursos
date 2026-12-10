@@ -14,6 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python -m py_compile scripts/coletar_instrumentos_federais.py
+      - run: python tests/test_instrumentos_federais.py
       - run: python scripts/coletar_instrumentos_federais.py
       - name: Exibir dados para validação
         if: github.event_name == 'pull_request'
