@@ -60,6 +60,8 @@ const {chromium}=require('playwright');
   ok((await instrumento.innerText()).includes('14.119.826,19'),'desembolso do convênio federal ausente');
   ok((await instrumento.innerText()).includes('Possível correspondência no portal municipal'),'correspondência municipal não apresentada');
   ok((await instrumento.locator('a').count())>=3,'faltam fontes de conferência');
+  ok(await page.locator('#brf-mapa-fontes details').count()===13,'mapa de fontes incompleto');
+  ok((await page.locator('#brf-mapa-fontes').innerText()).includes('Fonte identificada')===false,'conteúdo recolhido inesperado');
   ok(!failures.length,'Erro JavaScript: '+failures.join('; '));
   console.log('OK: busca, dados, links, filtros e painel de repasses');
   await page.addInitScript(() => { const original=Date.now; Date.now=()=>original()+31*60*60*1000; });
