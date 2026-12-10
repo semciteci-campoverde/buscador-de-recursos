@@ -18,6 +18,9 @@ jobs:
           python-version: '3.12'
       - run: python tests/test_tesouro.py
       - run: python scripts/coletar_tesouro.py
+      - name: Mostrar amostra para validação
+        if: github.event_name == 'pull_request'
+        run: python -c "import json; print('BRF_DATA:'+json.dumps(json.load(open('dados/transferencias-tesouro.json')),ensure_ascii=True,separators=(',',':')))"
       - uses: actions/upload-artifact@v4
         with:
           name: transferencias-tesouro
