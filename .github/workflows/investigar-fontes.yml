@@ -8,18 +8,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:
+      - run: python -m pip install pypdf
       - name: Ler decretos oficiais
         run: |
           python - <<'PY'
-          import urllib.request,subprocess,tempfile,os
+          import urllib.request,io
+          from pypdf import PdfReader
           urls=['https://sapl.campoverde.mt.leg.br/media/sapl/public/normajuridica/2024/4853/decreto_leg._131-24.pdf','https://sapl.campoverde.mt.leg.br/media/sapl/public/normajuridica/2023/4628/decreto_leg._128-2023.pdf']
           for u in urls:
             print('DOCUMENTO',u,flush=True)
             try:
               with urllib.request.urlopen(u,timeout=60) as r: data=r.read(10000000)
-              with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
-                f.write(data);f.flush()
-                p=subprocess.run(['pdftotext','-layout',f.name,'-'],text=True,capture_output=True,timeout=45)
-                print('RESULTADO',p.returncode,'TEXTO',p.stdout[:20000],flush=True)
+              reader=PdfReader(io.BytesIO(data))
+              print('TEXTO',('\\n'.join((p.extract_text() or '') for p in reader.pages))[:20000],flush=True)
             except Exception as e:print('ERRO',repr(e),flush=True)
           PY
