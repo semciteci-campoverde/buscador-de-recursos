@@ -33,7 +33,9 @@ def extrair(stream):
         for col, ano in anos:
             s = row[col].strip()
             if not s or s in ('-', '...'): continue
-            try: valor = Decimal(s.replace('.', '').replace(',', '.'))
+            negativo = s.startswith('(') and s.endswith(')')
+            numero = s[1:-1] if negativo else s
+            try: valor = Decimal(numero.replace('.', '').replace(',', '.')) * (-1 if negativo else 1)
             except InvalidOperation: raise ValueError('Valor inválido no Tesouro: '+repr(s)+' ano '+str(ano)+' mês '+row[4])
             if not valor.is_finite(): raise ValueError('Valor inválido')
             registros.append({'ano': ano, 'mes': int(row[4]), 'valor': str(valor)})
