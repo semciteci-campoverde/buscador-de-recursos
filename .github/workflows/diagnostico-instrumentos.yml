@@ -1,0 +1,19 @@
+name: Diagnóstico de instrumentos federais
+on: [pull_request]
+jobs:
+  consulta:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Consultar API
+        run: |
+          python - <<'PY'
+          import json,urllib.parse,urllib.request
+          b='https://api-publica.transferegov.gestao.gov.br/discricionarias/instrumento?'
+          for q in [{'nr_convenio':'941698','pagina':1,'tamanho_da_pagina':10},{'id_proposta':'125145|125146','pagina':1,'tamanho_da_pagina':10}]:
+            try:
+              with urllib.request.urlopen(b+urllib.parse.urlencode(q),timeout=45) as r: d=json.load(r)
+              print('CONSULTA',q,'METADADOS',{k:v for k,v in d.items() if k!='data'})
+              for x in d.get('data',[]):
+                print('REGISTRO',{k:x.get(k) for k in ['id_proposta','nr_convenio','sit_convenio','vl_global_conv','vl_repasse_conv','vl_desembolsado_conv','dia_assin_conv','dia_fim_vigenc_conv']})
+            except Exception as e: print('ERRO',repr(e))
+          PY
