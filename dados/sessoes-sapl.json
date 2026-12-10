@@ -1,0 +1,33 @@
+{
+  "fonte": "https://sapl.campoverde.mt.leg.br/api/sessao/sessaoplenaria/",
+  "consultado_em": "2026-12-10T11:20:48.159785+00:00",
+  "sessoes": [
+    {
+      "id": 514,
+      "nome": "216ª Ordinária da 2ª Sessão Legislativa da 10ª Legislatura",
+      "data": "2026-12-07",
+      "hora": "19:08",
+      "ata": null,
+      "pauta": null,
+      "finalizada": true
+    },
+    {
+      "id": 513,
+      "nome": "215ª Ordinária da 2ª Sessão Legislativa da 10ª Legislatura",
+      "data": "2026-11-30",
+      "hora": "19:08",
+      "ata": "http://sapl.campoverde.mt.leg.br/media/sapl/public/sessaoplenaria/513/ata/ata_30.11.pdf",
+      "pauta": "http://sapl.campoverde.mt.leg.br/media/sapl/public/sessaoplenaria/513/pauta/pauta_30.11.pdf",
+      "finalizada": true
+    },
+    {
+      "id": 512,
+      "nome": "214ª Ordinária da 2ª Sessão Legislativa da 10ª Legislatura",
+      "data": "2026-11-23",
+      "hora": "19:08",
+      "ata": "http://sapl.campoverde.mt.leg.br/media/sapl/public/sessaoplenaria/512/ata/ata_23.11.pdf",
+      "pauta": "http://sapl.campoverde.mt.leg.br/media/sapl/public/sessaoplenaria/512/pauta/pauta.pdf",
+      "finalizada": true
+    }
+  ]
+}
