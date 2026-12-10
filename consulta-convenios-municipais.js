@@ -1,10 +1,10 @@
 (() => {
   'use strict';
-  const root = document.createElement('section');
+  const root = document.createElement('details');
   root.id = 'brf-consulta-municipal';
   root.className = 'brf-diretos-seguros';
-  root.style.cssText = 'max-width:1100px;margin:24px auto;padding:20px;background:#fff;border:1px solid #d8dee5;border-radius:16px';
-  const title = document.createElement('h2');
+  root.classList.add('brf-grupo-secao'); root.style.cssText = 'max-width:1100px;margin:24px auto;padding:20px;background:#fff;border:1px solid #d8dee5;border-radius:16px';
+  const title = document.createElement('summary');
   title.textContent = '📚 Convênios publicados pela Prefeitura';
   const info = document.createElement('p');
   info.textContent = 'Consultando a base municipal...';
@@ -24,7 +24,8 @@
       if (!Array.isArray(data.registros) || data.registros.length !== data.total) throw Error('Base incompleta');
       info.textContent = 'Fonte: Prefeitura de Campo Verde. Consulta: ' + new Date(data.consultado_em).toLocaleString('pt-BR',{timeZone:'America/Cuiaba'}) + '. Lista parcial de convênios; não representa todos os repasses. Confira valores, beneficiários e autoria na fonte.';
       if (!Number.isFinite(Date.parse(data.consultado_em)) || Date.now()-Date.parse(data.consultado_em)>30*60*60*1000) info.textContent += ' ⚠️ Dados possivelmente desatualizados: confirme na fonte oficial.';
-      function render() {
+      info.append(' Ano da data exibida no portal.');
+ function render() {
         const q = norm(search.value);
         const rows = data.registros.filter(x => norm([x.numero,x.data,x.titulo,x.objeto,x.categoria,x.subcategoria,x.concedente,x.convenente].join(' ')).includes(q));
         count.textContent = rows.length + ' de ' + data.total + ' registros encontrados';
@@ -33,9 +34,9 @@
           const details=document.createElement('details');
           details.className='brf-direto-item';
           const summary=document.createElement('summary');
-          summary.textContent=[x.numero, x.data, x.titulo].filter(Boolean).join(' · ');
+          summary.textContent=[x.titulo || 'Convênio', x.numero && !norm(x.titulo).includes(norm(x.numero)) ? 'Nº '+x.numero : '', x.data ? 'Data: '+x.data : '', x.valor_total ? 'Valor total: '+x.valor_total : 'Valor total não informado'].filter(Boolean).join(' · ');
           const body=document.createElement('div'); body.className='brf-direto-info';
-          for (const [label, value] of [['Objeto',x.objeto],['Categoria',x.categoria],['Subcategoria',x.subcategoria],['Concedente',x.concedente],['Convenente',x.convenente],['Vigência',x.vigencia],['Valor total do convênio',x.valor_total],['Valor do concedente',x.valor_concedente],['Contrapartida do convenente',x.valor_convenente],['Valor do aditivo',x.valor_aditivo],['Valores repassados (portal municipal)',x.valores_repassados],['Valores recebidos (portal municipal)',x.valores_recebidos]]) {
+          for (const [label, value] of [['Finalidade',x.objeto],['Quem repassa',x.concedente],['Beneficiário',x.convenente],['Vigência',x.vigencia],['Valor total',x.valor_total],['Valor do concedente',x.valor_concedente],['Contrapartida',x.valor_convenente],['Valor recebido informado',x.valores_recebidos]]) {
             if (!value) continue;
             const p=document.createElement('p'); const b=document.createElement('b');
             b.textContent=label+': '; p.append(b,document.createTextNode(value)); body.append(p);
@@ -48,7 +49,7 @@
               p.append(a); body.append(p);
             }} catch (_) {}
           });
-          details.append(summary,body); list.append(details);
+          details.append(summary,body); window.brfAdicionarAno(list,window.brfAnoData(x.data),details,!!q);
         });
       }
       search.addEventListener('input',render); render();
