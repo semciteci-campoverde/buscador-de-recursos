@@ -1,0 +1,28 @@
+name: Diagnóstico de fontes oficiais
+on:
+  push:
+    branches: [integracao-repasses-homenagens-20261210]
+    paths: ['.github/workflows/investigar-fontes.yml']
+jobs:
+  diagnostico:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Verificar documentação oficial
+        run: |
+          python - <<'PY'
+          import json,urllib.request
+          urls=['https://api-publica.transferegov.gestao.gov.br/parcerias/openapi.json','https://api-publica.transferegov.gestao.gov.br/discricionarias/openapi.json','https://sapl.campoverde.mt.leg.br/api/norma/tiponormajuridica/']
+          for url in urls:
+            try:
+              with urllib.request.urlopen(url,timeout=50) as r: d=json.load(r)
+              print('FONTE',url)
+              if 'paths' in d:
+                for path,methods in d['paths'].items():
+                  if any(s in path.lower() for s in ('parceria','instrumento','convenio','programa','proposta')):
+                    for meth,details in methods.items():
+                      if meth=='get':
+                        print(path, [(p.get('name'),p.get('description','')[:80]) for p in details.get('parameters',[])])
+              else: print(json.dumps(d,ensure_ascii=False)[:12000])
+            except Exception as e: print(type(e).__name__,str(e))
+          PY
