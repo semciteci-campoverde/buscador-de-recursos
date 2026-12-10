@@ -5,7 +5,7 @@ const title=document.createElement('h2');title.textContent='🔗 Conferência en
 const note=document.createElement('p');note.textContent='Comparando as fontes...';
 const box=document.createElement('div');root.append(title,note,box);document.body.append(root);
 const norm=v=>String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase();
-function numberYear(value,date){let m=String(value||'').trim().match(/^0*(\d+)(?:\s*[-/]\s*(\d{4}))?$/);if(!m)return null;let year=m[2]||(String(date||'').match(/(?:^|\D)(20\d{2}|19\d{2})(?:\D|$)/)||[])[1];return year?Number(m[1])+'/'+year:null}
+function numberYear(value,date){let m=String(value||'').trim().match(/^0*(\d+)(?:\s*[-\/]\s*(\d{4}))?$/);if(!m)return null;let year=m[2]||(String(date||'').match(/(?:^|\D)(20\d{2}|19\d{2})(?:\D|$)/)||[])[1];return year?Number(m[1])+'/'+year:null}
 function money(v){if(v===null||v===undefined||v==='')return null;let s=String(v).replace(/R\$|\s/g,'');if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');let n=Number(s);return Number.isFinite(n)?Math.round(n*100):null}
 const base='https://raw.githubusercontent.com/semciteci-campoverde/buscador-de-recursos/main/dados/';
 function get(n){return fetch(location.hostname.endsWith('.github.io')?base+n+'?t='+Date.now():'./dados/'+n,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Falha');return r.json()})}
