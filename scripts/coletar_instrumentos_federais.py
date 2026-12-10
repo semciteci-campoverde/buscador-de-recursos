@@ -13,13 +13,13 @@ def consultar(pid):
     page=1; pages=None; total=None; rows=[]
     while pages is None or page<=pages:
         url=BASE+'?'+urlencode({'id_proposta':pid,'pagina':page,'tamanho_da_pagina':100})
-        for i in range(3):
+        for i in range(5):
             try:
                 with urlopen(Request(url,headers={'Accept':'application/json','User-Agent':'BRF-CampoVerde/1.0'}),timeout=60) as r: d=json.load(r)
                 break
             except (OSError,TimeoutError):
-                if i==2: raise
-                time.sleep(2*(i+1))
+                if i==4: raise
+                time.sleep(3*(i+1))
         n=d.get('total_items'); p=d.get('total_pages'); data=d.get('data')
         if not isinstance(n,int) or not isinstance(p,int) or not isinstance(data,list) or p>1000 or n<0 or d.get('page_number')!=page: raise ValueError('Paginação inválida para proposta '+str(pid))
         if total is None: total=n; pages=p
