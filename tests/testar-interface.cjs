@@ -13,6 +13,7 @@ const {chromium}=require('playwright');
   await page.getByText(/\d+ de \d+ registros encontrados/).waitFor({timeout:15000});
   await input.fill('Romancini');
   await page.getByText(/1 de \d+ registros encontrados/).waitFor();
+  ok((await page.locator('#brf-consulta-municipal details summary').innerText()).includes('Valor total:'),'valor não destacado no cartão');
   await page.locator('#brf-consulta-municipal details summary').click();
   await page.locator('#brf-consulta-municipal details[open]').getByText('R$ 658.138,44',{exact:false}).first().waitFor();
   ok((await page.locator('#brf-consulta-municipal a').first().getAttribute('href')).includes('campo-verde-881'),'link de fonte incorreto');
