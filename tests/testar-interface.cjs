@@ -46,6 +46,8 @@ const {chromium}=require('playwright');
   await page.locator('#brf-cidadao-flutuante').click();
   await page.locator('#brf-busca-cidadao').fill('Dinazir');
   await page.locator('#brf-cidadao-direto').getByText('Dinazir Antonio da Silva').waitFor();
+  await page.locator('#brf-busca-cidadao').fill('Elci Gampert');
+  await page.locator('#brf-cidadao-direto').getByText('Elci Gampert Auler (Elci da Farmácia)').waitFor();
   await page.locator('#brf-cidadao-direto .x').click();
   await page.locator('#brf-transferencias-tesouro').getByText('FPM · histórico mensal').waitFor({timeout:20000});
   await page.locator('#brf-transferencias-tesouro details summary').first().click();
