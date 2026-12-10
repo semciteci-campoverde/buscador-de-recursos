@@ -1,8 +1,8 @@
 (() => {
 'use strict';
-const sec=document.createElement('section');sec.id='brf-transferencias-tesouro';sec.style.cssText='max-width:1100px;margin:24px auto;padding:20px;background:#fff;border:1px solid #d8dee5;border-radius:16px';
-const h=document.createElement('h2');h.textContent='🏛️ Transferências: Tesouro Nacional';
-const info=document.createElement('p');info.textContent='Carregando dados do Tesouro...';const list=document.createElement('div');sec.append(h,info,list);document.body.append(sec);
+const sec=document.createElement('details');sec.id='brf-transferencias-tesouro';sec.className='brf-grupo-secao';sec.style.cssText='max-width:1100px;margin:24px auto;padding:20px;background:#fff;border:1px solid #d8dee5;border-radius:16px';
+const h=document.createElement('summary');h.textContent='🏛️ Transferências: Tesouro Nacional';
+const info=document.createElement('p');info.textContent='Carregando dados do Tesouro...';const list=document.createElement('div');list.className='brf-ano-list';sec.append(h,info,list);document.body.append(sec);
 const url=location.hostname.endsWith('.github.io')?'https://raw.githubusercontent.com/semciteci-campoverde/buscador-de-recursos/main/dados/transferencias-tesouro.json?t='+Date.now():'./dados/transferencias-tesouro.json';
 fetch(url,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Dados indisponíveis');return r.json()}).then(d=>{
  if(!Array.isArray(d.fontes)||d.fontes.length!==3||d.fontes.some(f=>!Array.isArray(f.registros)||!f.registros.length))throw Error('Dados incompletos');

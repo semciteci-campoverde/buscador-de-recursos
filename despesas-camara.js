@@ -4,7 +4,7 @@ const root=document.createElement('details');root.id='brf-despesas-camara';root.
 const title=document.createElement('summary');title.textContent='🏛️ Gastos da Câmara Municipal';
 const info=document.createElement('p');info.textContent='Consultando despesas oficiais...';
 const link=document.createElement('a');link.href='https://www.gp.srv.br/transparencia_campoverde/servlet/despesas_v1?2';link.target='_blank';link.rel='noopener noreferrer';link.textContent='Consultar despesas no portal oficial ↗';
-const list=document.createElement('div');root.append(title,info,link,list);document.body.append(root);
+const list=document.createElement('div');list.className='brf-grade-anos';root.append(title,info,link,list);document.body.append(root);
 const money=n=>Number(n).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const labels={'3190110000':'Folha: vencimentos e vantagens','3190130000':'Pessoal: obrigações patronais','3191130000':'Pessoal: obrigações patronais intraorçamentárias','3390140000':'Viagens: diárias','3390330000':'Viagens: passagens e locomoção','4490510000':'Obras e instalações','3390300000':'Material de consumo','3390390000':'Serviços de terceiros: empresas','3390360000':'Serviços de terceiros: pessoa física','3390400000':'Tecnologia da informação','3390460000':'Auxílio-alimentação','4490520000':'Equipamentos e material permanente'};
 const base=location.hostname.endsWith('.github.io')?'https://raw.githubusercontent.com/semciteci-campoverde/buscador-de-recursos/main/dados/despesas-camara.json?t='+Date.now():'./dados/despesas-camara.json';
