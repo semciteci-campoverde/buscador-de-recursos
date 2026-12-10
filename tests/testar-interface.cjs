@@ -1,5 +1,8 @@
 const {chromium}=require('playwright');
 (async () => {
+  for (const payload of [{unidade_gestora_id:2,exercicio:2026,mes:12},{despesas_v1:{unidade_gestora_id:2,exercicio:2026,mes:12}},{relatorio:'despesas_v1',filtros:{unidade_gestora_id:2,exercicio:2026,mes:12}}]) {
+    try { const r=await fetch('https://www.gp.srv.br/transparencia_campoverde/servlet/api_consulta?despesas_v1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)}); console.log('SONDAGEM API',JSON.stringify(payload),r.status,(await r.text()).slice(0,3000)); } catch(e){console.log('SONDAGEM API indisponível',e.message)}
+  }
   const browser=await chromium.launch({headless:true});
   const page=await browser.newPage({viewport:{width:1280,height:800}});
   const failures=[];
@@ -47,8 +50,7 @@ const {chromium}=require('playwright');
   await page.getByLabel('Pesquisar propostas federais').fill('85481/2009');
   await page.locator('#brf-propostas-federais .brf-ano-list > details > summary').first().click();
   ok((await page.locator('#brf-propostas-federais .brf-ano-list > details').first().innerText()).includes('Proposta'),'proposta federal ausente');
-  await page.getByLabel('Pesquisar decretos de cidadania').fill('131');
-  await page.locator('#brf-decretos-cidadania').getByText('131/2024',{exact:false}).waitFor({timeout:15000});
+  ok(await page.locator('#brf-decretos-cidadania').count()===0,'lista de decretos ainda aparece');
   await page.locator('#brf-conferir-duplicidades').getByText('1223/2025',{exact:false}).waitFor({timeout:15000});
   await page.locator('#brf-conferir-duplicidades').getByText('Possível correspondência municipal · 941698').waitFor({timeout:15000});
   await page.locator('#brf-cidadao-flutuante').click();
