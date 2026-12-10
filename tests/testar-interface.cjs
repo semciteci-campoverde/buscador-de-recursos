@@ -43,6 +43,7 @@ const {chromium}=require('playwright');
   await page.getByLabel('Pesquisar decretos de cidadania').fill('131');
   await page.locator('#brf-decretos-cidadania').getByText('131/2024',{exact:false}).waitFor({timeout:15000});
   await page.locator('#brf-conferir-duplicidades').getByText('1223/2025',{exact:false}).waitFor({timeout:15000});
+  await page.locator('#brf-conferir-duplicidades').getByText('Possível correspondência municipal · 941698').waitFor({timeout:15000});
   await page.locator('#brf-cidadao-flutuante').click();
   await page.locator('#brf-busca-cidadao').fill('Dinazir');
   await page.locator('#brf-cidadao-direto').getByText('Dinazir Antonio da Silva').waitFor();
