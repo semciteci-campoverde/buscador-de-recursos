@@ -20,6 +20,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m py_compile scripts/coletar_propostas_federais.py
+      - run: python tests/test_propostas_federais.py
       - run: python scripts/coletar_propostas_federais.py
       - name: Validar cobertura e sigilo
         run: |
