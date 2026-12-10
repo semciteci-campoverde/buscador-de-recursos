@@ -27,7 +27,7 @@ def extrair(stream):
     if len(linhas) != 12 or len({x[4].strip() for x in linhas}) != 12 or any(not x[4].strip().isdigit() or not 1 <= int(x[4]) <= 12 for x in linhas):
         raise ValueError('Meses de Campo Verde incompletos ou repetidos')
     codigos = {x[0].strip() for x in linhas}
-    if len(codigos) != 1: raise ValueError('Identificador municipal divergente')
+    if codigos != {'9779'}: raise ValueError('Identificador municipal SIAFI divergente')
     registros = []
     for row in linhas:
         for col, ano in anos:
