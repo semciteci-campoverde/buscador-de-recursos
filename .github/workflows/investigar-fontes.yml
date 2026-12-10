@@ -1,24 +1,25 @@
-name: Conferência de decretos
+name: Conferência dos nomes em decretos
 on:
   push:
     branches: [integracao-repasses-homenagens-20261210]
     paths: ['.github/workflows/investigar-fontes.yml']
 jobs:
-  diagnostico:
+  conferencia:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 8
     steps:
-      - name: Verificar decretos
+      - name: Ler decretos oficiais
         run: |
           python - <<'PY'
-          import json,urllib.request,unicodedata
-          base='https://sapl.campoverde.mt.leg.br/api/norma/normajuridica/?tipo=3&page='
-          rows=[]
-          for page in range(1,15):
-            with urllib.request.urlopen(base+str(page),timeout=45) as r:d=json.load(r)
-            rows.extend(d['results'])
-          def norm(s):return ''.join(c for c in unicodedata.normalize('NFKD',s or '') if not unicodedata.combining(c)).upper()
-          found=[r for r in rows if 'CIDADA' in norm(r.get('ementa'))]
-          print('TOTAL',len(rows),'TITULO',len(found))
-          for x in found: print('NORMA',x['id'],x['ano'],x['numero'],repr(x['ementa'][:130]),'ARQUIVO',x.get('texto_integral'))
+          import urllib.request,subprocess,tempfile,os
+          urls=['https://sapl.campoverde.mt.leg.br/media/sapl/public/normajuridica/2024/4853/decreto_leg._131-24.pdf','https://sapl.campoverde.mt.leg.br/media/sapl/public/normajuridica/2023/4628/decreto_leg._128-2023.pdf']
+          for u in urls:
+            print('DOCUMENTO',u,flush=True)
+            try:
+              with urllib.request.urlopen(u,timeout=60) as r: data=r.read(10000000)
+              with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
+                f.write(data);f.flush()
+                p=subprocess.run(['pdftotext','-layout',f.name,'-'],text=True,capture_output=True,timeout=45)
+                print('RESULTADO',p.returncode,'TEXTO',p.stdout[:20000],flush=True)
+            except Exception as e:print('ERRO',repr(e),flush=True)
           PY
