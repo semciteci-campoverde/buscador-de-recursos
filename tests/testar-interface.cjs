@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 (async () => {
   const browser=await chromium.launch({headless:true});
   const page=await browser.newPage({viewport:{width:1280,height:800}});
-  await page.route('**/dados/despesas-camara.json*', route=>route.fulfill({json:{consultado_em:new Date().toISOString(),anos:[{ano:2026,meses_conferidos:1,totais:{vlr_pago:1000},categorias:[{codigo:'3190110000',descricao:'VENCIMENTOS',vlr_pago:1000,vlr_liquidado:1000,vlr_empenhado:1000}]}]}}));
+  await page.route('**/dados/despesas-camara.json*', route=>route.fulfill({json:{consultado_em:new Date().toISOString(),anos:[{ano:2026,meses_conferidos:1,totais:{vlr_pago:1000},categorias:[{codigo:'3190110000',descricao:'VENCIMENTOS',vlr_pago:1000,vlr_liquidado:1000,vlr_empenhado:1000,credores:[{nome:'BENEFICIÁRIO DE TESTE',vlr_pago:1000,vlr_liquidado:1000,vlr_empenhado:1000,meses:[{mes:1,vlr_pago:1000}]}]}]}]}}));
   const failures=[];
   page.on('pageerror', e => failures.push(e.message));
   const ok=(condition,message)=>{if(!condition)throw new Error(message)};
@@ -80,6 +80,8 @@ const {chromium}=require('playwright');
   await page.locator('#brf-despesas-camara .brf-direto-item > summary').click();
   ok((await page.locator('#brf-despesas-camara').innerText()).includes('Folha: vencimentos e vantagens'),'categoria ausente');
   ok((await page.locator('#brf-despesas-camara').innerText()).includes('Valor pago: R$'),'valor ausente');
+  await page.locator('#brf-despesas-camara').getByText('BENEFICIÁRIO DE TESTE',{exact:false}).click();
+  ok((await page.locator('#brf-despesas-camara').innerText()).includes('01/2026'),'detalhe mensal ausente');
   ok(!failures.length,'Erro JavaScript: '+failures.join('; '));
   console.log('OK: busca, dados, links, filtros e painel de repasses');
   await page.addInitScript(() => { const original=Date.now; Date.now=()=>original()+31*60*60*1000; });
