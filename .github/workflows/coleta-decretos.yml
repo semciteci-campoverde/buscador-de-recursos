@@ -1,0 +1,39 @@
+name: Índice de decretos de cidadania
+on:
+  push:
+    branches: [integracao-repasses-homenagens-20261210]
+    paths: ['scripts/coletar_decretos.py', '.github/workflows/coleta-decretos.yml']
+  pull_request:
+    paths: ['scripts/coletar_decretos.py', '.github/workflows/coleta-decretos.yml']
+  schedule:
+    - cron: '5 13,23 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/coletar_decretos.py
+      - run: python scripts/coletar_decretos.py
+      - run: python -c "import json; d=json.load(open('dados/decretos-cidadania.json')); assert len(d['registros'])==d['total'] and len({r['id'] for r in d['registros']})==d['total']"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: decretos-cidadania
+          path: dados/decretos-cidadania.json
+      - name: Atualizar base
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/decretos-cidadania.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Atualiza índice de decretos"
+            git pull --rebase origin "$GITHUB_REF_NAME"
+            git push origin "HEAD:$GITHUB_REF_NAME"
+          fi
