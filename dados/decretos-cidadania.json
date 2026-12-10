@@ -1,0 +1,273 @@
+{
+  "fonte": "https://sapl.campoverde.mt.leg.br/api/norma/normajuridica/?tipo=3",
+  "consultado_em": "2026-12-10T11:43:13.762959+00:00",
+  "total_decretos_analisados": 139,
+  "total": 33,
+  "cobertura": "Busca pela ementa dos decretos legislativos da Câmara. A identificação completa dos homenageados exige leitura dos textos; ementas diferentes podem não ser encontradas.",
+  "registros": [
+    {
+      "id": 5231,
+      "numero": "138",
+      "ano": 2026,
+      "data": "2026-05-12",
+      "ementa": "\"CONCEDE TITULO DE CIDADÃO CAMPOVERDENSE E DÁ OUTRAS PROVIDÊNCIAS\".",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/5231"
+    },
+    {
+      "id": 5110,
+      "numero": "135",
+      "ano": 2025,
+      "data": "2025-05-12",
+      "ementa": "\"CONCEDE TÌTULO DA \"CIDADÃO CAMPOVERDENSE\" E DÁ OUTRAS PROVIDÊNCIAS.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/5110"
+    },
+    {
+      "id": 4853,
+      "numero": "131",
+      "ano": 2024,
+      "data": "2024-05-07",
+      "ementa": "\"CONCEDE TÍTULO DE \"CIDADÃO CAMPOVERDENSE\" E DÁ OUTRAS PROVIDÊNCIAS.\"",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/4853"
+    },
+    {
+      "id": 4628,
+      "numero": "128",
+      "ano": 2023,
+      "data": "2023-05-09",
+      "ementa": "\"CONCEDE TITULO DE \"CIDADÃO CAMPOVERDENSE\" E DÁ OUTRAS PROVIDÊNCIAS\"",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/4628"
+    },
+    {
+      "id": 4387,
+      "numero": "123",
+      "ano": 2022,
+      "data": "2022-05-03",
+      "ementa": "CONCEDE TITULO DE \"CIDADÃO CAMPOVERDENSE\" E DÁ OUTRAS PROVIDÊNCIAS.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/4387"
+    },
+    {
+      "id": 3884,
+      "numero": "116",
+      "ano": 2019,
+      "data": "2019-05-21",
+      "ementa": "\"CONCEDE TÍTULO DE \"CIDADÃO CAMPOVERDENSE\" E DÁ OUTRAS PROVIDÊNCIAS.\"",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/3884"
+    },
+    {
+      "id": 3882,
+      "numero": "114",
+      "ano": 2018,
+      "data": "2018-05-15",
+      "ementa": "\"CONCEDE TÍTULO DE \"CIDADÃO CAMPOVERDENSE\" E DÁ OUTRAS PROVIDÊNCIAS.\"",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/3882"
+    },
+    {
+      "id": 3128,
+      "numero": "110",
+      "ano": 2016,
+      "data": "2016-05-24",
+      "ementa": "\"CONCEDE TÍTULO DE \"CIDADÃO CAMPOVERDENSE\" E DÁ OUTRAS PROVIDÊNCIAS\".",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/3128"
+    },
+    {
+      "id": 2803,
+      "numero": "109",
+      "ano": 2015,
+      "data": "2015-06-02",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS.\r\n",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2803"
+    },
+    {
+      "id": 2806,
+      "numero": "106",
+      "ano": 2014,
+      "data": "2014-05-27",
+      "ementa": "&#8220;CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS&#8221;.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2806"
+    },
+    {
+      "id": 2808,
+      "numero": "104",
+      "ano": 2013,
+      "data": "2013-06-11",
+      "ementa": "&#8220;CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS&#8221;.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2808"
+    },
+    {
+      "id": 2811,
+      "numero": "101",
+      "ano": 2012,
+      "data": "2012-06-06",
+      "ementa": "&#8220;CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS&#8221;.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2811"
+    },
+    {
+      "id": 2815,
+      "numero": "97",
+      "ano": 2011,
+      "data": "2011-06-08",
+      "ementa": "&#8220;CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS&#8221;.\t",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2815"
+    },
+    {
+      "id": 2802,
+      "numero": "93",
+      "ano": 2010,
+      "data": "2010-06-09",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2802"
+    },
+    {
+      "id": 2820,
+      "numero": "90",
+      "ano": 2009,
+      "data": "2009-06-10",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2820"
+    },
+    {
+      "id": 2916,
+      "numero": "87",
+      "ano": 2008,
+      "data": "2008-06-04",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS.\r\n",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2916"
+    },
+    {
+      "id": 2914,
+      "numero": "84",
+      "ano": 2007,
+      "data": "2007-06-20",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS.\r\n\r\n\r\n\r\n\r\n\r\n",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2914"
+    },
+    {
+      "id": 2910,
+      "numero": "80",
+      "ano": 2006,
+      "data": "2006-06-07",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS.\r\n\r\n\r\n\r\n",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2910"
+    },
+    {
+      "id": 2902,
+      "numero": "73",
+      "ano": 2005,
+      "data": "2005-06-08",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS.\r\n",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2902"
+    },
+    {
+      "id": 2900,
+      "numero": "70",
+      "ano": 2004,
+      "data": "2004-12-01",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS.\r\n\r\n\r\n",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2900"
+    },
+    {
+      "id": 2899,
+      "numero": "69",
+      "ano": 2004,
+      "data": "2004-12-01",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS.\r\n\r\n\r\n",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2899"
+    },
+    {
+      "id": 2898,
+      "numero": "68",
+      "ano": 2004,
+      "data": "2004-11-16",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS.\r\n\r\n\r\n",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2898"
+    },
+    {
+      "id": 2895,
+      "numero": "65",
+      "ano": 2003,
+      "data": "2003-11-12",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; E DÁ OUTRAS PROVIDÊNCIAS.\r\n",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2895"
+    },
+    {
+      "id": 2886,
+      "numero": "57",
+      "ano": 2002,
+      "data": "2002-06-11",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; AO EXCELENTÍSSIMO SENHOR SENADOR JONAS PINHEIRO.\r\n",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2886"
+    },
+    {
+      "id": 2887,
+      "numero": "56",
+      "ano": 2002,
+      "data": "2002-06-11",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; AO EXCELENTÍSSIMO SENHOR DANTE MARTINS DE OLIVEIRA.\r\n",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2887"
+    },
+    {
+      "id": 2885,
+      "numero": "55",
+      "ano": 2002,
+      "data": "2002-06-11",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; AO EXCELENTÍSSIMO SENHOR SENADOR ANTERO PAES DE BARROS.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2885"
+    },
+    {
+      "id": 2883,
+      "numero": "54",
+      "ano": 2002,
+      "data": "2002-06-11",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; AO EXCELENTÍSSIMO SENHOR DEPUTADO FEDERAL WILSON SANTOS.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2883"
+    },
+    {
+      "id": 2884,
+      "numero": "53",
+      "ano": 2002,
+      "data": "2002-06-11",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; AO EXCELENTÍSSIMO SENHOR DEPUTADO FEDERAL WELLINTON FAGUNDES.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2884"
+    },
+    {
+      "id": 2882,
+      "numero": "52",
+      "ano": 2002,
+      "data": "2002-06-11",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; AO EXCELENTÍSSIMO PREFEITO MUNICIPAL DE VARZEA GRANDE, SENHOR JAIME VERISSÍMO DE CAMPOS.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2882"
+    },
+    {
+      "id": 2881,
+      "numero": "51",
+      "ano": 2002,
+      "data": "2002-06-11",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; AO EXCELENTÍSSIMO SENHOR DEPUTADO ESTADUAL JOAQUIM SUCENA.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2881"
+    },
+    {
+      "id": 2880,
+      "numero": "50",
+      "ano": 2002,
+      "data": "2002-06-11",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; AO EXCELENTÍSSIMO SENHOR DEPUTADO ESTADUAL CHICO DALTRO.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2880"
+    },
+    {
+      "id": 2879,
+      "numero": "49",
+      "ano": 2002,
+      "data": "2002-06-11",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; AO EXCELENTÍSSIMO SENHOR DEPUTADO ESTADUAL CARLOS CALHÃO DO NASCIMENTO.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2879"
+    },
+    {
+      "id": 2878,
+      "numero": "48",
+      "ano": 2002,
+      "data": "2002-06-11",
+      "ementa": "CONCEDE TÍTULO DE &#8220;CIDADÃO CAMPOVERDENSE&#8221; AO EXCELENTÍSSIMO SENHOR SENADOR CARLOS GOMES BEZERRA.",
+      "url": "https://sapl.campoverde.mt.leg.br/norma/2878"
+    }
+  ]
+}
