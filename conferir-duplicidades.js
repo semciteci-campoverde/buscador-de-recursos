@@ -20,4 +20,27 @@ Promise.all([get('convenios-municipais.json'),get('convenios-estaduais.json')]).
  note.textContent=candidates.length+' possíveis registros correspondentes: mesmo número e ano, Prefeitura como proponente e valor do concedente igual. Confira objeto e documentos antes de considerar que são o mesmo convênio. Os valores não são somados aqui.';
  for(const {m,s,key} of candidates){const details=document.createElement('details');details.className='brf-direto-item';const summary=document.createElement('summary');summary.textContent='Possível correspondência · '+key;const body=document.createElement('div');body.className='brf-direto-info';const p=document.createElement('p');p.textContent='Prefeitura: '+(m.titulo||m.objeto||'sem título')+' · Estado: '+(s.conv_ent_concede||'órgão não informado')+'.';const a=document.createElement('a');a.href=m.fonte;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Registro municipal ↗';const link=document.createElement('a');link.href='https://transparencia.cge.mt.gov.br/convenios';link.target='_blank';link.rel='noopener noreferrer';link.textContent=' Consultar identificador SIGCON '+s.conv_id+' ↗';body.append(p,a,document.createTextNode(' · '),link);details.append(summary,body);box.append(details)}
 }).catch(()=>{note.textContent='Não foi possível comparar as bases. A ausência da comparação não comprova ausência de duplicidades.'});
+const interno=document.createElement('div');const h3=document.createElement('h3');h3.textContent='Conferência de possíveis repetições no portal municipal';const p2=document.createElement('p');p2.textContent='Comparando registros municipais...';interno.append(h3,p2);root.append(interno);
+get('convenios-municipais.json').then(d=>{
+ if(!Array.isArray(d.registros)||d.total!==d.registros.length)throw Error('Base incompleta');
+ const candidatos=[];
+ for(const a of d.registros){
+  const match=norm(a.titulo).match(/CONVENIO\s*(?:N[ºO.]\s*)?(\d{6,})\s*\/\s*(\d{4})/); if(!match)continue;
+  const codigo=match[1], concedente=norm(a.concedente);
+  if(!concedente.includes('MINISTERIO'))continue;
+  for(const b of d.registros){
+   if(a.id===b.id||String(b.numero).trim()!==codigo)continue;
+   const origem=norm([b.concedente,b.subcategoria,b.categoria].join(' '));
+   const nome=norm(b.titulo);if(!origem.includes('MINISTERIO')||!nome.includes('PREFEITURA'))continue;
+   if(!origem.includes('AGRICULTURA')||!concedente.includes('AGRICULTURA'))continue;
+   candidatos.push({a,b,codigo});
+  }
+ }
+ p2.textContent=candidatos.length+' possíveis registros relacionados: mesmo identificador federal e órgão informado nas descrições. Confira os dois documentos; datas e valores podem estar incompletos. Não é uma confirmação automática de duplicidade.';
+ for(const {a,b,codigo} of candidatos){
+  const details=document.createElement('details');details.className='brf-direto-item';const summary=document.createElement('summary');summary.textContent='Possível correspondência municipal · '+codigo;const body=document.createElement('div');body.className='brf-direto-info';const desc=document.createElement('p');desc.textContent=(a.titulo||'Registro')+' · '+(b.objeto||b.titulo||'Registro');body.append(desc);
+  for(const [item,label] of [[a,'Primeiro registro municipal ↗'],[b,'Segundo registro municipal ↗']]){const link=document.createElement('a');link.href=item.fonte;link.target='_blank';link.rel='noopener noreferrer';link.textContent=label;body.append(link,document.createTextNode(' · '))}
+  details.append(summary,body);interno.append(details);
+ }
+}).catch(()=>{p2.textContent='Não foi possível comparar os registros municipais. Isso não comprova ausência de repetição.'});
 })();
