@@ -33,7 +33,7 @@
           const details=document.createElement('details');
           details.className='brf-direto-item';
           const summary=document.createElement('summary');
-          summary.textContent=[x.titulo || (x.numero ? 'Convênio '+x.numero : 'Convênio sem identificação'), x.data ? 'Data: '+x.data : '', x.valor_total ? 'Valor total: '+x.valor_total : 'Valor total não informado'].filter(Boolean).join(' · ');
+          summary.textContent=[x.titulo || 'Convênio', x.numero && !norm(x.titulo).includes(norm(x.numero)) ? 'Nº '+x.numero : '', x.data ? 'Data: '+x.data : '', x.valor_total ? 'Valor total: '+x.valor_total : 'Valor total não informado'].filter(Boolean).join(' · ');
           const body=document.createElement('div'); body.className='brf-direto-info';
           for (const [label, value] of [['Finalidade',x.objeto],['Quem repassa',x.concedente],['Beneficiário',x.convenente],['Vigência',x.vigencia],['Valor total',x.valor_total],['Valor do concedente',x.valor_concedente],['Contrapartida',x.valor_convenente],['Valor recebido informado',x.valores_recebidos]] {
             if (!value) continue;
