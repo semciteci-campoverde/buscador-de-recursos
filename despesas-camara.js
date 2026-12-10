@@ -21,6 +21,21 @@ fetch(base,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error();return r.json()})
    const sum=document.createElement('summary');sum.textContent=(labels[c.codigo]||c.descricao)+' · Pago: '+money(c.vlr_pago)+' · Toque para ver mais';
    const body=document.createElement('div');body.className='brf-direto-info';
    for(const [k,v] of [['Classificação oficial',c.codigo+' – '+c.descricao],['Valor pago',money(c.vlr_pago)],['Valor liquidado',money(c.vlr_liquidado)],['Valor empenhado',money(c.vlr_empenhado)]]){const p=document.createElement('p');p.textContent=k+': '+v;body.append(p)}
+   if(Array.isArray(c.credores) && c.credores.length){
+    const heading=document.createElement('h4');heading.textContent='Credores ou beneficiários informados';body.append(heading);
+    const note=document.createElement('p');note.textContent='Valores por nome apresentados pela fonte; o número de diárias, destino e datas específicas não estão disponíveis nesta consulta.';body.append(note);
+    for(const creditor of c.credores){
+     const detail=document.createElement('details');
+     const head=document.createElement('summary');head.textContent=creditor.nome+' · pago '+money(creditor.vlr_pago);detail.append(head);
+     const amounts=document.createElement('p');amounts.textContent='Empenhado: '+money(creditor.vlr_empenhado)+' · Liquidado: '+money(creditor.vlr_liquidado);detail.append(amounts);
+     if(Array.isArray(creditor.meses)){
+      const months=document.createElement('p');months.textContent='Valores pagos por mês: '+creditor.meses.map(m=>String(m.mes).padStart(2,'0')+'/'+year.ano+': '+money(m.vlr_pago)).join(' · ');detail.append(months);
+     }
+     body.append(detail);
+    }
+   }else{
+    const unavailable=document.createElement('p');unavailable.textContent='Detalhamento por credor não disponível nesta base. Consulte a fonte oficial.';body.append(unavailable);
+   }
    item.append(sum,body);cards.append(item);
   }
   group.append(cards);list.append(group);
