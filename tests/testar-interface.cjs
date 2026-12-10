@@ -63,6 +63,8 @@ const {chromium}=require('playwright');
   ok(await page.locator('#brf-mapa-fontes details').count()===13,'mapa de fontes incompleto');
   await page.locator('#brf-mapa-fontes details').filter({hasText:'Saúde: transferências fundo a fundo'}).locator('summary').click();
   ok((await page.locator('#brf-mapa-fontes').innerText()).includes('pagamentos FNS ainda não estão integrados'),'lacuna FNS não informada');
+  ok((await page.locator('#brf-despesas-camara a').count())===3,'consultas de despesas ausentes');
+  ok((await page.locator('#brf-despesas-camara').innerText()).includes('ainda não importa'),'limitação de coleta de despesas omitida');
   ok(!failures.length,'Erro JavaScript: '+failures.join('; '));
   console.log('OK: busca, dados, links, filtros e painel de repasses');
   await page.addInitScript(() => { const original=Date.now; Date.now=()=>original()+31*60*60*1000; });
