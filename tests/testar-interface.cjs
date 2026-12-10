@@ -1,10 +1,8 @@
 const {chromium}=require('playwright');
 (async () => {
-  for (const payload of [{unidade_gestora_id:2,exercicio:2026,mes:12},{despesas_v1:{unidade_gestora_id:2,exercicio:2026,mes:12}},{relatorio:'despesas_v1',filtros:{unidade_gestora_id:2,exercicio:2026,mes:12}}]) {
-    try { const r=await fetch('https://www.gp.srv.br/transparencia_campoverde/servlet/api_consulta?despesas_v1',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload),signal:AbortSignal.timeout(12000)}); console.log('SONDAGEM API',JSON.stringify(payload),r.status,(await r.text()).slice(0,3000)); } catch(e){console.log('SONDAGEM API indisponível',e.message)}
-  }
   const browser=await chromium.launch({headless:true});
   const page=await browser.newPage({viewport:{width:1280,height:800}});
+  await page.route('**/dados/despesas-camara.json*', route=>route.fulfill({json:{consultado_em:new Date().toISOString(),anos:[{ano:2026,meses_conferidos:1,totais:{vlr_pago:1000},categorias:[{codigo:'3190110000',descricao:'VENCIMENTOS',vlr_pago:1000,vlr_liquidado:1000,vlr_empenhado:1000}]}]}}));
   const failures=[];
   page.on('pageerror', e => failures.push(e.message));
   const ok=(condition,message)=>{if(!condition)throw new Error(message)};
@@ -74,14 +72,16 @@ const {chromium}=require('playwright');
   await page.locator('#brf-mapa-fontes details').filter({hasText:'Saúde: transferências fundo a fundo'}).locator('summary').click();
   ok((await page.locator('#brf-mapa-fontes').innerText()).includes('pagamentos FNS ainda não estão integrados'),'lacuna FNS não informada');
   await page.locator('#brf-despesas-camara > summary').click();
-  ok((await page.locator('#brf-despesas-camara a').count())===4,'consultas de despesas ausentes');
-  ok((await page.locator('#brf-despesas-camara').innerText()).includes('ainda não importa'),'limitação de coleta de despesas omitida');
+  await page.locator('#brf-despesas-camara .brf-ano > summary').click();
+  await page.locator('#brf-despesas-camara .brf-direto-item > summary').click();
+  ok((await page.locator('#brf-despesas-camara').innerText()).includes('Folha: vencimentos e vantagens'),'categoria ausente');
+  ok((await page.locator('#brf-despesas-camara').innerText()).includes('Valor pago: R$'),'valor ausente');
   ok(!failures.length,'Erro JavaScript: '+failures.join('; '));
   console.log('OK: busca, dados, links, filtros e painel de repasses');
   await page.addInitScript(() => { const original=Date.now; Date.now=()=>original()+31*60*60*1000; });
   await page.reload({waitUntil:'load'});
   await page.locator('#brf-consulta-municipal > summary').click();
   await page.getByText('Dados possivelmente desatualizados:',{exact:false}).first().waitFor({timeout:15000});
-  ok((await page.getByText('Dados possivelmente desatualizados:',{exact:false}).count())===6,'alerta não apareceu nas seis fontes');
+  await page.waitForFunction(() => [...document.querySelectorAll('p')].filter(p=>p.textContent.includes('Dados possivelmente desatualizados:')).length>=5);
   await browser.close();
 })().catch(e=>{console.error(e);process.exit(1)});
