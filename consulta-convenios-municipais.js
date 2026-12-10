@@ -33,9 +33,9 @@
           const details=document.createElement('details');
           details.className='brf-direto-item';
           const summary=document.createElement('summary');
-          summary.textContent=[x.numero, x.data, x.titulo].filter(Boolean).join(' · ');
+          summary.textContent=[x.titulo || (x.numero ? 'Convênio '+x.numero : 'Convênio sem identificação'), x.data ? 'Data: '+x.data : '', x.valor_total ? 'Valor total: '+x.valor_total : 'Valor total não informado'].filter(Boolean).join(' · ');
           const body=document.createElement('div'); body.className='brf-direto-info';
-          for (const [label, value] of [['Objeto',x.objeto],['Categoria',x.categoria],['Subcategoria',x.subcategoria],['Concedente',x.concedente],['Convenente',x.convenente],['Vigência',x.vigencia],['Valor total do convênio',x.valor_total],['Valor do concedente',x.valor_concedente],['Contrapartida do convenente',x.valor_convenente],['Valor do aditivo',x.valor_aditivo],['Valores repassados (portal municipal)',x.valores_repassados],['Valores recebidos (portal municipal)',x.valores_recebidos]]) {
+          for (const [label, value] of [['Finalidade',x.objeto],['Quem repassa',x.concedente],['Beneficiário',x.convenente],['Vigência',x.vigencia],['Valor total',x.valor_total],['Valor do concedente',x.valor_concedente],['Contrapartida',x.valor_convenente],['Valor recebido informado',x.valores_recebidos]] {
             if (!value) continue;
             const p=document.createElement('p'); const b=document.createElement('b');
             b.textContent=label+': '; p.append(b,document.createTextNode(value)); body.append(p);
