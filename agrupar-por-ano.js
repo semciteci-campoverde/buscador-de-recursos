@@ -1,0 +1,19 @@
+(() => {
+'use strict';
+const style=document.createElement('style');
+style.textContent='.brf-grupo-secao>summary{cursor:pointer;font-size:1.35rem;font-weight:700;padding:4px 0}.brf-ano{margin:10px 0;border:1px solid #9cbdd7;border-radius:12px;background:#f1f8fc;padding:12px}.brf-ano>summary{cursor:pointer;font-weight:700}.brf-ano-list{padding-top:8px}';
+document.head.append(style);
+window.brfAnoData=value=>{const match=String(value??'').match(/(?:^|[^0-9])(19[0-9]{2}|20[0-9]{2})(?=$|[^0-9])/);return match?match[1]:''};
+window.brfAdicionarAno=(list,year,record,open=false)=>{
+ const y=/^(19|20)[0-9]{2}$/.test(String(year??''))?String(year):'';
+ let group=Array.from(list.children).find(el=>el.dataset.brfAno===y);
+ if(!group){
+  group=document.createElement('details');group.className='brf-ano';group.dataset.brfAno=y;group.open=open;
+  const summary=document.createElement('summary');summary.textContent=y?'Ano '+y:'Ano não informado';
+  const records=document.createElement('div');records.className='brf-ano-list';group.append(summary,records);
+  const next=Array.from(list.children).find(el=>y && (!el.dataset.brfAno || Number(el.dataset.brfAno)<Number(y)));
+  list.insertBefore(group,next||null);
+ }
+ group.querySelector('.brf-ano-list').append(record);
+};
+})();
