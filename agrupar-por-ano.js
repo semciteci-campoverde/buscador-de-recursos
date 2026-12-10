@@ -23,7 +23,7 @@ style.textContent+=`
 `;
 document.head.append(style);
 document.addEventListener('DOMContentLoaded',()=>{
- const ids=['brf-consulta-municipal','brf-transferencias-especiais','brf-fundo-a-fundo','brf-convenios-estaduais','brf-propostas-federais','brf-instrumentos-federais','brf-despesas-camara'];
+ const ids=['brf-consulta-municipal','brf-transferencias-especiais','brf-fundo-a-fundo','brf-convenios-estaduais','brf-propostas-federais','brf-instrumentos-federais','brf-despesas-camara','brf-transferencias-tesouro','brf-mapa-fontes'];
  const sections=ids.map(id=>document.getElementById(id)).filter(Boolean);
  if(!sections.length)return;
  const grid=document.createElement('div');grid.className='brf-grade-consultas';sections[0].before(grid);sections.forEach(section=>grid.append(section));
