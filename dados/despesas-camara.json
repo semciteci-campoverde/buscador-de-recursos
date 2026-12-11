@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-10T13:53:55.701341-04:00",
+  "consultado_em": "2026-12-11T07:34:08.656375-04:00",
   "fonte": "Câmara Municipal de Campo Verde – API dados abertos despesas_v1",
   "fonte_url": "https://www.gp.srv.br/transparencia_campoverde/servlet/api_dados_abertos?2",
   "escopo": "Despesas orçamentárias por natureza; não inclui necessariamente todas as saídas financeiras ou despesas extraorçamentárias.",
@@ -7610,7 +7610,7 @@
       "totais": {
         "vlr_empenhado": 10192577.88,
         "vlr_liquidado": 9209438.49,
-        "vlr_pago": 9153262.96
+        "vlr_pago": 9205957.99
       },
       "categorias": [
         {
@@ -7779,17 +7779,17 @@
                   "mes": 12,
                   "vlr_empenhado": 52695.03,
                   "vlr_liquidado": 52695.03,
-                  "vlr_pago": 55409.62
+                  "vlr_pago": 108104.65
                 }
               ],
               "vlr_empenhado": 650399.64,
               "vlr_liquidado": 650399.64,
-              "vlr_pago": 597704.61
+              "vlr_pago": 650399.64
             }
           ],
           "vlr_empenhado": 650399.64,
           "vlr_liquidado": 650399.64,
-          "vlr_pago": 597704.61
+          "vlr_pago": 650399.64
         },
         {
           "codigo": "3191130000",
