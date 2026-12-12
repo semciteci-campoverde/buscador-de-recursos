@@ -2,7 +2,7 @@
   "fonte": "https://api-publica.transferegov.gestao.gov.br/fundoafundo/docs",
   "municipio": "Campo Verde - MT",
   "ibge": 5102678,
-  "consultado_em": "2026-12-11T05:59:15.766410+00:00",
+  "consultado_em": "2026-12-12T05:58:59.057081+00:00",
   "cobertura": "Planos registrados no módulo fundo a fundo do Transferegov para o município. Não cobre todos os repasses de saúde ou assistência social. Valores dos planos não comprovam pagamento.",
   "total_planos": 4,
   "planos": [
