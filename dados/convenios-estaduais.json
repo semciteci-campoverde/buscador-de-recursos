@@ -1,6 +1,6 @@
 {
   "fonte": "https://transparencia.cge.mt.gov.br/convenios",
-  "consultado_em": "2026-12-11T06:06:14.966728+00:00",
+  "consultado_em": "2026-12-12T06:03:55.277514+00:00",
   "exercicios": [
     2000,
     2001,
@@ -32,7 +32,7 @@
     2027
   ],
   "cobertura": "Busca textual por Campo Verde no portal SIGCON, filtrada novamente no proponente ou objeto. Menção não comprova que todo o valor beneficie Campo Verde; não cobre todos os repasses estaduais. Confirme valores e situação no portal.",
-  "total": 232,
+  "total": 233,
   "registros": [
     {
       "conv_id": 22265428,
@@ -48,6 +48,23 @@
       "conv_dt_inicio": "2026-11-05",
       "conv_vigencia_fim": "2027-02-26",
       "parlamentar_nome": "Thiago Silva",
+      "vinculo": "Prefeitura de Campo Verde",
+      "exercicio": 2026
+    },
+    {
+      "conv_id": 22265427,
+      "conv_numero": "2367-2026",
+      "conv_ent_concede": "SECRETARIA DE ESTADO DE DESENVOLVIMENTO ECONOMICO DE MATO GROSSO-SEDEC",
+      "conv_ent_prop": "PREFEITURA MUNICIPAL DE CAMPO VERDE",
+      "conv_objeto": "Execução do Projeto Natal Luz de Campo Verde 2026, mediante contratação de empresa especializada para fornecimento, instalação, manutenção e desinstalação de decoração natalina temática, iluminação cênica e elementos cenográficos em praças, avenidas e logradouros públicos centrais do Município de Campo Verde/MT. O evento tem por finalidade fomentar o turismo, ampliar o fluxo de visitantes, movimentar a economia local por meio das atividades de serviços, comércio e cadeia produtiva associada ao turismo.",
+      "conv_numr_processo": "SEDEC-PRO-2026/01893",
+      "conv_numr_protocolo_sigadoc": "SEDEC-PRO-2026/01893",
+      "valor_concedente": "599338.28",
+      "valor_contrapartida": "3888.86",
+      "valor_total": "603227.14",
+      "conv_dt_inicio": "2026-12-09",
+      "conv_vigencia_fim": "2027-03-30",
+      "parlamentar_nome": null,
       "vinculo": "Prefeitura de Campo Verde",
       "exercicio": 2026
     },
