@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-12T06:15:29.098964+00:00",
+  "consultado_em": "2026-12-13T04:58:29.351920+00:00",
   "municipio": "Campo Verde - MT",
   "ibge": "5102678",
   "cobertura": "Propostas identificadas pelo código IBGE do proponente ou recebedor nos módulos federais. Proposta, valor previsto ou cadastro não comprovam celebração ou pagamento. Não abrange todas as fontes ou repasses.",
@@ -330,6 +330,20 @@
           "vl_repasse_prop": "140000.0",
           "vl_contrapartida_prop": "1500.0",
           "dia_proposta": "2009-10-09"
+        },
+        {
+          "id_proposta": 1886992,
+          "nr_proposta": "34975/2023",
+          "ano_proposta": null,
+          "nm_proponente": "MUNICIPIO DE CAMPO VERDE",
+          "desc_orgao": "MINISTÉRIO DA AGRICULTURA E PECUÁRIA",
+          "modalidade": "CONVENIO",
+          "sit_proposta": "Proposta/Plano de Trabalho Aprovados",
+          "objeto_proposta": "MANUTENÇÃO DAS ESTRADAS VICINAIS NO MUNICÍPIO DE CAMPO VERDE/MT.",
+          "vl_global_prop": "20945228.5",
+          "vl_repasse_prop": "20900000.0",
+          "vl_contrapartida_prop": "45228.5",
+          "dia_proposta": "2023-06-15"
         },
         {
           "id_proposta": 2162342,
@@ -2180,20 +2194,6 @@
           "dia_proposta": "2013-09-11"
         },
         {
-          "id_proposta": 1886992,
-          "nr_proposta": "34975/2023",
-          "ano_proposta": null,
-          "nm_proponente": "MUNICIPIO DE CAMPO VERDE",
-          "desc_orgao": "MINISTÉRIO DA AGRICULTURA E PECUÁRIA",
-          "modalidade": "CONVENIO",
-          "sit_proposta": "Proposta/Plano de Trabalho Aprovados",
-          "objeto_proposta": "MANUTENÇÃO DAS ESTRADAS VICINAIS NO MUNICÍPIO DE CAMPO VERDE/MT.",
-          "vl_global_prop": "20945228.5",
-          "vl_repasse_prop": "20900000.0",
-          "vl_contrapartida_prop": "45228.5",
-          "dia_proposta": "2023-06-15"
-        },
-        {
           "id_proposta": 463662,
           "nr_proposta": "33482/2011",
           "ano_proposta": null,
@@ -2369,6 +2369,17 @@
       "total": 11,
       "registros": [
         {
+          "id_proposta": 85005,
+          "id_programa": 167,
+          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
+          "nm_unidade_gestora": null,
+          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+          "situacao_proposta": "Aprovada",
+          "nr_vlr_total": null,
+          "dt_proposta": "2026-06-18",
+          "ano_proposta": 2026
+        },
+        {
           "id_proposta": 51344,
           "id_programa": 122,
           "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
@@ -2413,17 +2424,6 @@
           "ano_proposta": 2025
         },
         {
-          "id_proposta": 59499,
-          "id_programa": 167,
-          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
-          "nm_unidade_gestora": null,
-          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
-          "situacao_proposta": "Aprovada",
-          "nr_vlr_total": null,
-          "dt_proposta": "2026-04-09",
-          "ano_proposta": 2026
-        },
-        {
           "id_proposta": 41604,
           "id_programa": 14,
           "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
@@ -2433,28 +2433,6 @@
           "nr_vlr_total": null,
           "dt_proposta": "2025-12-09",
           "ano_proposta": 2025
-        },
-        {
-          "id_proposta": 85005,
-          "id_programa": 167,
-          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
-          "nm_unidade_gestora": null,
-          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
-          "situacao_proposta": "Aprovada",
-          "nr_vlr_total": null,
-          "dt_proposta": "2026-06-18",
-          "ano_proposta": 2026
-        },
-        {
-          "id_proposta": 86069,
-          "id_programa": 167,
-          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
-          "nm_unidade_gestora": null,
-          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
-          "situacao_proposta": "Aprovada",
-          "nr_vlr_total": null,
-          "dt_proposta": "2026-06-24",
-          "ano_proposta": 2026
         },
         {
           "id_proposta": 41359,
@@ -2477,6 +2455,28 @@
           "nr_vlr_total": null,
           "dt_proposta": "2025-12-09",
           "ano_proposta": 2025
+        },
+        {
+          "id_proposta": 59499,
+          "id_programa": 167,
+          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
+          "nm_unidade_gestora": null,
+          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+          "situacao_proposta": "Aprovada",
+          "nr_vlr_total": null,
+          "dt_proposta": "2026-04-09",
+          "ano_proposta": 2026
+        },
+        {
+          "id_proposta": 86069,
+          "id_programa": 167,
+          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
+          "nm_unidade_gestora": null,
+          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+          "situacao_proposta": "Aprovada",
+          "nr_vlr_total": null,
+          "dt_proposta": "2026-06-24",
+          "ano_proposta": 2026
         },
         {
           "id_proposta": 82511,
