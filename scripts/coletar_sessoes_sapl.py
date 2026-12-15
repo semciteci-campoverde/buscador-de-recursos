@@ -41,10 +41,14 @@ def materias_ordem(sessao_id):
         cab=" ".join(tabela[0]).lower()
         if "matéria" not in cab and "materia" not in cab: continue
         if "ementa" not in cab: continue
+        cabecalhos=[col.lower() for col in tabela[0]]
+        indice_materia=next((i for i,x in enumerate(cabecalhos) if "matéria" in x or "materia" in x),None)
+        indice_ementa=next((i for i,x in enumerate(cabecalhos) if "ementa" in x),None)
+        if indice_materia is None or indice_ementa is None: continue
         for cols in tabela[1:]:
-            if len(cols)<2: continue
-            titulo=re.sub(r"^\s*\d+\s*[-–]\s*","",cols[0]).strip()
-            texto=cols[1].strip()
+            if len(cols)<=max(indice_materia,indice_ementa): continue
+            titulo=re.split(r"\s+(?:Processo|Autor|Protocolo|Turno):",cols[indice_materia],maxsplit=1)[0].strip()
+            texto=cols[indice_ementa].strip()
             if len(titulo)<4 or len(texto)<12: continue
             saida.append({"titulo":titulo,"ementa":texto})
     return saida
