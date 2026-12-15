@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-11T07:34:08.656375-04:00",
+  "consultado_em": "2026-12-15T06:48:10.217263-04:00",
   "fonte": "Câmara Municipal de Campo Verde – API dados abertos despesas_v1",
   "fonte_url": "https://www.gp.srv.br/transparencia_campoverde/servlet/api_dados_abertos?2",
   "escopo": "Despesas orçamentárias por natureza; não inclui necessariamente todas as saídas financeiras ou despesas extraorçamentárias.",
@@ -7608,9 +7608,9 @@
       "ano": 2026,
       "meses_conferidos": 12,
       "totais": {
-        "vlr_empenhado": 10192577.88,
-        "vlr_liquidado": 9209438.49,
-        "vlr_pago": 9205957.99
+        "vlr_empenhado": 10193096.28,
+        "vlr_liquidado": 9222541.16,
+        "vlr_pago": 9221620.66
       },
       "categorias": [
         {
@@ -8631,9 +8631,15 @@
                   "vlr_empenhado": 240.0,
                   "vlr_liquidado": 240.0,
                   "vlr_pago": 240.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 240.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 4155.6,
+              "vlr_empenhado": 4395.6,
               "vlr_liquidado": 4155.6,
               "vlr_pago": 4155.6
             },
@@ -8823,9 +8829,15 @@
                   "vlr_empenhado": 157.44,
                   "vlr_liquidado": 157.44,
                   "vlr_pago": 157.44
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 278.4,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 157.44,
+              "vlr_empenhado": 435.84,
               "vlr_liquidado": 157.44,
               "vlr_pago": 157.44
             },
@@ -8858,7 +8870,7 @@
               "vlr_pago": 124.0
             }
           ],
-          "vlr_empenhado": 63125.42,
+          "vlr_empenhado": 63643.82,
           "vlr_liquidado": 60224.75,
           "vlr_pago": 60224.75
         },
@@ -8985,13 +8997,13 @@
                 {
                   "mes": 12,
                   "vlr_empenhado": -5964.09,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
+                  "vlr_liquidado": 12313.98,
+                  "vlr_pago": 12313.98
                 }
               ],
               "vlr_empenhado": 195480.48,
-              "vlr_liquidado": 133910.58,
-              "vlr_pago": 133910.58
+              "vlr_liquidado": 146224.56,
+              "vlr_pago": 146224.56
             },
             {
               "nome": "CAMDEN CONSTRUTORA E INCORPORADORA LTDA",
@@ -9606,6 +9618,44 @@
               "vlr_pago": 11620.0
             },
             {
+              "nome": "IRYD ASSESSORIA E TREINAMENTO LTDA",
+              "meses": [
+                {
+                  "mes": 1,
+                  "vlr_empenhado": 6777.94,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 5,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 3027.52,
+                  "vlr_pago": 3027.52
+                },
+                {
+                  "mes": 7,
+                  "vlr_empenhado": 9464.32,
+                  "vlr_liquidado": 3750.42,
+                  "vlr_pago": 3750.42
+                },
+                {
+                  "mes": 10,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 1577.42,
+                  "vlr_pago": 1577.42
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 2366.07,
+                  "vlr_pago": 2366.07
+                }
+              ],
+              "vlr_empenhado": 16242.26,
+              "vlr_liquidado": 10721.43,
+              "vlr_pago": 10721.43
+            },
+            {
               "nome": "53817547 ADAILTON RODRIGUES ROSAS",
               "meses": [
                 {
@@ -9684,44 +9734,6 @@
               "vlr_empenhado": 14612.48,
               "vlr_liquidado": 10930.48,
               "vlr_pago": 10009.98
-            },
-            {
-              "nome": "IRYD ASSESSORIA E TREINAMENTO LTDA",
-              "meses": [
-                {
-                  "mes": 1,
-                  "vlr_empenhado": 6777.94,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 5,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 3027.52,
-                  "vlr_pago": 3027.52
-                },
-                {
-                  "mes": 7,
-                  "vlr_empenhado": 9464.32,
-                  "vlr_liquidado": 3750.42,
-                  "vlr_pago": 3750.42
-                },
-                {
-                  "mes": 10,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 1577.42,
-                  "vlr_pago": 1577.42
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 1577.38,
-                  "vlr_pago": 1577.38
-                }
-              ],
-              "vlr_empenhado": 16242.26,
-              "vlr_liquidado": 9932.74,
-              "vlr_pago": 9932.74
             },
             {
               "nome": "ORIEL FERNANDO BARBOSA DE AGUIAR 00608309133",
@@ -9846,6 +9858,38 @@
               "vlr_empenhado": 5200.0,
               "vlr_liquidado": 5200.0,
               "vlr_pago": 5200.0
+            },
+            {
+              "nome": "PARLARE COMUNICAÇÃO LTDA",
+              "meses": [
+                {
+                  "mes": 7,
+                  "vlr_empenhado": 2560.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 8,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 2560.0,
+                  "vlr_pago": 2560.0
+                },
+                {
+                  "mes": 11,
+                  "vlr_empenhado": 2560.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 2560.0,
+                  "vlr_pago": 2560.0
+                }
+              ],
+              "vlr_empenhado": 5120.0,
+              "vlr_liquidado": 5120.0,
+              "vlr_pago": 5120.0
             },
             {
               "nome": "OLIGUEYTON FERREIRA CORREIA DE MOURA 01792251114",
@@ -10067,38 +10111,6 @@
               ],
               "vlr_empenhado": 5120.0,
               "vlr_liquidado": 2560.0,
-              "vlr_pago": 2560.0
-            },
-            {
-              "nome": "PARLARE COMUNICAÇÃO LTDA",
-              "meses": [
-                {
-                  "mes": 7,
-                  "vlr_empenhado": 2560.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 8,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 2560.0,
-                  "vlr_pago": 2560.0
-                },
-                {
-                  "mes": 11,
-                  "vlr_empenhado": 2560.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 2560.0,
-                  "vlr_pago": 0.0
-                }
-              ],
-              "vlr_empenhado": 5120.0,
-              "vlr_liquidado": 5120.0,
               "vlr_pago": 2560.0
             },
             {
@@ -10579,8 +10591,8 @@
             }
           ],
           "vlr_empenhado": 810229.23,
-          "vlr_liquidado": 612665.1,
-          "vlr_pago": 609184.6
+          "vlr_liquidado": 625767.77,
+          "vlr_pago": 624847.27
         },
         {
           "codigo": "3390460000",
