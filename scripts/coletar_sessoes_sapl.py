@@ -6,6 +6,49 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.parse import urlencode
 BASE="https://sapl.campoverde.mt.leg.br"
+
+from html.parser import HTMLParser
+import re
+
+class TabelasSAPL(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tabelas=[]; self.tabela=None; self.linha=None; self.celula=None
+    def handle_starttag(self, tag, attrs):
+        if tag == "table" and self.tabela is None: self.tabela=[]
+        elif tag == "tr" and self.tabela is not None: self.linha=[]
+        elif tag in ("td","th") and self.linha is not None: self.celula=[]
+        elif tag in ("br","p") and self.celula is not None: self.celula.append(" ")
+    def handle_data(self, data):
+        if self.celula is not None: self.celula.append(data)
+    def handle_endtag(self, tag):
+        if tag in ("td","th") and self.celula is not None:
+            self.linha.append(" ".join("".join(self.celula).split())); self.celula=None
+        elif tag == "tr" and self.linha is not None:
+            if self.linha: self.tabela.append(self.linha)
+            self.linha=None
+        elif tag == "table" and self.tabela is not None:
+            self.tabelas.append(self.tabela); self.tabela=None
+
+def materias_ordem(sessao_id):
+    url=BASE+"/sessao/"+str(sessao_id)+"/ordemdia"
+    with urlopen(Request(url,headers={"User-Agent":"BRF-CampoVerde/1.0","Accept":"text/html"}),timeout=45) as response:
+        html=response.read().decode("utf-8",errors="replace")
+    parser=TabelasSAPL(); parser.feed(html)
+    saida=[]
+    for tabela in parser.tabelas:
+        if not tabela: continue
+        cab=" ".join(tabela[0]).lower()
+        if "matéria" not in cab and "materia" not in cab: continue
+        if "ementa" not in cab: continue
+        for cols in tabela[1:]:
+            if len(cols)<2: continue
+            titulo=re.sub(r"^\s*\d+\s*[-–]\s*","",cols[0]).strip()
+            texto=cols[1].strip()
+            if len(titulo)<4 or len(texto)<12: continue
+            saida.append({"titulo":titulo,"ementa":texto})
+    return saida
+
 def coletar():
     rows=[]; page=1; pages=None; total=None
     while pages is None or page<=pages:
@@ -24,7 +67,13 @@ def coletar():
     if len(realizadas)<3: raise ValueError("Menos de três sessões realizadas")
     result={"fonte":BASE+"/api/sessao/sessaoplenaria/","consultado_em":datetime.now(timezone.utc).isoformat(),"sessoes":[]}
     for r in realizadas[:3]:
-        result["sessoes"].append({"id":r["id"],"nome":r["__str__"],"data":r["data_inicio"],"hora":r.get("hora_inicio"),"ata":r.get("upload_ata"),"pauta":r.get("upload_pauta"),"finalizada":r.get("finalizada")})
+        item={"id":r["id"],"nome":r["__str__"],"data":r["data_inicio"],"hora":r.get("hora_inicio"),"ata":r.get("upload_ata"),"pauta":r.get("upload_pauta"),"finalizada":r.get("finalizada")}
+        try:
+            item["materias"]=materias_ordem(r["id"])
+        except Exception as exc:
+            print("Aviso: ordem do dia indisponível para",r["id"],":",exc,file=sys.stderr)
+            item["materias"]=[]
+        result["sessoes"].append(item)
     dest=Path("dados/sessoes-sapl.json"); dest.parent.mkdir(exist_ok=True); tmp=dest.with_suffix(".tmp");tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(dest)
     print("Sessões verificadas:",len(rows),"Selecionadas:",[r["id"] for r in result["sessoes"]])
 if __name__=="__main__":
