@@ -69,14 +69,26 @@ def coletar():
     realizadas=[r for r in rows if r.get("data_inicio") and r["data_inicio"]<=today and r.get("iniciada")]
     realizadas.sort(key=lambda r:(r["data_inicio"],r.get("hora_inicio") or "",r["id"]),reverse=True)
     if len(realizadas)<3: raise ValueError("Menos de três sessões realizadas")
+    try:
+        anterior=json.loads(Path("dados/sessoes-sapl.json").read_text(encoding="utf-8"))
+        anteriores={x["id"]:x for x in anterior.get("sessoes",[])}
+    except (OSError,ValueError,KeyError,TypeError):
+        anteriores={}
     result={"fonte":BASE+"/api/sessao/sessaoplenaria/","consultado_em":datetime.now(timezone.utc).isoformat(),"sessoes":[]}
     for r in realizadas[:3]:
         item={"id":r["id"],"nome":r["__str__"],"data":r["data_inicio"],"hora":r.get("hora_inicio"),"ata":r.get("upload_ata"),"pauta":r.get("upload_pauta"),"finalizada":r.get("finalizada")}
         try:
-            item["materias"]=materias_ordem(r["id"])
+            materias=materias_ordem(r["id"])
+            if not materias: raise ValueError("nenhuma matéria identificada; fonte vazia ou formato alterado")
+            item["materias"]=materias
+            item["materias_consultado_em"]=datetime.now(timezone.utc).isoformat()
+            item["materias_status"]="atualizado"
         except Exception as exc:
             print("Aviso: ordem do dia indisponível para",r["id"],":",exc,file=sys.stderr)
-            item["materias"]=[]
+            anterior_item=anteriores.get(r["id"],{})
+            item["materias"]=anterior_item.get("materias",[])
+            item["materias_consultado_em"]=anterior_item.get("materias_consultado_em")
+            item["materias_status"]="ultima_consulta_falhou"
         result["sessoes"].append(item)
     dest=Path("dados/sessoes-sapl.json"); dest.parent.mkdir(exist_ok=True); tmp=dest.with_suffix(".tmp");tmp.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8");tmp.replace(dest)
     print("Sessões verificadas:",len(rows),"Selecionadas:",[r["id"] for r in result["sessoes"]])
