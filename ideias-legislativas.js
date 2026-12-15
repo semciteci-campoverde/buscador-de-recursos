@@ -7,6 +7,8 @@
     {cidade:'Belo Horizonte — MG',tema:'Mobilidade, meio ambiente e gestão',titulo:'PL 616/2025 — Reorganização administrativa',situacao:'Aprovado em 1º turno em 2026',oQue:'Exemplo de matéria sobre reorganização de áreas ligadas a mobilidade urbana, meio ambiente e relações internacionais.',adaptar:'Matéria de iniciativa do Executivo. Vereador pode provocar debate, requerer diagnóstico e fiscalizar dentro da competência legislativa.',fonte:'https://cmbhweb.cmbh.mg.gov.br/comunicação/notícias/2026/03/aprovado-em-1º-turno-projeto-que-prevê-reorganização-administrativa-da'},
     {cidade:'São Paulo — SP',tema:'Saúde da mulher',titulo:'Centros de Exames da Mulher',situacao:'Lei sancionada em 2026',oQue:'Referência voltada à prevenção e ampliação do acesso de mulheres a exames e atendimento.',adaptar:'Verificar rede SUS local, custo, capacidade física, impacto orçamentário e iniciativa adequada antes de propor.',fonte:'https://www.camara.sp.gov.br/blog/category/noticias/projetos-sancionados/'}
   ]);
+  window.BRF_IDEIAS_LEGISLATIVAS = ideias;
+  return;
   const e=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const montar=()=>{
     if(document.getElementById('brf-ideias-brasil')) return true;
