@@ -18,7 +18,27 @@
       "hora": "19:08",
       "ata": null,
       "pauta": "http://sapl.campoverde.mt.leg.br/media/sapl/public/sessaoplenaria/514/pauta/pauta_07.12.pdf",
-      "finalizada": true
+      "finalizada": true,
+      "materias": [
+        {
+          "titulo": "Indicação nº 439 de 2026",
+          "ementa": "Implantar agendamento de exames nas unidades básicas de saúde e encaminhar os resultados à UBS de origem."
+        },
+        {
+          "titulo": "Indicação nº 440 de 2026",
+          "ementa": "Realizar patrolamento das estradas vicinais da Comunidade Santo Antônio da Fartura."
+        },
+        {
+          "titulo": "Indicação nº 443 de 2026",
+          "ementa": "Implantar plano municipal de manejo populacional ético de cães e gatos."
+        },
+        {
+          "titulo": "Indicação nº 445 de 2026",
+          "ementa": "Promover a regularização fundiária urbana na área social e nas vilas da Comunidade Santo Antônio da Fartura."
+        }
+      ],
+      "materias_status": "amostra_parcial",
+      "materias_consultado_em": "2026-12-15T10:21:42Z"
     },
     {
       "id": 513,
@@ -27,7 +47,23 @@
       "hora": "19:08",
       "ata": "http://sapl.campoverde.mt.leg.br/media/sapl/public/sessaoplenaria/513/ata/ata_30.11.pdf",
       "pauta": "http://sapl.campoverde.mt.leg.br/media/sapl/public/sessaoplenaria/513/pauta/pauta_30.11.pdf",
-      "finalizada": true
+      "finalizada": true,
+      "materias": [
+        {
+          "titulo": "Indicação nº 432 de 2026",
+          "ementa": "Implantar programa municipal de abordagem social às pessoas em situação de rua."
+        },
+        {
+          "titulo": "Indicação nº 433 de 2026",
+          "ementa": "Implantar verificação diária de frequência escolar e comunicação aos responsáveis na primeira ausência não justificada."
+        },
+        {
+          "titulo": "Indicação nº 435 de 2026",
+          "ementa": "Indica destinar parte dos recursos devolvidos pela Câmara para ações de saúde da mulher, cirurgias eletivas e mamografias."
+        }
+      ],
+      "materias_status": "amostra_parcial",
+      "materias_consultado_em": "2026-12-15T10:21:42Z"
     }
   ]
 }
