@@ -21,38 +21,5 @@
     ]
   };
 
-  const escape = (v) => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const linha = (item) => `<details class="brf-direto-item"><summary><span>${item.icone}</span><strong>${escape(item.titulo)}</strong><small>${escape(item.etapa)}</small></summary><div class="brf-direto-info"><p><b>Quem enviou:</b> ${escape(item.orgao)}</p><p><b>Como veio:</b> ${escape(item.instrumento)}</p><p><b>Valor:</b> ${escape(item.valor)}</p><p><b>Situação:</b> ${escape(item.etapa)}</p><p><b>Pagamento / previsão:</b> ${escape(item.previsao)}</p><p>${escape(item.descricao)}</p><a href="${escape(item.fonte)}" target="_blank" rel="noopener">Abrir fonte oficial ↗</a></div></details>`;
-
-  function montar() {
-    if (document.getElementById('brf-diretos-seguros')) return;
-    const painel = document.createElement('section');
-    painel.id = 'brf-diretos-seguros';
-    painel.innerHTML = `
-      <div class="brf-direto-titulo">
-        <div><p class="brf-direto-kicker">REGISTROS MANUAIS · CONFIRA AS FONTES E DATAS</p><h2>🏛️ Repasses diretos para Campo Verde</h2><p>Recursos enviados pela União ou pelo Governo de Mato Grosso, separados das emendas de deputados e senadores.</p></div>
-        <div class="brf-direto-regra"><b>Como interpretar:</b> pactuado é o acordo; recebido ou pago confirma entrada; em execução mostra a aplicação; prestação de contas é etapa posterior.</div>
-      </div>
-      <div class="brf-direto-totais">
-        <button type="button" class="brf-direto-total ativo" data-grupo="federal"><span>🇧🇷 Governo Federal direto</span><b>Ver registros</b><small>${fontes.federal.length} registros · valores em etapas distintas</small></button>
-        <button type="button" class="brf-direto-total" data-grupo="estadual"><span>🏛️ Governo de MT direto</span><b>Ver registros</b><small>${fontes.estadual.length} registros · valores em etapas distintas</small></button>
-      </div>
-      <div id="brf-direto-lista"></div>
-      <p class="brf-direto-aviso">Lista parcial, mantida manualmente e sujeita a desatualização. Abra cada registro e confirme valores, pagamentos, situação e vigência na fonte oficial.</p>
-    `;
-    document.body.appendChild(painel);
-    const lista = painel.querySelector('#brf-direto-lista');
-    const selecionar = (grupo) => {
-      lista.innerHTML = fontes[grupo].map(linha).join('');
-      painel.querySelectorAll('[data-grupo]').forEach(b => b.classList.toggle('ativo', b.dataset.grupo === grupo));
-    };
-    painel.querySelectorAll('[data-grupo]').forEach(b => b.addEventListener('click', () => selecionar(b.dataset.grupo)));
-    selecionar('federal');
-  }
-
-  function iniciar() {
-    window.setTimeout(montar, 700);
-  }
-  if (document.readyState === 'complete') iniciar();
-  else window.addEventListener('load', iniciar, {once:true});
+  window.brfRepassesDiretos = fontes;
 })();
