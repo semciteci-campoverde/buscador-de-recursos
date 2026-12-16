@@ -1,12 +1,12 @@
 {
   "municipio": "Campo Verde - MT",
-  "consultado_em": "2026-12-16T06:46:46.524970+00:00",
+  "consultado_em": "2026-12-16T21:54:52.072984+00:00",
   "cobertura": "Transferências mensais do Tesouro nos arquivos FPM, FUNDEB e ITR. Não inclui todas as modalidades. Não somar automaticamente com outras bases.",
   "fontes": [
     {
       "nome": "FPM",
       "url": "https://www.tesourotransparente.gov.br/ckan/dataset/3b5a779d-78f5-4602-a6b7-23ece6d60f27/resource/d69ff32a-6681-4114-81f0-233bb6b17f58/download/fpm-por-municipio.csv",
-      "atualizacao_arquivo": "Thu, 05 Nov 2026 14:11:33 GMT",
+      "atualizacao_arquivo": "Wed, 16 Dec 2026 11:43:40 GMT",
       "codigo_municipio_fonte": "9779",
       "registros": [
         {
@@ -1710,6 +1710,11 @@
           "valor": "3384398.00"
         },
         {
+          "ano": 2026,
+          "mes": 11,
+          "valor": "3909721.65"
+        },
+        {
           "ano": 1996,
           "mes": 12,
           "valor": "78313.68"
@@ -1864,7 +1869,7 @@
     {
       "nome": "FUNDEB",
       "url": "https://www.tesourotransparente.gov.br/ckan/dataset/3b5a779d-78f5-4602-a6b7-23ece6d60f27/resource/18d5b0ae-8037-461e-8685-3f0d7752a287/download/fundeb-por-municipio.csv",
-      "atualizacao_arquivo": "Thu, 05 Nov 2026 14:13:14 GMT",
+      "atualizacao_arquivo": "Wed, 16 Dec 2026 11:45:17 GMT",
       "codigo_municipio_fonte": "9779",
       "registros": [
         {
@@ -2963,6 +2968,11 @@
           "valor": "4531774.81"
         },
         {
+          "ano": 2026,
+          "mes": 11,
+          "valor": "4712281.30"
+        },
+        {
           "ano": 2007,
           "mes": 12,
           "valor": "573523.93"
@@ -3062,7 +3072,7 @@
     {
       "nome": "ITR",
       "url": "https://www.tesourotransparente.gov.br/ckan/dataset/3b5a779d-78f5-4602-a6b7-23ece6d60f27/resource/f6ad4e51-fc7e-40bb-b35a-3686da7fde2d/download/itr-por-municipio.csv",
-      "atualizacao_arquivo": "Thu, 05 Nov 2026 14:12:24 GMT",
+      "atualizacao_arquivo": "Wed, 16 Dec 2026 11:44:25 GMT",
       "codigo_municipio_fonte": "9779",
       "registros": [
         {
@@ -4744,6 +4754,11 @@
           "ano": 2025,
           "mes": 11,
           "valor": "562338.35"
+        },
+        {
+          "ano": 2026,
+          "mes": 11,
+          "valor": "395903.09"
         },
         {
           "ano": 1996,
