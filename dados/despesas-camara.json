@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-16T02:32:51.509096-04:00",
+  "consultado_em": "2026-12-16T17:42:00.906423-04:00",
   "fonte": "Câmara Municipal de Campo Verde – API dados abertos despesas_v1",
   "fonte_url": "https://www.gp.srv.br/transparencia_campoverde/servlet/api_dados_abertos?2",
   "escopo": "Despesas orçamentárias por natureza; não inclui necessariamente todas as saídas financeiras ou despesas extraorçamentárias.",
@@ -7609,8 +7609,8 @@
       "meses_conferidos": 12,
       "totais": {
         "vlr_empenhado": 10193096.28,
-        "vlr_liquidado": 9222541.16,
-        "vlr_pago": 9221620.66
+        "vlr_liquidado": 9232073.01,
+        "vlr_pago": 9222541.16
       },
       "categorias": [
         {
@@ -8411,10 +8411,16 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 1953.6,
                   "vlr_pago": 1953.6
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 838.12,
+                  "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 15183.4,
-              "vlr_liquidado": 14265.2,
+              "vlr_liquidado": 15103.32,
               "vlr_pago": 14265.2
             },
             {
@@ -8635,12 +8641,12 @@
                 {
                   "mes": 12,
                   "vlr_empenhado": 240.0,
-                  "vlr_liquidado": 0.0,
+                  "vlr_liquidado": 240.0,
                   "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 4395.6,
-              "vlr_liquidado": 4155.6,
+              "vlr_liquidado": 4395.6,
               "vlr_pago": 4155.6
             },
             {
@@ -8871,7 +8877,7 @@
             }
           ],
           "vlr_empenhado": 63643.82,
-          "vlr_liquidado": 60224.75,
+          "vlr_liquidado": 61302.87,
           "vlr_pago": 60224.75
         },
         {
@@ -9505,12 +9511,12 @@
                 {
                   "mes": 12,
                   "vlr_empenhado": 5250.0,
-                  "vlr_liquidado": 0.0,
+                  "vlr_liquidado": 5250.0,
                   "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 18310.0,
-              "vlr_liquidado": 13060.0,
+              "vlr_liquidado": 18310.0,
               "vlr_pago": 13060.0
             },
             {
@@ -9618,44 +9624,6 @@
               "vlr_pago": 11620.0
             },
             {
-              "nome": "IRYD ASSESSORIA E TREINAMENTO LTDA",
-              "meses": [
-                {
-                  "mes": 1,
-                  "vlr_empenhado": 6777.94,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 5,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 3027.52,
-                  "vlr_pago": 3027.52
-                },
-                {
-                  "mes": 7,
-                  "vlr_empenhado": 9464.32,
-                  "vlr_liquidado": 3750.42,
-                  "vlr_pago": 3750.42
-                },
-                {
-                  "mes": 10,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 1577.42,
-                  "vlr_pago": 1577.42
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 2366.07,
-                  "vlr_pago": 2366.07
-                }
-              ],
-              "vlr_empenhado": 16242.26,
-              "vlr_liquidado": 10721.43,
-              "vlr_pago": 10721.43
-            },
-            {
               "nome": "53817547 ADAILTON RODRIGUES ROSAS",
               "meses": [
                 {
@@ -9728,12 +9696,50 @@
                   "mes": 12,
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 920.5,
-                  "vlr_pago": 0.0
+                  "vlr_pago": 920.5
                 }
               ],
               "vlr_empenhado": 14612.48,
               "vlr_liquidado": 10930.48,
-              "vlr_pago": 10009.98
+              "vlr_pago": 10930.48
+            },
+            {
+              "nome": "IRYD ASSESSORIA E TREINAMENTO LTDA",
+              "meses": [
+                {
+                  "mes": 1,
+                  "vlr_empenhado": 6777.94,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 5,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 3027.52,
+                  "vlr_pago": 3027.52
+                },
+                {
+                  "mes": 7,
+                  "vlr_empenhado": 9464.32,
+                  "vlr_liquidado": 3750.42,
+                  "vlr_pago": 3750.42
+                },
+                {
+                  "mes": 10,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 1577.42,
+                  "vlr_pago": 1577.42
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 2366.07,
+                  "vlr_pago": 2366.07
+                }
+              ],
+              "vlr_empenhado": 16242.26,
+              "vlr_liquidado": 10721.43,
+              "vlr_pago": 10721.43
             },
             {
               "nome": "ORIEL FERNANDO BARBOSA DE AGUIAR 00608309133",
@@ -9769,10 +9775,16 @@
                   "vlr_empenhado": 380.0,
                   "vlr_liquidado": 0.0,
                   "vlr_pago": 0.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 380.0,
+                  "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 6230.0,
-              "vlr_liquidado": 5850.0,
+              "vlr_liquidado": 6230.0,
               "vlr_pago": 5850.0
             },
             {
@@ -10041,10 +10053,16 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 169.74,
                   "vlr_pago": 169.74
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 263.73,
+                  "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 6000.0,
-              "vlr_liquidado": 4044.96,
+              "vlr_liquidado": 4308.69,
               "vlr_pago": 4044.96
             },
             {
@@ -10105,12 +10123,12 @@
                 {
                   "mes": 12,
                   "vlr_empenhado": 2560.0,
-                  "vlr_liquidado": 0.0,
+                  "vlr_liquidado": 2560.0,
                   "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 5120.0,
-              "vlr_liquidado": 2560.0,
+              "vlr_liquidado": 5120.0,
               "vlr_pago": 2560.0
             },
             {
@@ -10591,8 +10609,8 @@
             }
           ],
           "vlr_empenhado": 810229.23,
-          "vlr_liquidado": 625767.77,
-          "vlr_pago": 624847.27
+          "vlr_liquidado": 634221.5,
+          "vlr_pago": 625767.77
         },
         {
           "codigo": "3390460000",
