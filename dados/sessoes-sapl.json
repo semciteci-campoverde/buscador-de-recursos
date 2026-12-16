@@ -1,6 +1,6 @@
 {
   "fonte": "https://sapl.campoverde.mt.leg.br/api/sessao/sessaoplenaria/",
-  "consultado_em": "2026-12-15T10:21:42.074395+00:00",
+  "consultado_em": "2026-12-16T06:08:48.156221+00:00",
   "sessoes": [
     {
       "id": 515,
@@ -9,36 +9,140 @@
       "hora": "19:23",
       "ata": null,
       "pauta": "http://sapl.campoverde.mt.leg.br/media/sapl/public/sessaoplenaria/515/pauta/pauta_14.12.pdf",
-      "finalizada": true
+      "finalizada": true,
+      "materias": [
+        {
+          "titulo": "Proposta de Emenda a Lei Orgânica Municipal nº 1 de 2026",
+          "ementa": "DISPÕE SOBRE A INSTITUIÇÃO DAS EMENDAS PARLAMENTARES INDIVIDUAIS IMPOSITIVAS NO ÂMBITO DO ORÇAMENTO ANUAL DO MUNICÍPIO DE CAMPO VERDE E DÁ OUTRAS PROVIDÊNCIAS”. - -"
+        },
+        {
+          "titulo": "Indicação nº 447 de 2026",
+          "ementa": "INDICA AO PODER EXECUTIVO MUNICIPAL A NECESSIDADE DE REALIZAR OPERAÇÃO TAPA-BURACOS NA AVENIDA CENTENÁRIO, NA COMUNIDADE SANTO ANTÔNIO DA FARTURA, ESPECIALMENTE NO TRECHO COMPREENDIDO ENTRE A OFICINA DO LECINHO E O BAR DO JOEL. - -"
+        },
+        {
+          "titulo": "Indicação nº 448 de 2026",
+          "ementa": "INDICA AO PODER EXECUTIVO MUNICIPAL A NECESSIDADE DE DESTINAR PARTE DOS RECURSOS FINANCEIROS PROVENIENTES DA DEVOLUÇÃO DO DUODÉCIMO DO PODER LEGISLATIVO À ASSOCIAÇÃO DE PAIS E AMIGOS DOS EXCEPCIONAIS – APAE DE CAMPO VERDE/MT. - -"
+        },
+        {
+          "titulo": "Indicação nº 449 de 2026",
+          "ementa": "INDICA AO PODER EXECUTIVO MUNICIPAL A NECESSIDADE DE TOMAR PROVIDÊNCIAS JUNTO À SECRETARIA DE ESTADO DE INFRAESTRUTURA E LOGÍSTICA (SINFRA), VISANDO À INSTALAÇÃO DE REDUTORES DE VELOCIDADE NA RODOVIA MT-403, NOS PONTOS DE ENTRADA E SAÍDA DO NÚCLEO URBANO DA AGROVILA JOÃO PONCE DE ARRUDA, VISANDO GARANTIR A SEGURANÇA DOS MORADORES. - -"
+        },
+        {
+          "titulo": "Indicação nº 450 de 2026",
+          "ementa": "INDICA AO PODER EXECUTIVO MUNICIPAL A NECESSIDADE DE REALIZAR ESTUDOS TÉCNICOS E ADMINISTRATIVOS VISANDO À IMPLANTAÇÃO DE UMA UNIDADE DE PRONTO ATENDIMENTO (UPA 24 HORAS), DE PORTE I, NO MUNICÍPIO DE CAMPO VERDE-MT. - -"
+        },
+        {
+          "titulo": "Indicação nº 451 de 2026",
+          "ementa": "INDICA AO PODER EXECUTIVO MUNICIPAL A NECESSIDADE DE IMPLANTAR FRALDÁRIOS NAS UNIDADES DE SAÚDE DA FAMÍLIA (USF) ZACARIAS FURTADO DE LIMA NO BAIRRO VALE DO SOL E TARQUINIO FERNANDES NO BAIRRO SÃO MIGUEL, EM CAMPO VERDE-MT. - -"
+        },
+        {
+          "titulo": "Indicação nº 452 de 2026",
+          "ementa": "INDICA AO PODER EXECUTIVO MUNICIPAL A NECESSIDADE DE CONSTRUÇÃO DE CALÇADAS NA AVENIDA MARECHAL CANDIDO RONDON, NO TRECHO COMPREENDIDO ENTRE A BR-070 ATÉ A AVENIDA MATO GROSSO. - -"
+        },
+        {
+          "titulo": "Indicação nº 453 de 2026",
+          "ementa": "INDICA AO PODER EXECUTIVO MUNICIPAL A NECESSIDADE DE REALIZAÇÃO DE MANUTENÇÃO NO TELHADO DO SAGUÃO DA CRECHE MUNICIPAL JOHANNES BERTHOLD HENNING - \"PADRE JOÃO\". - -"
+        },
+        {
+          "titulo": "Indicação nº 454 de 2026",
+          "ementa": "INDICA AO PODER EXECUTIVO MUNICIPAL A NECESSIDADE DE PROMOVER A REGULARIZAÇÃO FUNDIÁRIA URBANA (REURB) NA ÁREA SOCIAL DA COMUNIDADE CÓRREGO DO OURO, NO MUNICÍPIO DE CAMPO VERDE-MT. - -"
+        },
+        {
+          "titulo": "Indicação nº 455 de 2026",
+          "ementa": "INDICA AO PODER EXECUTIVO MUNICIPAL A NECESSIDADE DE REALIZAR ESTUDOS TÉCNICOS VISANDO À IMPLANTAÇÃO DE MELHORIAS NOS SISTEMAS DE MACRODRENAGEM E MICRODRENAGEM DE ÁGUAS PLUVIAIS NA ÁREA URBANA DE CAMPO VERDE-MT, COM ATENÇÃO ESPECIAL AO BAIRRO SÃO LOURENÇO. - -"
+        },
+        {
+          "titulo": "Indicação nº 456 de 2026",
+          "ementa": "INDICA AO PODER EXECUTIVO MUNICIPAL A NECESSIDADE DE INSTALAÇÃO DE CÂMERAS DE MONITORAMENTO NO ENTRONCAMENTO DAS RODOVIAS MT-344 E MT-450, NA ENTRADA DA GRANJA 4, BEM COMO NO ENTRONCAMENTO DA MT-450 COM A BR-070, NAS PROXIMIDADES DA FAZENDA SANTA MÔNICA, NO MUNICÍPIO DE CAMPO VERDE-MT. - -"
+        },
+        {
+          "titulo": "Indicação nº 457 de 2026",
+          "ementa": "INDICA AO PODER EXECUTIVO MUNICIPAL A NECESSIDADE DE DISPONIBILIZAR UM VIGIA PARA ATUAR NO TERMINAL RODOVIÁRIO MUNICIPAL, DURANTE O PERÍODO NOTURNO, VISANDO REFORÇAR A SEGURANÇA DO LOCAL - -"
+        }
+      ],
+      "materias_consultado_em": "2026-12-16T06:08:48.893022+00:00",
+      "materias_status": "atualizado"
     },
     {
       "id": 514,
       "nome": "216ª Ordinária da 2ª Sessão Legislativa da 10ª Legislatura",
       "data": "2026-12-07",
       "hora": "19:08",
-      "ata": null,
+      "ata": "http://sapl.campoverde.mt.leg.br/media/sapl/public/sessaoplenaria/514/ata/ata_07.12.pdf",
       "pauta": "http://sapl.campoverde.mt.leg.br/media/sapl/public/sessaoplenaria/514/pauta/pauta_07.12.pdf",
       "finalizada": true,
       "materias": [
         {
+          "titulo": "Projeto de Lei Ordinária nº 49 de 2026",
+          "ementa": "“DISPÕE SOBRE AS DIRETRIZES ORÇAMENTÁRIAS PARA O EXERCÍCIO FINANCEIRO DE 2027, E DÁ OUTRAS PROVIDÊNCIAS”. - -"
+        },
+        {
+          "titulo": "Projeto de Lei Ordinária nº 50 de 2026",
+          "ementa": "“ESTIMA A RECEITA E FIXA AS DESPESAS DO MUNICÍPIO DE CAMPO VERDE – MT, PARA O EXERCÍCIO DE 2027”. - -"
+        },
+        {
+          "titulo": "Projeto de Lei Ordinária nº 53 de 2026",
+          "ementa": "DISPÕE SOBRE A REVISÃO DA PROGRAMAÇÃO DO PLANO PLURIANUAL – PPA 2026–2029, INSTITUÍDO PELA LEI MUNICIPAL Nº 3.207, DE 04 DE DEZEMBRO DE 2025, RELATIVAMENTE AO EXERCÍCIO FINANCEIRO DE 2027, E DÁ OUTRAS PROVIDÊNCIAS. - -"
+        },
+        {
+          "titulo": "Projeto de Lei Ordinária nº 54 de 2026",
+          "ementa": "DISPÕE SOBRE A AUTORIZAÇÃO PARA ABERTURA DE CRÉDITOS ADICIONAIS SUPLEMENTARES E PARA TRANSPOSIÇÃO, REMANEJAMENTO E TRANSFERÊNCIA DE RECURSOS NO ORÇAMENTO MUNICIPAL DO EXERCÍCIO DE 2027, E DÁ OUTRAS PROVIDÊNCIAS. - -"
+        },
+        {
+          "titulo": "Projeto de Lei Complementar nº 12 de 2026",
+          "ementa": "ALTERA A LEI COMPLEMENTAR 002/2002 E DISPÕE SOBRE A DESTINAÇÃO DOS RECURSOS DA CONTRIBUIÇÃO PARA O CUSTEIO, A EXPANSÃO E A MELHORIA DO SERVIÇO DE ILUMINAÇÃO PÚBLICA E DOS SISTEMAS DE MONITORAMENTO PARA SEGURANÇA E PRESERVAÇÃO DE LOGRADOUROS PÚBLICOS, E DÁ OUTRAS PROVIDÊNCIAS. - -"
+        },
+        {
+          "titulo": "Projeto de Lei Ordinária nº 58 de 2026",
+          "ementa": "– “DISPÕE SOBRE A ALTERAÇÃO DA LEI Nº3.209/2025 – LEI ORÇAMENTÁRIA ANUAL PARA O EXERCÍCIO DE 2026, E DÁ OUTRAS PROVIDÊNCIAS. - -"
+        },
+        {
+          "titulo": "Projeto de Lei Ordinária/Legislativo nº 20 de 2026",
+          "ementa": "“DISPÕE SOBRE A DENOMINAÇÃO DA CRECHE MUNICIPAL LOCALIZADA NO BAIRRO GREENVILLE I, EM CAMPO VERDE – MT, E DÁ OUTRAS PROVIDÊNCIAS”. - -"
+        },
+        {
+          "titulo": "Proposta de Emenda a Lei Orgânica Municipal nº 1 de 2026",
+          "ementa": "DISPÕE SOBRE A INSTITUIÇÃO DAS EMENDAS PARLAMENTARES INDIVIDUAIS IMPOSITIVAS NO ÂMBITO DO ORÇAMENTO ANUAL DO MUNICÍPIO DE CAMPO VERDE E DÁ OUTRAS PROVIDÊNCIAS”. - -"
+        },
+        {
+          "titulo": "Projeto de Resolução nº 7 de 2026",
+          "ementa": "“REGULAMENTA OS PROCEDIMENTOS ADMINISTRATIVOS PARA RECONHECIMENTO, A CONCESSÃO E O PAGAMENTO DO ABONO PERMANÊNCIA AOS SERVIDORES PÚBLICOS EFETIVOS DA CÂMARA MUNICIPAL DE CAMPO VERDE – MT E DÁ OUTRAS PROVIDÊNCIAS” - -"
+        },
+        {
+          "titulo": "Requerimento nº 8 de 2026",
+          "ementa": "REQUERER A VOSSA EXCELÊNCIA INFORMAÇÕES, COPIA DE DOCUMENTOS E PRESTAÇÃO DE CONTAS DETALHADA A CERCA DA GESTÃO HOSPITALAR, CONTRATO DE ASSESSORIA, CONTROLE DE INSUMOS E MEDICAMENTOS, E REGULARIDADE CONTÁBIL E ADMINISTRATIVA DE INSTITUTO GESTOR. - -"
+        },
+        {
           "titulo": "Indicação nº 439 de 2026",
-          "ementa": "Implantar agendamento de exames nas unidades básicas de saúde e encaminhar os resultados à UBS de origem."
+          "ementa": "Indica a necessidade de implantar o agendamento de exames diretamente nas Unidades Básicas de Saúde (UBS), para que o paciente já saia da unidade com data e horário agendados para a realização do exame no Laboratório Municipal, bem como que os resultados sejam encaminhados diretamente à UBS de origem. - -"
         },
         {
           "titulo": "Indicação nº 440 de 2026",
-          "ementa": "Realizar patrolamento das estradas vicinais da Comunidade Santo Antônio da Fartura."
+          "ementa": "– Indica a necessidade de realizar o patrolamento das estradas vicinais da Comunidade Santo Antônio da Fartura. - -"
+        },
+        {
+          "titulo": "Indicação nº 441 de 2026",
+          "ementa": "– Indica a necessidade da realização de estudo de viabilidade para a isenção da taxa de iluminação pública as unidades consumidoras que possuem sistema próprio de geração de energia solar no Município de Campo Verde – MT. - -"
+        },
+        {
+          "titulo": "Indicação nº 442 de 2026",
+          "ementa": "– Indica a necessidade de tomar medidas junto à Secretaria de Obras, Viação e Serviços Públicos (SMOVSP) com o objetivo de implantar iluminação pública na Rua São José, no Bairro Cidade Viva. - -"
         },
         {
           "titulo": "Indicação nº 443 de 2026",
-          "ementa": "Implantar plano municipal de manejo populacional ético de cães e gatos."
+          "ementa": "– Indica a necessidade de implantação do Plano Municipal de Manejo Populacional Ètico de Cães e Gatos, em consonância com as diretrizes do Programa Nacional Propatinhas, instituído pelo decreto federal nº 12.439, de 17 de abril de 2025, e com a integração ao Sistema do Cadastro Nacional de Animais Domésticos – Sinpatinhas, no Município de Campo Verde-MT. - -"
         },
         {
           "titulo": "Indicação nº 445 de 2026",
-          "ementa": "Promover a regularização fundiária urbana na área social e nas vilas da Comunidade Santo Antônio da Fartura."
+          "ementa": "Indica a necessidade de promover a Regularização Fundiária Urbana (REURB) na área social e nas vilas da Comunidade Santo Antônio da Fartura, no Município de Campo Verde-MT. - -"
+        },
+        {
+          "titulo": "Projeto de Lei Complementar nº 12 de 2026",
+          "ementa": "ALTERA A LEI COMPLEMENTAR 002/2002 E DISPÕE SOBRE A DESTINAÇÃO DOS RECURSOS DA CONTRIBUIÇÃO PARA O CUSTEIO, A EXPANSÃO E A MELHORIA DO SERVIÇO DE ILUMINAÇÃO PÚBLICA E DOS SISTEMAS DE MONITORAMENTO PARA SEGURANÇA E PRESERVAÇÃO DE LOGRADOUROS PÚBLICOS, E DÁ OUTRAS PROVIDÊNCIAS. - -"
         }
       ],
-      "materias_status": "amostra_parcial",
-      "materias_consultado_em": "2026-12-15T10:21:42Z"
+      "materias_consultado_em": "2026-12-16T06:08:49.708967+00:00",
+      "materias_status": "atualizado"
     },
     {
       "id": 513,
@@ -50,20 +154,40 @@
       "finalizada": true,
       "materias": [
         {
+          "titulo": "Requerimento nº 7 de 2026",
+          "ementa": "- REQUERER a Vossa Excelência informações acerca de matéria publicada no site www.fatosdematogrosso.com.br, datada de 17 de novembro de 2026, na qual uma auditoria interna aponta cinco relatórios com indícios de pagamentos acima dos valores previstos em contrato, bem como registros de trabalhos e serviços sem comprovação suficiente de sua efetiva execução, envolvendo a empresa Lincar Locadora e Limpeza - -"
+        },
+        {
           "titulo": "Indicação nº 432 de 2026",
-          "ementa": "Implantar programa municipal de abordagem social às pessoas em situação de rua."
+          "ementa": "Indica a necessidade de implantar um Programa Municipal de abordagem social às pessoas em situação de rua, por meio de equipes capacitadas para realizar buscas ativas, oferecer acolhimento, orientação e encaminhamento aos serviços de assistência social, saúde e demais políticas públicas. - -"
         },
         {
           "titulo": "Indicação nº 433 de 2026",
-          "ementa": "Implantar verificação diária de frequência escolar e comunicação aos responsáveis na primeira ausência não justificada."
+          "ementa": "– Indica a necessidade de implantação, em todas as escolas da rede municipal de ensino, de procedimento de verificação diária da frequência escolar e de comunicação imediata aos pais ou responsáveis na primeira ausência não justificada do aluno, como medida preventiva de proteção à criança e ao adolescente. - -"
+        },
+        {
+          "titulo": "Indicação nº 434 de 2026",
+          "ementa": "Indica a necessidade de implantação de policiamento preventivo diário no Hospital Municipal de Campo Verde, mediante a disponibilização de um policial militar por dia, por meio do Programa Atividade Delegada, em parceria com o Governo do Estado de Mato Grosso e a Polícia Militar. - -"
         },
         {
           "titulo": "Indicação nº 435 de 2026",
-          "ementa": "Indica destinar parte dos recursos devolvidos pela Câmara para ações de saúde da mulher, cirurgias eletivas e mamografias."
+          "ementa": "Indica a necessidade de destinar parte dos recursos financeiros provenientes da devolução do duodécimo do poder legislativo ao fortalecimento das ações de saúde da mulher, contemplando a realização de mutirões de cirurgias eletivas e exames de mamografia, visando reduzir as filas de espera e ampliar o acesso aos atendimentos na rede pública municipal. - -"
+        },
+        {
+          "titulo": "Indicação nº 436 de 2026",
+          "ementa": "– Indica a Mesa Diretora a necessidade de implantar, no portal eletrônico oficial do Poder Legislativo, um canal digital de participação popular, por meio do qual os cidadãos possam apresentar sugestões, reivindicações e demandas de melhorias para o Município. - -"
+        },
+        {
+          "titulo": "Indicação nº 437 de 2026",
+          "ementa": "Indica a necessidade de realizar o rebaixamento da calçada frente à faixa de pedestre localizada na Secretaria Municipal de Saúde. - -"
+        },
+        {
+          "titulo": "Indicação nº 438 de 2026",
+          "ementa": "INDICAÇÃO Nº438/2026 – Indica a necessidade de revisão e manutenção da iluminação pública, bem como a instalação de Superpostes, no trecho entre o trevo da MT-344/Greenville e o Distrito Industrial, visando garantir maior segurança e visibilidade aos usuários da via - -"
         }
       ],
-      "materias_status": "amostra_parcial",
-      "materias_consultado_em": "2026-12-15T10:21:42Z"
+      "materias_consultado_em": "2026-12-16T06:08:50.352302+00:00",
+      "materias_status": "atualizado"
     }
   ]
 }
