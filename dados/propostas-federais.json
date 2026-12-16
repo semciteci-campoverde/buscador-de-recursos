@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-15T10:25:29.467605+00:00",
+  "consultado_em": "2026-12-16T06:12:47.697023+00:00",
   "municipio": "Campo Verde - MT",
   "ibge": "5102678",
   "cobertura": "Propostas identificadas pelo código IBGE do proponente ou recebedor nos módulos federais. Proposta, valor previsto ou cadastro não comprovam celebração ou pagamento. Não abrange todas as fontes ou repasses.",
@@ -2402,6 +2402,39 @@
           "ano_proposta": 2025
         },
         {
+          "id_proposta": 59499,
+          "id_programa": 167,
+          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
+          "nm_unidade_gestora": null,
+          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+          "situacao_proposta": "Aprovada",
+          "nr_vlr_total": null,
+          "dt_proposta": "2026-04-09",
+          "ano_proposta": 2026
+        },
+        {
+          "id_proposta": 86069,
+          "id_programa": 167,
+          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
+          "nm_unidade_gestora": null,
+          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+          "situacao_proposta": "Aprovada",
+          "nr_vlr_total": null,
+          "dt_proposta": "2026-06-24",
+          "ano_proposta": 2026
+        },
+        {
+          "id_proposta": 82511,
+          "id_programa": 121,
+          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
+          "nm_unidade_gestora": null,
+          "ds_objeto": "REFORMA DE UNIDADE BÁSICA DE SAÚDE",
+          "situacao_proposta": "Aprovada",
+          "nr_vlr_total": null,
+          "dt_proposta": "2026-06-01",
+          "ano_proposta": 2026
+        },
+        {
           "id_proposta": 85005,
           "id_programa": 167,
           "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
@@ -2435,17 +2468,6 @@
           "ano_proposta": 2025
         },
         {
-          "id_proposta": 59499,
-          "id_programa": 167,
-          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
-          "nm_unidade_gestora": null,
-          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
-          "situacao_proposta": "Aprovada",
-          "nr_vlr_total": null,
-          "dt_proposta": "2026-04-09",
-          "ano_proposta": 2026
-        },
-        {
           "id_proposta": 41359,
           "id_programa": 33,
           "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
@@ -2466,28 +2488,6 @@
           "nr_vlr_total": null,
           "dt_proposta": "2025-12-09",
           "ano_proposta": 2025
-        },
-        {
-          "id_proposta": 86069,
-          "id_programa": 167,
-          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
-          "nm_unidade_gestora": null,
-          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
-          "situacao_proposta": "Aprovada",
-          "nr_vlr_total": null,
-          "dt_proposta": "2026-06-24",
-          "ano_proposta": 2026
-        },
-        {
-          "id_proposta": 82511,
-          "id_programa": 121,
-          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
-          "nm_unidade_gestora": null,
-          "ds_objeto": "REFORMA DE UNIDADE BÁSICA DE SAÚDE",
-          "situacao_proposta": "Aprovada",
-          "nr_vlr_total": null,
-          "dt_proposta": "2026-06-01",
-          "ano_proposta": 2026
         }
       ]
     }
