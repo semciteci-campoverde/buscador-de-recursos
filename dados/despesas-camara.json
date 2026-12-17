@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-16T22:21:44.362854-04:00",
+  "consultado_em": "2026-12-17T14:25:02.252569-04:00",
   "fonte": "Câmara Municipal de Campo Verde – API dados abertos despesas_v1",
   "fonte_url": "https://www.gp.srv.br/transparencia_campoverde/servlet/api_dados_abertos?2",
   "escopo": "Despesas orçamentárias por natureza; não inclui necessariamente todas as saídas financeiras ou despesas extraorçamentárias.",
@@ -7608,9 +7608,9 @@
       "ano": 2026,
       "meses_conferidos": 12,
       "totais": {
-        "vlr_empenhado": 10193096.28,
-        "vlr_liquidado": 9232073.01,
-        "vlr_pago": 9222541.16
+        "vlr_empenhado": 10138496.27,
+        "vlr_liquidado": 9246381.41,
+        "vlr_pago": 9223883.01
       },
       "categorias": [
         {
@@ -8170,9 +8170,15 @@
                   "vlr_empenhado": 600.0,
                   "vlr_liquidado": 600.0,
                   "vlr_pago": 600.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 300.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 1800.0,
+              "vlr_empenhado": 2100.0,
               "vlr_liquidado": 1800.0,
               "vlr_pago": 1800.0
             },
@@ -8306,9 +8312,15 @@
                   "vlr_empenhado": 300.0,
                   "vlr_liquidado": 300.0,
                   "vlr_pago": 300.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 300.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 1200.0,
+              "vlr_empenhado": 1500.0,
               "vlr_liquidado": 1200.0,
               "vlr_pago": 1200.0
             },
@@ -8347,7 +8359,7 @@
               "vlr_pago": 300.0
             }
           ],
-          "vlr_empenhado": 96000.0,
+          "vlr_empenhado": 96600.0,
           "vlr_liquidado": 96000.0,
           "vlr_pago": 96000.0
         },
@@ -8416,12 +8428,12 @@
                   "mes": 12,
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 838.12,
-                  "vlr_pago": 0.0
+                  "vlr_pago": 838.12
                 }
               ],
               "vlr_empenhado": 15183.4,
               "vlr_liquidado": 15103.32,
-              "vlr_pago": 14265.2
+              "vlr_pago": 15103.32
             },
             {
               "nome": "CAMPO VERDE ATACADO E SUPERMERCADO LTDA",
@@ -8642,12 +8654,12 @@
                   "mes": 12,
                   "vlr_empenhado": 240.0,
                   "vlr_liquidado": 240.0,
-                  "vlr_pago": 0.0
+                  "vlr_pago": 240.0
                 }
               ],
               "vlr_empenhado": 4395.6,
               "vlr_liquidado": 4395.6,
-              "vlr_pago": 4155.6
+              "vlr_pago": 4395.6
             },
             {
               "nome": "CAMPO REAL COMERCIO DE COMBUSTIVEL LTDA",
@@ -8839,12 +8851,12 @@
                 {
                   "mes": 12,
                   "vlr_empenhado": 278.4,
-                  "vlr_liquidado": 0.0,
+                  "vlr_liquidado": 278.4,
                   "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 435.84,
-              "vlr_liquidado": 157.44,
+              "vlr_liquidado": 435.84,
               "vlr_pago": 157.44
             },
             {
@@ -8877,8 +8889,8 @@
             }
           ],
           "vlr_empenhado": 63643.82,
-          "vlr_liquidado": 61302.87,
-          "vlr_pago": 60224.75
+          "vlr_liquidado": 61581.27,
+          "vlr_pago": 61302.87
         },
         {
           "codigo": "3390330000",
@@ -9102,13 +9114,13 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 55200.0,
-                  "vlr_liquidado": 0.0,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 4600.0,
                   "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 110400.0,
-              "vlr_liquidado": 50600.0,
+              "vlr_empenhado": 55200.0,
+              "vlr_liquidado": 55200.0,
               "vlr_pago": 50600.0
             },
             {
@@ -9361,12 +9373,12 @@
                 {
                   "mes": 12,
                   "vlr_empenhado": 7030.0,
-                  "vlr_liquidado": 0.0,
+                  "vlr_liquidado": 7030.0,
                   "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 21090.0,
-              "vlr_liquidado": 14060.0,
+              "vlr_liquidado": 21090.0,
               "vlr_pago": 14060.0
             },
             {
@@ -9407,9 +9419,15 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 0.0,
                   "vlr_pago": 1435.18
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": -0.01,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 13865.21,
+              "vlr_empenhado": 13865.2,
               "vlr_liquidado": 13865.2,
               "vlr_pago": 13865.2
             },
@@ -9930,68 +9948,6 @@
               "vlr_pago": 4634.3
             },
             {
-              "nome": "SEGURANCA ELETRONICA CAMPO VERDE LTDA",
-              "meses": [
-                {
-                  "mes": 1,
-                  "vlr_empenhado": 3150.0,
-                  "vlr_liquidado": 350.0,
-                  "vlr_pago": 350.0
-                },
-                {
-                  "mes": 2,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 350.0,
-                  "vlr_pago": 350.0
-                },
-                {
-                  "mes": 3,
-                  "vlr_empenhado": 950.0,
-                  "vlr_liquidado": 1300.0,
-                  "vlr_pago": 1300.0
-                },
-                {
-                  "mes": 4,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 350.0,
-                  "vlr_pago": 350.0
-                },
-                {
-                  "mes": 5,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 350.0,
-                  "vlr_pago": 350.0
-                },
-                {
-                  "mes": 6,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 350.0,
-                  "vlr_pago": 350.0
-                },
-                {
-                  "mes": 8,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 700.0,
-                  "vlr_pago": 700.0
-                },
-                {
-                  "mes": 9,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 350.0,
-                  "vlr_pago": 350.0
-                },
-                {
-                  "mes": 11,
-                  "vlr_empenhado": 4080.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                }
-              ],
-              "vlr_empenhado": 8180.0,
-              "vlr_liquidado": 4100.0,
-              "vlr_pago": 4100.0
-            },
-            {
               "nome": "OI S.A. - EM RECUPERACAO JUDICIAL",
               "meses": [
                 {
@@ -10058,12 +10014,74 @@
                   "mes": 12,
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 263.73,
-                  "vlr_pago": 0.0
+                  "vlr_pago": 263.73
                 }
               ],
               "vlr_empenhado": 6000.0,
               "vlr_liquidado": 4308.69,
-              "vlr_pago": 4044.96
+              "vlr_pago": 4308.69
+            },
+            {
+              "nome": "SEGURANCA ELETRONICA CAMPO VERDE LTDA",
+              "meses": [
+                {
+                  "mes": 1,
+                  "vlr_empenhado": 3150.0,
+                  "vlr_liquidado": 350.0,
+                  "vlr_pago": 350.0
+                },
+                {
+                  "mes": 2,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 350.0,
+                  "vlr_pago": 350.0
+                },
+                {
+                  "mes": 3,
+                  "vlr_empenhado": 950.0,
+                  "vlr_liquidado": 1300.0,
+                  "vlr_pago": 1300.0
+                },
+                {
+                  "mes": 4,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 350.0,
+                  "vlr_pago": 350.0
+                },
+                {
+                  "mes": 5,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 350.0,
+                  "vlr_pago": 350.0
+                },
+                {
+                  "mes": 6,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 350.0,
+                  "vlr_pago": 350.0
+                },
+                {
+                  "mes": 8,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 700.0,
+                  "vlr_pago": 700.0
+                },
+                {
+                  "mes": 9,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 350.0,
+                  "vlr_pago": 350.0
+                },
+                {
+                  "mes": 11,
+                  "vlr_empenhado": 4080.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                }
+              ],
+              "vlr_empenhado": 8180.0,
+              "vlr_liquidado": 4100.0,
+              "vlr_pago": 4100.0
             },
             {
               "nome": "BRUNO COLDEBELLA CAMILO 05279212113",
@@ -10599,18 +10617,18 @@
                 {
                   "mes": 12,
                   "vlr_empenhado": 2400.0,
-                  "vlr_liquidado": 0.0,
+                  "vlr_liquidado": 2400.0,
                   "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 2400.0,
-              "vlr_liquidado": 0.0,
+              "vlr_liquidado": 2400.0,
               "vlr_pago": 0.0
             }
           ],
-          "vlr_empenhado": 810229.23,
-          "vlr_liquidado": 634221.5,
-          "vlr_pago": 625767.77
+          "vlr_empenhado": 755029.22,
+          "vlr_liquidado": 648251.5,
+          "vlr_pago": 626031.5
         },
         {
           "codigo": "3390460000",
