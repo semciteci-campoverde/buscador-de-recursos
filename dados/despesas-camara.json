@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-17T21:28:52.525518-04:00",
+  "consultado_em": "2026-12-18T14:05:54.363670-04:00",
   "fonte": "Câmara Municipal de Campo Verde – API dados abertos despesas_v1",
   "fonte_url": "https://www.gp.srv.br/transparencia_campoverde/servlet/api_dados_abertos?2",
   "escopo": "Despesas orçamentárias por natureza; não inclui necessariamente todas as saídas financeiras ou despesas extraorçamentárias.",
@@ -7608,9 +7608,9 @@
       "ano": 2026,
       "meses_conferidos": 12,
       "totais": {
-        "vlr_empenhado": 10138496.27,
-        "vlr_liquidado": 9246381.41,
-        "vlr_pago": 9223883.01
+        "vlr_empenhado": 10140566.27,
+        "vlr_liquidado": 9476279.3,
+        "vlr_pago": 9224483.01
       },
       "categorias": [
         {
@@ -8174,13 +8174,13 @@
                 {
                   "mes": 12,
                   "vlr_empenhado": 300.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
+                  "vlr_liquidado": 300.0,
+                  "vlr_pago": 300.0
                 }
               ],
               "vlr_empenhado": 2100.0,
-              "vlr_liquidado": 1800.0,
-              "vlr_pago": 1800.0
+              "vlr_liquidado": 2100.0,
+              "vlr_pago": 2100.0
             },
             {
               "nome": "MARLENE VIEIRA DE JESUS SOUSA",
@@ -8247,6 +8247,44 @@
               "vlr_pago": 1800.0
             },
             {
+              "nome": "EDERSON PECH",
+              "meses": [
+                {
+                  "mes": 1,
+                  "vlr_empenhado": 300.0,
+                  "vlr_liquidado": 300.0,
+                  "vlr_pago": 300.0
+                },
+                {
+                  "mes": 3,
+                  "vlr_empenhado": 300.0,
+                  "vlr_liquidado": 300.0,
+                  "vlr_pago": 300.0
+                },
+                {
+                  "mes": 5,
+                  "vlr_empenhado": 300.0,
+                  "vlr_liquidado": 300.0,
+                  "vlr_pago": 300.0
+                },
+                {
+                  "mes": 6,
+                  "vlr_empenhado": 300.0,
+                  "vlr_liquidado": 300.0,
+                  "vlr_pago": 300.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 300.0,
+                  "vlr_liquidado": 300.0,
+                  "vlr_pago": 300.0
+                }
+              ],
+              "vlr_empenhado": 1500.0,
+              "vlr_liquidado": 1500.0,
+              "vlr_pago": 1500.0
+            },
+            {
               "nome": "RAINE SANTANA PEREIRA",
               "meses": [
                 {
@@ -8287,44 +8325,6 @@
               "vlr_pago": 1500.0
             },
             {
-              "nome": "EDERSON PECH",
-              "meses": [
-                {
-                  "mes": 1,
-                  "vlr_empenhado": 300.0,
-                  "vlr_liquidado": 300.0,
-                  "vlr_pago": 300.0
-                },
-                {
-                  "mes": 3,
-                  "vlr_empenhado": 300.0,
-                  "vlr_liquidado": 300.0,
-                  "vlr_pago": 300.0
-                },
-                {
-                  "mes": 5,
-                  "vlr_empenhado": 300.0,
-                  "vlr_liquidado": 300.0,
-                  "vlr_pago": 300.0
-                },
-                {
-                  "mes": 6,
-                  "vlr_empenhado": 300.0,
-                  "vlr_liquidado": 300.0,
-                  "vlr_pago": 300.0
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 300.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                }
-              ],
-              "vlr_empenhado": 1500.0,
-              "vlr_liquidado": 1200.0,
-              "vlr_pago": 1200.0
-            },
-            {
               "nome": "BEATRIZ LEANDRO DA SILVA",
               "meses": [
                 {
@@ -8360,8 +8360,8 @@
             }
           ],
           "vlr_empenhado": 96600.0,
-          "vlr_liquidado": 96000.0,
-          "vlr_pago": 96000.0
+          "vlr_liquidado": 96600.0,
+          "vlr_pago": 96600.0
         },
         {
           "codigo": "3390300000",
@@ -9191,10 +9191,16 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 4427.69,
                   "vlr_pago": 4427.69
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 3971.64,
+                  "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 48000.0,
-              "vlr_liquidado": 37833.26,
+              "vlr_liquidado": 41804.9,
               "vlr_pago": 37833.26
             },
             {
@@ -9941,10 +9947,16 @@
                   "vlr_empenhado": 2234.3,
                   "vlr_liquidado": 2234.3,
                   "vlr_pago": 2234.3
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 2070.0,
+                  "vlr_liquidado": 2070.0,
+                  "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 4634.3,
-              "vlr_liquidado": 4634.3,
+              "vlr_empenhado": 6704.3,
+              "vlr_liquidado": 6704.3,
               "vlr_pago": 4634.3
             },
             {
@@ -10626,8 +10638,8 @@
               "vlr_pago": 0.0
             }
           ],
-          "vlr_empenhado": 755029.22,
-          "vlr_liquidado": 648251.5,
+          "vlr_empenhado": 757099.22,
+          "vlr_liquidado": 654293.14,
           "vlr_pago": 626031.5
         },
         {
@@ -10832,15 +10844,21 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 153099.59,
                   "vlr_pago": 153099.59
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 223256.25,
+                  "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 1309900.0,
-              "vlr_liquidado": 562701.64,
+              "vlr_liquidado": 785957.89,
               "vlr_pago": 562701.64
             }
           ],
           "vlr_empenhado": 1309900.0,
-          "vlr_liquidado": 562701.64,
+          "vlr_liquidado": 785957.89,
           "vlr_pago": 562701.64
         },
         {
