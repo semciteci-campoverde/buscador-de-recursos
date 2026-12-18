@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-18T01:51:52.607874+00:00",
+  "consultado_em": "2026-12-18T17:56:10.380852+00:00",
   "municipio": "Campo Verde - MT",
   "ibge": "5102678",
   "cobertura": "Propostas identificadas pelo código IBGE do proponente ou recebedor nos módulos federais. Proposta, valor previsto ou cadastro não comprovam celebração ou pagamento. Não abrange todas as fontes ou repasses.",
@@ -7,7 +7,7 @@
     {
       "fonte": "https://api-publica.transferegov.gestao.gov.br/discricionarias/propostas",
       "modulo": "discricionarias",
-      "total": 168,
+      "total": 169,
       "registros": [
         {
           "id_proposta": 125145,
@@ -2334,6 +2334,20 @@
           "dia_proposta": "2009-11-20"
         },
         {
+          "id_proposta": 2272616,
+          "nr_proposta": "41968/2026",
+          "ano_proposta": null,
+          "nm_proponente": "MUNICIPIO DE CAMPO VERDE",
+          "desc_orgao": "MINISTÉRIO DA AGRICULTURA E PECUÁRIA",
+          "modalidade": "CONVENIO OU CONTRATO DE REPASSE",
+          "sit_proposta": "Proposta/Plano de Trabalho Cadastrados",
+          "objeto_proposta": "Aquisição de 02 (duas) motoniveladoras, destinadas ao fortalecimento da infraestrutura rural do Município de Campo Verde/MT, visando à manutenção, recuperação e conservação de estradas vicinais, bem como à execução de serviços de terraplanagem, nivelamento de vias, adequação de acessos e demais intervenções necessárias à melhoria da infraestrutura pública na zona rural.",
+          "vl_global_prop": "1200000.0",
+          "vl_repasse_prop": "1198800.0",
+          "vl_contrapartida_prop": "1200.0",
+          "dia_proposta": "2026-12-17"
+        },
+        {
           "id_proposta": 326961,
           "nr_proposta": "77856/2010",
           "ano_proposta": null,
@@ -2380,28 +2394,6 @@
           "ano_proposta": 2026
         },
         {
-          "id_proposta": 51344,
-          "id_programa": 122,
-          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
-          "nm_unidade_gestora": null,
-          "ds_objeto": "INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
-          "situacao_proposta": "Aprovada",
-          "nr_vlr_total": null,
-          "dt_proposta": "2026-04-08",
-          "ano_proposta": 2026
-        },
-        {
-          "id_proposta": 51345,
-          "id_programa": 122,
-          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
-          "nm_unidade_gestora": null,
-          "ds_objeto": "INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
-          "situacao_proposta": "Aprovada",
-          "nr_vlr_total": null,
-          "dt_proposta": "2026-04-08",
-          "ano_proposta": 2026
-        },
-        {
           "id_proposta": 27977,
           "id_programa": 15,
           "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
@@ -2410,17 +2402,6 @@
           "situacao_proposta": "Aprovada",
           "nr_vlr_total": null,
           "dt_proposta": "2025-09-24",
-          "ano_proposta": 2025
-        },
-        {
-          "id_proposta": 44376,
-          "id_programa": 105,
-          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
-          "nm_unidade_gestora": null,
-          "ds_objeto": "AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE",
-          "situacao_proposta": "Aprovada",
-          "nr_vlr_total": null,
-          "dt_proposta": "2025-12-26",
           "ano_proposta": 2025
         },
         {
@@ -2433,17 +2414,6 @@
           "nr_vlr_total": null,
           "dt_proposta": "2025-12-09",
           "ano_proposta": 2025
-        },
-        {
-          "id_proposta": 59499,
-          "id_programa": 167,
-          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
-          "nm_unidade_gestora": null,
-          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
-          "situacao_proposta": "Aprovada",
-          "nr_vlr_total": null,
-          "dt_proposta": "2026-04-09",
-          "ano_proposta": 2026
         },
         {
           "id_proposta": 41359,
@@ -2466,6 +2436,50 @@
           "nr_vlr_total": null,
           "dt_proposta": "2025-12-09",
           "ano_proposta": 2025
+        },
+        {
+          "id_proposta": 51344,
+          "id_programa": 122,
+          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
+          "nm_unidade_gestora": null,
+          "ds_objeto": "INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+          "situacao_proposta": "Aprovada",
+          "nr_vlr_total": null,
+          "dt_proposta": "2026-04-08",
+          "ano_proposta": 2026
+        },
+        {
+          "id_proposta": 51345,
+          "id_programa": 122,
+          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
+          "nm_unidade_gestora": null,
+          "ds_objeto": "INCREMENTO AO PISO DA ATENÇÃO PRIMÁRIA",
+          "situacao_proposta": "Aprovada",
+          "nr_vlr_total": null,
+          "dt_proposta": "2026-04-08",
+          "ano_proposta": 2026
+        },
+        {
+          "id_proposta": 44376,
+          "id_programa": 105,
+          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
+          "nm_unidade_gestora": null,
+          "ds_objeto": "AQUISIÇÃO DE UNIDADE MÓVEL DE SAÚDE",
+          "situacao_proposta": "Aprovada",
+          "nr_vlr_total": null,
+          "dt_proposta": "2025-12-26",
+          "ano_proposta": 2025
+        },
+        {
+          "id_proposta": 59499,
+          "id_programa": 167,
+          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
+          "nm_unidade_gestora": null,
+          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+          "situacao_proposta": "Aprovada",
+          "nr_vlr_total": null,
+          "dt_proposta": "2026-04-09",
+          "ano_proposta": 2026
         },
         {
           "id_proposta": 86069,
