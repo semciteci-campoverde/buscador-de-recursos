@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-20T21:14:14.699936-04:00",
+  "consultado_em": "2026-12-21T17:39:25.690571-04:00",
   "fonte": "Câmara Municipal de Campo Verde – API dados abertos despesas_v1",
   "fonte_url": "https://www.gp.srv.br/transparencia_campoverde/servlet/api_dados_abertos?2",
   "escopo": "Despesas orçamentárias por natureza; não inclui necessariamente todas as saídas financeiras ou despesas extraorçamentárias.",
@@ -7608,9 +7608,9 @@
       "ano": 2026,
       "meses_conferidos": 12,
       "totais": {
-        "vlr_empenhado": 10140566.27,
-        "vlr_liquidado": 9476279.3,
-        "vlr_pago": 9224483.01
+        "vlr_empenhado": 10142066.27,
+        "vlr_liquidado": 9478982.96,
+        "vlr_pago": 9227043.01
       },
       "categorias": [
         {
@@ -7910,9 +7910,15 @@
                   "vlr_empenhado": 3500.0,
                   "vlr_liquidado": 3500.0,
                   "vlr_pago": 3500.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 1500.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 16000.0,
+              "vlr_empenhado": 17500.0,
               "vlr_liquidado": 16000.0,
               "vlr_pago": 16000.0
             },
@@ -8359,7 +8365,7 @@
               "vlr_pago": 300.0
             }
           ],
-          "vlr_empenhado": 96600.0,
+          "vlr_empenhado": 98100.0,
           "vlr_liquidado": 96600.0,
           "vlr_pago": 96600.0
         },
@@ -9343,10 +9349,16 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 1351.14,
                   "vlr_pago": 1351.14
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 1703.66,
+                  "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 18000.0,
-              "vlr_liquidado": 15526.18,
+              "vlr_liquidado": 17229.84,
               "vlr_pago": 15526.18
             },
             {
@@ -9896,6 +9908,32 @@
               "vlr_pago": 5200.0
             },
             {
+              "nome": "MOMENTO PLAY MT COMUNICAÇÕES LTDA",
+              "meses": [
+                {
+                  "mes": 8,
+                  "vlr_empenhado": 2560.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 9,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 2560.0,
+                  "vlr_pago": 2560.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 2560.0,
+                  "vlr_liquidado": 2560.0,
+                  "vlr_pago": 2560.0
+                }
+              ],
+              "vlr_empenhado": 5120.0,
+              "vlr_liquidado": 5120.0,
+              "vlr_pago": 5120.0
+            },
+            {
               "nome": "PARLARE COMUNICAÇÃO LTDA",
               "meses": [
                 {
@@ -10109,10 +10147,16 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 3500.0,
                   "vlr_pago": 3500.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 1000.0,
+                  "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 4500.0,
-              "vlr_liquidado": 3500.0,
+              "vlr_liquidado": 4500.0,
               "vlr_pago": 3500.0
             },
             {
@@ -10134,32 +10178,6 @@
               "vlr_empenhado": 3323.17,
               "vlr_liquidado": 3323.17,
               "vlr_pago": 3323.17
-            },
-            {
-              "nome": "MOMENTO PLAY MT COMUNICAÇÕES LTDA",
-              "meses": [
-                {
-                  "mes": 8,
-                  "vlr_empenhado": 2560.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 9,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 2560.0,
-                  "vlr_pago": 2560.0
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 2560.0,
-                  "vlr_liquidado": 2560.0,
-                  "vlr_pago": 0.0
-                }
-              ],
-              "vlr_empenhado": 5120.0,
-              "vlr_liquidado": 5120.0,
-              "vlr_pago": 2560.0
             },
             {
               "nome": "WA INFORMATICA E TECNOLOGIA LTDA",
@@ -10639,8 +10657,8 @@
             }
           ],
           "vlr_empenhado": 757099.22,
-          "vlr_liquidado": 654293.14,
-          "vlr_pago": 626031.5
+          "vlr_liquidado": 656996.8,
+          "vlr_pago": 628591.5
         },
         {
           "codigo": "3390460000",
