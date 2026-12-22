@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-21T23:19:29.192171-04:00",
+  "consultado_em": "2026-12-22T15:54:45.565741-04:00",
   "fonte": "Câmara Municipal de Campo Verde – API dados abertos despesas_v1",
   "fonte_url": "https://www.gp.srv.br/transparencia_campoverde/servlet/api_dados_abertos?2",
   "escopo": "Despesas orçamentárias por natureza; não inclui necessariamente todas as saídas financeiras ou despesas extraorçamentárias.",
@@ -7608,9 +7608,9 @@
       "ano": 2026,
       "meses_conferidos": 12,
       "totais": {
-        "vlr_empenhado": 10142066.27,
-        "vlr_liquidado": 9478982.96,
-        "vlr_pago": 9227043.01
+        "vlr_empenhado": 10708346.63,
+        "vlr_liquidado": 10042132.39,
+        "vlr_pago": 9964059.88
       },
       "categorias": [
         {
@@ -7688,19 +7688,19 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 394153.05,
-                  "vlr_liquidado": 394153.05,
-                  "vlr_pago": 394153.05
+                  "vlr_empenhado": 844369.91,
+                  "vlr_liquidado": 844369.91,
+                  "vlr_pago": 844369.91
                 }
               ],
-              "vlr_empenhado": 5052112.79,
-              "vlr_liquidado": 5052112.79,
-              "vlr_pago": 5052112.79
+              "vlr_empenhado": 5502329.65,
+              "vlr_liquidado": 5502329.65,
+              "vlr_pago": 5502329.65
             }
           ],
-          "vlr_empenhado": 5052112.79,
-          "vlr_liquidado": 5052112.79,
-          "vlr_pago": 5052112.79
+          "vlr_empenhado": 5502329.65,
+          "vlr_liquidado": 5502329.65,
+          "vlr_pago": 5502329.65
         },
         {
           "codigo": "3190130000",
@@ -7777,18 +7777,18 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 52695.03,
-                  "vlr_liquidado": 52695.03,
+                  "vlr_empenhado": 107198.75,
+                  "vlr_liquidado": 107198.75,
                   "vlr_pago": 108104.65
                 }
               ],
-              "vlr_empenhado": 650399.64,
-              "vlr_liquidado": 650399.64,
+              "vlr_empenhado": 704903.36,
+              "vlr_liquidado": 704903.36,
               "vlr_pago": 650399.64
             }
           ],
-          "vlr_empenhado": 650399.64,
-          "vlr_liquidado": 650399.64,
+          "vlr_empenhado": 704903.36,
+          "vlr_liquidado": 704903.36,
           "vlr_pago": 650399.64
         },
         {
@@ -7866,18 +7866,18 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 22020.54,
-                  "vlr_liquidado": 22020.54,
+                  "vlr_empenhado": 44041.07,
+                  "vlr_liquidado": 44041.07,
                   "vlr_pago": 22020.54
                 }
               ],
-              "vlr_empenhado": 262674.84,
-              "vlr_liquidado": 262674.84,
+              "vlr_empenhado": 284695.37,
+              "vlr_liquidado": 284695.37,
               "vlr_pago": 262674.84
             }
           ],
-          "vlr_empenhado": 262674.84,
-          "vlr_liquidado": 262674.84,
+          "vlr_empenhado": 284695.37,
+          "vlr_liquidado": 284695.37,
           "vlr_pago": 262674.84
         },
         {
@@ -7914,13 +7914,13 @@
                 {
                   "mes": 12,
                   "vlr_empenhado": 1500.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
+                  "vlr_liquidado": 1500.0,
+                  "vlr_pago": 1500.0
                 }
               ],
               "vlr_empenhado": 17500.0,
-              "vlr_liquidado": 16000.0,
-              "vlr_pago": 16000.0
+              "vlr_liquidado": 17500.0,
+              "vlr_pago": 17500.0
             },
             {
               "nome": "CLENIO JOSE DOS REIS",
@@ -8366,8 +8366,8 @@
             }
           ],
           "vlr_empenhado": 98100.0,
-          "vlr_liquidado": 96600.0,
-          "vlr_pago": 96600.0
+          "vlr_liquidado": 98100.0,
+          "vlr_pago": 98100.0
         },
         {
           "codigo": "3390300000",
@@ -8778,6 +8778,26 @@
               "vlr_pago": 587.36
             },
             {
+              "nome": "SEGURANCA ELETRONICA CAMPO VERDE LTDA",
+              "meses": [
+                {
+                  "mes": 3,
+                  "vlr_empenhado": 157.44,
+                  "vlr_liquidado": 157.44,
+                  "vlr_pago": 157.44
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 278.4,
+                  "vlr_liquidado": 278.4,
+                  "vlr_pago": 278.4
+                }
+              ],
+              "vlr_empenhado": 435.84,
+              "vlr_liquidado": 435.84,
+              "vlr_pago": 435.84
+            },
+            {
               "nome": "NOVA CONCORDIA MATERIAIS PARA CONSTRUÇÃO LTDA",
               "meses": [
                 {
@@ -8846,26 +8866,6 @@
               "vlr_pago": 219.06
             },
             {
-              "nome": "SEGURANCA ELETRONICA CAMPO VERDE LTDA",
-              "meses": [
-                {
-                  "mes": 3,
-                  "vlr_empenhado": 157.44,
-                  "vlr_liquidado": 157.44,
-                  "vlr_pago": 157.44
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 278.4,
-                  "vlr_liquidado": 278.4,
-                  "vlr_pago": 0.0
-                }
-              ],
-              "vlr_empenhado": 435.84,
-              "vlr_liquidado": 435.84,
-              "vlr_pago": 157.44
-            },
-            {
               "nome": "MACSON C. ROMITTI PAPELARIA E SERVICOS",
               "meses": [
                 {
@@ -8896,7 +8896,7 @@
           ],
           "vlr_empenhado": 63643.82,
           "vlr_liquidado": 61581.27,
-          "vlr_pago": 61302.87
+          "vlr_pago": 61581.27
         },
         {
           "codigo": "3390330000",
@@ -9122,12 +9122,12 @@
                   "mes": 12,
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 4600.0,
-                  "vlr_pago": 0.0
+                  "vlr_pago": 4600.0
                 }
               ],
               "vlr_empenhado": 55200.0,
               "vlr_liquidado": 55200.0,
-              "vlr_pago": 50600.0
+              "vlr_pago": 55200.0
             },
             {
               "nome": "ENERGISA MATO GROSSO - DISTRIBUIDORA DE ENERGIA S.A.",
@@ -9202,12 +9202,12 @@
                   "mes": 12,
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 3971.64,
-                  "vlr_pago": 0.0
+                  "vlr_pago": 3971.64
                 }
               ],
               "vlr_empenhado": 48000.0,
               "vlr_liquidado": 41804.9,
-              "vlr_pago": 37833.26
+              "vlr_pago": 41804.9
             },
             {
               "nome": "METALURGICA CRISTAL  LTDA",
@@ -9242,6 +9242,44 @@
               "vlr_empenhado": 21500.0,
               "vlr_liquidado": 21500.0,
               "vlr_pago": 21500.0
+            },
+            {
+              "nome": "RADIO CIDADE BELA LTDA",
+              "meses": [
+                {
+                  "mes": 8,
+                  "vlr_empenhado": 7030.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 9,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 7030.0,
+                  "vlr_pago": 7030.0
+                },
+                {
+                  "mes": 10,
+                  "vlr_empenhado": 7030.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 11,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 7030.0,
+                  "vlr_pago": 7030.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 7030.0,
+                  "vlr_liquidado": 7030.0,
+                  "vlr_pago": 7030.0
+                }
+              ],
+              "vlr_empenhado": 21090.0,
+              "vlr_liquidado": 21090.0,
+              "vlr_pago": 21090.0
             },
             {
               "nome": "RADIO DE CAMPO VERDE LTDA",
@@ -9280,6 +9318,44 @@
               "vlr_empenhado": 21090.0,
               "vlr_liquidado": 21090.0,
               "vlr_pago": 21090.0
+            },
+            {
+              "nome": "IVE PRODUÇÕES LTDA",
+              "meses": [
+                {
+                  "mes": 8,
+                  "vlr_empenhado": 5250.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 9,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 5250.0,
+                  "vlr_pago": 5250.0
+                },
+                {
+                  "mes": 10,
+                  "vlr_empenhado": 7810.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 11,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 7810.0,
+                  "vlr_pago": 7810.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 5250.0,
+                  "vlr_liquidado": 5250.0,
+                  "vlr_pago": 5250.0
+                }
+              ],
+              "vlr_empenhado": 18310.0,
+              "vlr_liquidado": 18310.0,
+              "vlr_pago": 18310.0
             },
             {
               "nome": "AGUAS DE CAMPO VERDE S.A.",
@@ -9354,50 +9430,12 @@
                   "mes": 12,
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 1703.66,
-                  "vlr_pago": 0.0
+                  "vlr_pago": 1703.66
                 }
               ],
               "vlr_empenhado": 18000.0,
               "vlr_liquidado": 17229.84,
-              "vlr_pago": 15526.18
-            },
-            {
-              "nome": "RADIO CIDADE BELA LTDA",
-              "meses": [
-                {
-                  "mes": 8,
-                  "vlr_empenhado": 7030.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 9,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 7030.0,
-                  "vlr_pago": 7030.0
-                },
-                {
-                  "mes": 10,
-                  "vlr_empenhado": 7030.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 11,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 7030.0,
-                  "vlr_pago": 7030.0
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 7030.0,
-                  "vlr_liquidado": 7030.0,
-                  "vlr_pago": 0.0
-                }
-              ],
-              "vlr_empenhado": 21090.0,
-              "vlr_liquidado": 21090.0,
-              "vlr_pago": 14060.0
+              "vlr_pago": 17229.84
             },
             {
               "nome": "SIGNUMWEB COMUNICAÇÃO INCLUSIVA LTDA",
@@ -9518,44 +9556,6 @@
               "vlr_pago": 13364.1
             },
             {
-              "nome": "IVE PRODUÇÕES LTDA",
-              "meses": [
-                {
-                  "mes": 8,
-                  "vlr_empenhado": 5250.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 9,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 5250.0,
-                  "vlr_pago": 5250.0
-                },
-                {
-                  "mes": 10,
-                  "vlr_empenhado": 7810.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 11,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 7810.0,
-                  "vlr_pago": 7810.0
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 5250.0,
-                  "vlr_liquidado": 5250.0,
-                  "vlr_pago": 0.0
-                }
-              ],
-              "vlr_empenhado": 18310.0,
-              "vlr_liquidado": 18310.0,
-              "vlr_pago": 13060.0
-            },
-            {
               "nome": "TV REAL LTDA",
               "meses": [
                 {
@@ -9613,9 +9613,15 @@
                   "vlr_empenhado": 5148.0,
                   "vlr_liquidado": 5148.0,
                   "vlr_pago": 5148.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 5179.19,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 11812.3,
+              "vlr_empenhado": 16991.49,
               "vlr_liquidado": 11812.3,
               "vlr_pago": 11812.3
             },
@@ -9792,6 +9798,38 @@
               "vlr_pago": 9500.0
             },
             {
+              "nome": "OLIGUEYTON FERREIRA CORREIA DE MOURA 01792251114",
+              "meses": [
+                {
+                  "mes": 4,
+                  "vlr_empenhado": 2400.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 5,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 2400.0,
+                  "vlr_pago": 2400.0
+                },
+                {
+                  "mes": 7,
+                  "vlr_empenhado": 2234.3,
+                  "vlr_liquidado": 2234.3,
+                  "vlr_pago": 2234.3
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 2070.0,
+                  "vlr_liquidado": 2070.0,
+                  "vlr_pago": 2070.0
+                }
+              ],
+              "vlr_empenhado": 6704.3,
+              "vlr_liquidado": 6704.3,
+              "vlr_pago": 6704.3
+            },
+            {
               "nome": "NEIVA JUSTINA CAZARIN",
               "meses": [
                 {
@@ -9816,12 +9854,12 @@
                   "mes": 12,
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 380.0,
-                  "vlr_pago": 0.0
+                  "vlr_pago": 380.0
                 }
               ],
               "vlr_empenhado": 6230.0,
               "vlr_liquidado": 6230.0,
-              "vlr_pago": 5850.0
+              "vlr_pago": 6230.0
             },
             {
               "nome": "ABEL FIN",
@@ -9966,38 +10004,6 @@
               "vlr_pago": 5120.0
             },
             {
-              "nome": "OLIGUEYTON FERREIRA CORREIA DE MOURA 01792251114",
-              "meses": [
-                {
-                  "mes": 4,
-                  "vlr_empenhado": 2400.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 5,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 2400.0,
-                  "vlr_pago": 2400.0
-                },
-                {
-                  "mes": 7,
-                  "vlr_empenhado": 2234.3,
-                  "vlr_liquidado": 2234.3,
-                  "vlr_pago": 2234.3
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 2070.0,
-                  "vlr_liquidado": 2070.0,
-                  "vlr_pago": 0.0
-                }
-              ],
-              "vlr_empenhado": 6704.3,
-              "vlr_liquidado": 6704.3,
-              "vlr_pago": 4634.3
-            },
-            {
               "nome": "OI S.A. - EM RECUPERACAO JUDICIAL",
               "meses": [
                 {
@@ -10127,10 +10133,16 @@
                   "vlr_empenhado": 4080.0,
                   "vlr_liquidado": 0.0,
                   "vlr_pago": 0.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 340.0,
+                  "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 8180.0,
-              "vlr_liquidado": 4100.0,
+              "vlr_liquidado": 4440.0,
               "vlr_pago": 4100.0
             },
             {
@@ -10299,11 +10311,31 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 417.61,
                   "vlr_pago": 417.61
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 208.26,
+                  "vlr_pago": 0.0
                 }
               ],
               "vlr_empenhado": 9000.0,
-              "vlr_liquidado": 2459.6,
+              "vlr_liquidado": 2667.86,
               "vlr_pago": 2459.6
+            },
+            {
+              "nome": "PRODUTORA DALLAS LTDA",
+              "meses": [
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 2400.0,
+                  "vlr_liquidado": 2400.0,
+                  "vlr_pago": 2400.0
+                }
+              ],
+              "vlr_empenhado": 2400.0,
+              "vlr_liquidado": 2400.0,
+              "vlr_pago": 2400.0
             },
             {
               "nome": "CLINICA DE MEDICINA DO TRABALHO RHL LTDA",
@@ -10640,25 +10672,11 @@
               "vlr_empenhado": 108.39,
               "vlr_liquidado": 108.39,
               "vlr_pago": 108.39
-            },
-            {
-              "nome": "PRODUTORA DALLAS LTDA",
-              "meses": [
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 2400.0,
-                  "vlr_liquidado": 2400.0,
-                  "vlr_pago": 0.0
-                }
-              ],
-              "vlr_empenhado": 2400.0,
-              "vlr_liquidado": 2400.0,
-              "vlr_pago": 0.0
             }
           ],
-          "vlr_empenhado": 757099.22,
-          "vlr_liquidado": 656996.8,
-          "vlr_pago": 628591.5
+          "vlr_empenhado": 762278.41,
+          "vlr_liquidado": 657545.06,
+          "vlr_pago": 655996.8
         },
         {
           "codigo": "3390460000",
@@ -10732,16 +10750,22 @@
                   "vlr_empenhado": 35517.9,
                   "vlr_liquidado": 35517.9,
                   "vlr_pago": 35517.9
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 34360.06,
+                  "vlr_liquidado": 34360.06,
+                  "vlr_pago": 34360.06
                 }
               ],
-              "vlr_empenhado": 384331.58,
-              "vlr_liquidado": 384331.58,
-              "vlr_pago": 384331.58
+              "vlr_empenhado": 418691.64,
+              "vlr_liquidado": 418691.64,
+              "vlr_pago": 418691.64
             }
           ],
-          "vlr_empenhado": 384331.58,
-          "vlr_liquidado": 384331.58,
-          "vlr_pago": 384331.58
+          "vlr_empenhado": 418691.64,
+          "vlr_liquidado": 418691.64,
+          "vlr_pago": 418691.64
         },
         {
           "codigo": "3390930000",
@@ -10867,17 +10891,17 @@
                   "mes": 12,
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 223256.25,
-                  "vlr_pago": 0.0
+                  "vlr_pago": 223256.25
                 }
               ],
               "vlr_empenhado": 1309900.0,
               "vlr_liquidado": 785957.89,
-              "vlr_pago": 562701.64
+              "vlr_pago": 785957.89
             }
           ],
           "vlr_empenhado": 1309900.0,
           "vlr_liquidado": 785957.89,
-          "vlr_pago": 562701.64
+          "vlr_pago": 785957.89
         },
         {
           "codigo": "4490520000",
