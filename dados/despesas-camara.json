@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-22T22:16:44.210917-04:00",
+  "consultado_em": "2026-12-23T15:35:20.270807-04:00",
   "fonte": "Câmara Municipal de Campo Verde – API dados abertos despesas_v1",
   "fonte_url": "https://www.gp.srv.br/transparencia_campoverde/servlet/api_dados_abertos?2",
   "escopo": "Despesas orçamentárias por natureza; não inclui necessariamente todas as saídas financeiras ou despesas extraorçamentárias.",
@@ -7608,9 +7608,9 @@
       "ano": 2026,
       "meses_conferidos": 12,
       "totais": {
-        "vlr_empenhado": 10708346.63,
-        "vlr_liquidado": 10042132.39,
-        "vlr_pago": 9964059.88
+        "vlr_empenhado": 10708727.29,
+        "vlr_liquidado": 10047692.24,
+        "vlr_pago": 9987628.67
       },
       "categorias": [
         {
@@ -7777,18 +7777,18 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 107198.75,
-                  "vlr_liquidado": 107198.75,
+                  "vlr_empenhado": 107198.76,
+                  "vlr_liquidado": 107198.76,
                   "vlr_pago": 108104.65
                 }
               ],
-              "vlr_empenhado": 704903.36,
-              "vlr_liquidado": 704903.36,
+              "vlr_empenhado": 704903.37,
+              "vlr_liquidado": 704903.37,
               "vlr_pago": 650399.64
             }
           ],
-          "vlr_empenhado": 704903.36,
-          "vlr_liquidado": 704903.36,
+          "vlr_empenhado": 704903.37,
+          "vlr_liquidado": 704903.37,
           "vlr_pago": 650399.64
         },
         {
@@ -7868,17 +7868,17 @@
                   "mes": 12,
                   "vlr_empenhado": 44041.07,
                   "vlr_liquidado": 44041.07,
-                  "vlr_pago": 22020.54
+                  "vlr_pago": 44041.07
                 }
               ],
               "vlr_empenhado": 284695.37,
               "vlr_liquidado": 284695.37,
-              "vlr_pago": 262674.84
+              "vlr_pago": 284695.37
             }
           ],
           "vlr_empenhado": 284695.37,
           "vlr_liquidado": 284695.37,
-          "vlr_pago": 262674.84
+          "vlr_pago": 284695.37
         },
         {
           "codigo": "3390140000",
@@ -9616,13 +9616,13 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 5179.19,
-                  "vlr_liquidado": 0.0,
+                  "vlr_empenhado": 5559.84,
+                  "vlr_liquidado": 5559.84,
                   "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 16991.49,
-              "vlr_liquidado": 11812.3,
+              "vlr_empenhado": 17372.14,
+              "vlr_liquidado": 17372.14,
               "vlr_pago": 11812.3
             },
             {
@@ -10004,6 +10004,100 @@
               "vlr_pago": 5120.0
             },
             {
+              "nome": "BRUNO COLDEBELLA CAMILO 05279212113",
+              "meses": [
+                {
+                  "mes": 6,
+                  "vlr_empenhado": 4500.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 7,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 3500.0,
+                  "vlr_pago": 3500.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 1000.0,
+                  "vlr_pago": 1000.0
+                }
+              ],
+              "vlr_empenhado": 4500.0,
+              "vlr_liquidado": 4500.0,
+              "vlr_pago": 4500.0
+            },
+            {
+              "nome": "SEGURANCA ELETRONICA CAMPO VERDE LTDA",
+              "meses": [
+                {
+                  "mes": 1,
+                  "vlr_empenhado": 3150.0,
+                  "vlr_liquidado": 350.0,
+                  "vlr_pago": 350.0
+                },
+                {
+                  "mes": 2,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 350.0,
+                  "vlr_pago": 350.0
+                },
+                {
+                  "mes": 3,
+                  "vlr_empenhado": 950.0,
+                  "vlr_liquidado": 1300.0,
+                  "vlr_pago": 1300.0
+                },
+                {
+                  "mes": 4,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 350.0,
+                  "vlr_pago": 350.0
+                },
+                {
+                  "mes": 5,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 350.0,
+                  "vlr_pago": 350.0
+                },
+                {
+                  "mes": 6,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 350.0,
+                  "vlr_pago": 350.0
+                },
+                {
+                  "mes": 8,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 700.0,
+                  "vlr_pago": 700.0
+                },
+                {
+                  "mes": 9,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 350.0,
+                  "vlr_pago": 350.0
+                },
+                {
+                  "mes": 11,
+                  "vlr_empenhado": 4080.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 340.0,
+                  "vlr_pago": 340.0
+                }
+              ],
+              "vlr_empenhado": 8180.0,
+              "vlr_liquidado": 4440.0,
+              "vlr_pago": 4440.0
+            },
+            {
               "nome": "OI S.A. - EM RECUPERACAO JUDICIAL",
               "meses": [
                 {
@@ -10078,100 +10172,6 @@
               "vlr_pago": 4308.69
             },
             {
-              "nome": "SEGURANCA ELETRONICA CAMPO VERDE LTDA",
-              "meses": [
-                {
-                  "mes": 1,
-                  "vlr_empenhado": 3150.0,
-                  "vlr_liquidado": 350.0,
-                  "vlr_pago": 350.0
-                },
-                {
-                  "mes": 2,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 350.0,
-                  "vlr_pago": 350.0
-                },
-                {
-                  "mes": 3,
-                  "vlr_empenhado": 950.0,
-                  "vlr_liquidado": 1300.0,
-                  "vlr_pago": 1300.0
-                },
-                {
-                  "mes": 4,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 350.0,
-                  "vlr_pago": 350.0
-                },
-                {
-                  "mes": 5,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 350.0,
-                  "vlr_pago": 350.0
-                },
-                {
-                  "mes": 6,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 350.0,
-                  "vlr_pago": 350.0
-                },
-                {
-                  "mes": 8,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 700.0,
-                  "vlr_pago": 700.0
-                },
-                {
-                  "mes": 9,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 350.0,
-                  "vlr_pago": 350.0
-                },
-                {
-                  "mes": 11,
-                  "vlr_empenhado": 4080.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 340.0,
-                  "vlr_pago": 0.0
-                }
-              ],
-              "vlr_empenhado": 8180.0,
-              "vlr_liquidado": 4440.0,
-              "vlr_pago": 4100.0
-            },
-            {
-              "nome": "BRUNO COLDEBELLA CAMILO 05279212113",
-              "meses": [
-                {
-                  "mes": 6,
-                  "vlr_empenhado": 4500.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 7,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 3500.0,
-                  "vlr_pago": 3500.0
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 1000.0,
-                  "vlr_pago": 0.0
-                }
-              ],
-              "vlr_empenhado": 4500.0,
-              "vlr_liquidado": 4500.0,
-              "vlr_pago": 3500.0
-            },
-            {
               "nome": "PORTO SEGURO COMPANHIA DE SEGUROS GERAIS",
               "meses": [
                 {
@@ -10190,64 +10190,6 @@
               "vlr_empenhado": 3323.17,
               "vlr_liquidado": 3323.17,
               "vlr_pago": 3323.17
-            },
-            {
-              "nome": "WA INFORMATICA E TECNOLOGIA LTDA",
-              "meses": [
-                {
-                  "mes": 2,
-                  "vlr_empenhado": 8520.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 5,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 360.0,
-                  "vlr_pago": 360.0
-                },
-                {
-                  "mes": 6,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 540.0,
-                  "vlr_pago": 540.0
-                },
-                {
-                  "mes": 7,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 1260.0,
-                  "vlr_pago": 1260.0
-                },
-                {
-                  "mes": 9,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 360.0,
-                  "vlr_pago": 360.0
-                }
-              ],
-              "vlr_empenhado": 8520.0,
-              "vlr_liquidado": 2520.0,
-              "vlr_pago": 2520.0
-            },
-            {
-              "nome": "DECOR RUSTIC FEST LTDA",
-              "meses": [
-                {
-                  "mes": 6,
-                  "vlr_empenhado": 2500.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 7,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 2500.0,
-                  "vlr_pago": 2500.0
-                }
-              ],
-              "vlr_empenhado": 2500.0,
-              "vlr_liquidado": 2500.0,
-              "vlr_pago": 2500.0
             },
             {
               "nome": "TELEFONICA BRASIL S.A.",
@@ -10316,12 +10258,70 @@
                   "mes": 12,
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 208.26,
-                  "vlr_pago": 0.0
+                  "vlr_pago": 208.26
                 }
               ],
               "vlr_empenhado": 9000.0,
               "vlr_liquidado": 2667.86,
-              "vlr_pago": 2459.6
+              "vlr_pago": 2667.86
+            },
+            {
+              "nome": "WA INFORMATICA E TECNOLOGIA LTDA",
+              "meses": [
+                {
+                  "mes": 2,
+                  "vlr_empenhado": 8520.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 5,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 360.0,
+                  "vlr_pago": 360.0
+                },
+                {
+                  "mes": 6,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 540.0,
+                  "vlr_pago": 540.0
+                },
+                {
+                  "mes": 7,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 1260.0,
+                  "vlr_pago": 1260.0
+                },
+                {
+                  "mes": 9,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 360.0,
+                  "vlr_pago": 360.0
+                }
+              ],
+              "vlr_empenhado": 8520.0,
+              "vlr_liquidado": 2520.0,
+              "vlr_pago": 2520.0
+            },
+            {
+              "nome": "DECOR RUSTIC FEST LTDA",
+              "meses": [
+                {
+                  "mes": 6,
+                  "vlr_empenhado": 2500.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 7,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 2500.0,
+                  "vlr_pago": 2500.0
+                }
+              ],
+              "vlr_empenhado": 2500.0,
+              "vlr_liquidado": 2500.0,
+              "vlr_pago": 2500.0
             },
             {
               "nome": "PRODUTORA DALLAS LTDA",
@@ -10674,9 +10674,9 @@
               "vlr_pago": 108.39
             }
           ],
-          "vlr_empenhado": 762278.41,
-          "vlr_liquidado": 657545.06,
-          "vlr_pago": 655996.8
+          "vlr_empenhado": 762659.06,
+          "vlr_liquidado": 663104.9,
+          "vlr_pago": 657545.06
         },
         {
           "codigo": "3390460000",
