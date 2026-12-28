@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-27T22:07:12.635251-04:00",
+  "consultado_em": "2026-12-28T19:21:41.400883-04:00",
   "fonte": "Câmara Municipal de Campo Verde – API dados abertos despesas_v1",
   "fonte_url": "https://www.gp.srv.br/transparencia_campoverde/servlet/api_dados_abertos?2",
   "escopo": "Despesas orçamentárias por natureza; não inclui necessariamente todas as saídas financeiras ou despesas extraorçamentárias.",
@@ -7608,9 +7608,9 @@
       "ano": 2026,
       "meses_conferidos": 12,
       "totais": {
-        "vlr_empenhado": 10708727.29,
-        "vlr_liquidado": 10047692.24,
-        "vlr_pago": 9987628.67
+        "vlr_empenhado": 10708727.25,
+        "vlr_liquidado": 10047765.2,
+        "vlr_pago": 10047765.2
       },
       "categorias": [
         {
@@ -7777,19 +7777,19 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 107198.76,
-                  "vlr_liquidado": 107198.76,
-                  "vlr_pago": 108104.65
+                  "vlr_empenhado": 107198.72,
+                  "vlr_liquidado": 107198.72,
+                  "vlr_pago": 162608.34
                 }
               ],
-              "vlr_empenhado": 704903.37,
-              "vlr_liquidado": 704903.37,
-              "vlr_pago": 650399.64
+              "vlr_empenhado": 704903.33,
+              "vlr_liquidado": 704903.33,
+              "vlr_pago": 704903.33
             }
           ],
-          "vlr_empenhado": 704903.37,
-          "vlr_liquidado": 704903.37,
-          "vlr_pago": 650399.64
+          "vlr_empenhado": 704903.33,
+          "vlr_liquidado": 704903.33,
+          "vlr_pago": 704903.33
         },
         {
           "codigo": "3191130000",
@@ -9358,6 +9358,38 @@
               "vlr_pago": 18310.0
             },
             {
+              "nome": "MARCOS CORREIA DE OLIVEIRA",
+              "meses": [
+                {
+                  "mes": 4,
+                  "vlr_empenhado": 3744.0,
+                  "vlr_liquidado": 3744.0,
+                  "vlr_pago": 3744.0
+                },
+                {
+                  "mes": 6,
+                  "vlr_empenhado": 2920.3,
+                  "vlr_liquidado": 2920.3,
+                  "vlr_pago": 2920.3
+                },
+                {
+                  "mes": 9,
+                  "vlr_empenhado": 5148.0,
+                  "vlr_liquidado": 5148.0,
+                  "vlr_pago": 5148.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 5559.84,
+                  "vlr_liquidado": 5559.84,
+                  "vlr_pago": 5559.84
+                }
+              ],
+              "vlr_empenhado": 17372.14,
+              "vlr_liquidado": 17372.14,
+              "vlr_pago": 17372.14
+            },
+            {
               "nome": "AGUAS DE CAMPO VERDE S.A.",
               "meses": [
                 {
@@ -9592,38 +9624,6 @@
               "vlr_empenhado": 13060.0,
               "vlr_liquidado": 13060.0,
               "vlr_pago": 13060.0
-            },
-            {
-              "nome": "MARCOS CORREIA DE OLIVEIRA",
-              "meses": [
-                {
-                  "mes": 4,
-                  "vlr_empenhado": 3744.0,
-                  "vlr_liquidado": 3744.0,
-                  "vlr_pago": 3744.0
-                },
-                {
-                  "mes": 6,
-                  "vlr_empenhado": 2920.3,
-                  "vlr_liquidado": 2920.3,
-                  "vlr_pago": 2920.3
-                },
-                {
-                  "mes": 9,
-                  "vlr_empenhado": 5148.0,
-                  "vlr_liquidado": 5148.0,
-                  "vlr_pago": 5148.0
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 5559.84,
-                  "vlr_liquidado": 5559.84,
-                  "vlr_pago": 0.0
-                }
-              ],
-              "vlr_empenhado": 17372.14,
-              "vlr_liquidado": 17372.14,
-              "vlr_pago": 11812.3
             },
             {
               "nome": "ATAME - ASSESSORIA, CONSULTORIA, PLANEJAMENTO, CURSOS E POS GRADUACAO LTDA",
@@ -10434,40 +10434,6 @@
               "vlr_pago": 1050.0
             },
             {
-              "nome": "VERDECHAMAS",
-              "meses": [
-                {
-                  "mes": 11,
-                  "vlr_empenhado": 895.0,
-                  "vlr_liquidado": 895.0,
-                  "vlr_pago": 0.0
-                },
-                {
-                  "mes": 12,
-                  "vlr_empenhado": 0.0,
-                  "vlr_liquidado": 0.0,
-                  "vlr_pago": 895.0
-                }
-              ],
-              "vlr_empenhado": 895.0,
-              "vlr_liquidado": 895.0,
-              "vlr_pago": 895.0
-            },
-            {
-              "nome": "FLORICULTURA MAGIA DAS FLORES LTDA",
-              "meses": [
-                {
-                  "mes": 8,
-                  "vlr_empenhado": 890.0,
-                  "vlr_liquidado": 890.0,
-                  "vlr_pago": 890.0
-                }
-              ],
-              "vlr_empenhado": 890.0,
-              "vlr_liquidado": 890.0,
-              "vlr_pago": 890.0
-            },
-            {
               "nome": "CAIXA ECONOMICA FEDERAL",
               "meses": [
                 {
@@ -10535,11 +10501,51 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 73.0,
                   "vlr_pago": 73.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 73.0,
+                  "vlr_pago": 73.0
                 }
               ],
               "vlr_empenhado": 1800.0,
-              "vlr_liquidado": 830.0,
-              "vlr_pago": 830.0
+              "vlr_liquidado": 903.0,
+              "vlr_pago": 903.0
+            },
+            {
+              "nome": "VERDECHAMAS",
+              "meses": [
+                {
+                  "mes": 11,
+                  "vlr_empenhado": 895.0,
+                  "vlr_liquidado": 895.0,
+                  "vlr_pago": 0.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": 0.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 895.0
+                }
+              ],
+              "vlr_empenhado": 895.0,
+              "vlr_liquidado": 895.0,
+              "vlr_pago": 895.0
+            },
+            {
+              "nome": "FLORICULTURA MAGIA DAS FLORES LTDA",
+              "meses": [
+                {
+                  "mes": 8,
+                  "vlr_empenhado": 890.0,
+                  "vlr_liquidado": 890.0,
+                  "vlr_pago": 890.0
+                }
+              ],
+              "vlr_empenhado": 890.0,
+              "vlr_liquidado": 890.0,
+              "vlr_pago": 890.0
             },
             {
               "nome": "CAMARA DE DIRIGENTES LOJISTAS DE CAMPO VERDE",
@@ -10675,8 +10681,8 @@
             }
           ],
           "vlr_empenhado": 762659.06,
-          "vlr_liquidado": 663104.9,
-          "vlr_pago": 657545.06
+          "vlr_liquidado": 663177.9,
+          "vlr_pago": 663177.9
         },
         {
           "codigo": "3390460000",
