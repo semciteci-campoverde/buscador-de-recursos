@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-28T02:31:36.741878+00:00",
+  "consultado_em": "2026-12-28T23:06:14.005300+00:00",
   "municipio": "Campo Verde - MT",
   "ibge": "5102678",
   "cobertura": "Propostas identificadas pelo código IBGE do proponente ou recebedor nos módulos federais. Proposta, valor previsto ou cadastro não comprovam celebração ou pagamento. Não abrange todas as fontes ou repasses.",
@@ -2383,17 +2383,6 @@
       "total": 11,
       "registros": [
         {
-          "id_proposta": 85005,
-          "id_programa": 167,
-          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
-          "nm_unidade_gestora": null,
-          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
-          "situacao_proposta": "Aprovada",
-          "nr_vlr_total": null,
-          "dt_proposta": "2026-06-18",
-          "ano_proposta": 2026
-        },
-        {
           "id_proposta": 51344,
           "id_programa": 122,
           "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
@@ -2446,6 +2435,17 @@
           "situacao_proposta": "Aprovada",
           "nr_vlr_total": null,
           "dt_proposta": "2026-06-24",
+          "ano_proposta": 2026
+        },
+        {
+          "id_proposta": 85005,
+          "id_programa": 167,
+          "nm_ente_recebedor": "FUNDO MUNICIPAL DE SAUDE DE CAMPO VERDE",
+          "nm_unidade_gestora": null,
+          "ds_objeto": "INCREMENTO DA MÉDIA E ALTA COMPLEXIDADE (MAC)",
+          "situacao_proposta": "Aprovada",
+          "nr_vlr_total": null,
+          "dt_proposta": "2026-06-18",
           "ano_proposta": 2026
         },
         {
