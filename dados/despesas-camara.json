@@ -1,5 +1,5 @@
 {
-  "consultado_em": "2026-12-28T19:21:41.400883-04:00",
+  "consultado_em": "2026-12-29T16:46:38.369170-04:00",
   "fonte": "Câmara Municipal de Campo Verde – API dados abertos despesas_v1",
   "fonte_url": "https://www.gp.srv.br/transparencia_campoverde/servlet/api_dados_abertos?2",
   "escopo": "Despesas orçamentárias por natureza; não inclui necessariamente todas as saídas financeiras ou despesas extraorçamentárias.",
@@ -7608,7 +7608,7 @@
       "ano": 2026,
       "meses_conferidos": 12,
       "totais": {
-        "vlr_empenhado": 10708727.25,
+        "vlr_empenhado": 10047765.2,
         "vlr_liquidado": 10047765.2,
         "vlr_pago": 10047765.2
       },
@@ -8432,12 +8432,12 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 0.0,
+                  "vlr_empenhado": -80.08,
                   "vlr_liquidado": 838.12,
                   "vlr_pago": 838.12
                 }
               ],
-              "vlr_empenhado": 15183.4,
+              "vlr_empenhado": 15103.32,
               "vlr_liquidado": 15103.32,
               "vlr_pago": 15103.32
             },
@@ -8714,12 +8714,12 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 220.77,
+                  "vlr_empenhado": -1761.7,
                   "vlr_liquidado": 220.77,
                   "vlr_pago": 220.77
                 }
               ],
-              "vlr_empenhado": 4587.67,
+              "vlr_empenhado": 2605.2,
               "vlr_liquidado": 2605.2,
               "vlr_pago": 2605.2
             },
@@ -8894,7 +8894,7 @@
               "vlr_pago": 124.0
             }
           ],
-          "vlr_empenhado": 63643.82,
+          "vlr_empenhado": 61581.27,
           "vlr_liquidado": 61581.27,
           "vlr_pago": 61581.27
         },
@@ -8940,14 +8940,20 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 22526.54,
                   "vlr_pago": 22526.54
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": -35476.23,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 111822.11,
+              "vlr_empenhado": 76345.88,
               "vlr_liquidado": 76345.88,
               "vlr_pago": 76345.88
             }
           ],
-          "vlr_empenhado": 111822.11,
+          "vlr_empenhado": 76345.88,
           "vlr_liquidado": 76345.88,
           "vlr_pago": 76345.88
         },
@@ -9020,12 +9026,12 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": -5964.09,
+                  "vlr_empenhado": -55220.01,
                   "vlr_liquidado": 12313.98,
                   "vlr_pago": 12313.98
                 }
               ],
-              "vlr_empenhado": 195480.48,
+              "vlr_empenhado": 146224.56,
               "vlr_liquidado": 146224.56,
               "vlr_pago": 146224.56
             },
@@ -9200,12 +9206,12 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 0.0,
+                  "vlr_empenhado": -6195.1,
                   "vlr_liquidado": 3971.64,
                   "vlr_pago": 3971.64
                 }
               ],
-              "vlr_empenhado": 48000.0,
+              "vlr_empenhado": 41804.9,
               "vlr_liquidado": 41804.9,
               "vlr_pago": 41804.9
             },
@@ -9460,12 +9466,12 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 0.0,
+                  "vlr_empenhado": -770.16,
                   "vlr_liquidado": 1703.66,
                   "vlr_pago": 1703.66
                 }
               ],
-              "vlr_empenhado": 18000.0,
+              "vlr_empenhado": 17229.84,
               "vlr_liquidado": 17229.84,
               "vlr_pago": 17229.84
             },
@@ -9578,12 +9584,12 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 0.0,
+                  "vlr_empenhado": -11292.3,
                   "vlr_liquidado": 1254.7,
                   "vlr_pago": 1254.7
                 }
               ],
-              "vlr_empenhado": 24656.4,
+              "vlr_empenhado": 13364.1,
               "vlr_liquidado": 13364.1,
               "vlr_pago": 13364.1
             },
@@ -9736,12 +9742,12 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 0.0,
+                  "vlr_empenhado": -3682.0,
                   "vlr_liquidado": 920.5,
                   "vlr_pago": 920.5
                 }
               ],
-              "vlr_empenhado": 14612.48,
+              "vlr_empenhado": 10930.48,
               "vlr_liquidado": 10930.48,
               "vlr_pago": 10930.48
             },
@@ -9774,12 +9780,12 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 0.0,
+                  "vlr_empenhado": -5520.83,
                   "vlr_liquidado": 2366.07,
                   "vlr_pago": 2366.07
                 }
               ],
-              "vlr_empenhado": 16242.26,
+              "vlr_empenhado": 10721.43,
               "vlr_liquidado": 10721.43,
               "vlr_pago": 10721.43
             },
@@ -10088,12 +10094,12 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 0.0,
+                  "vlr_empenhado": -3740.0,
                   "vlr_liquidado": 340.0,
                   "vlr_pago": 340.0
                 }
               ],
-              "vlr_empenhado": 8180.0,
+              "vlr_empenhado": 4440.0,
               "vlr_liquidado": 4440.0,
               "vlr_pago": 4440.0
             },
@@ -10162,12 +10168,12 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 0.0,
+                  "vlr_empenhado": -1691.31,
                   "vlr_liquidado": 263.73,
                   "vlr_pago": 263.73
                 }
               ],
-              "vlr_empenhado": 6000.0,
+              "vlr_empenhado": 4308.69,
               "vlr_liquidado": 4308.69,
               "vlr_pago": 4308.69
             },
@@ -10256,12 +10262,12 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 0.0,
+                  "vlr_empenhado": -6332.14,
                   "vlr_liquidado": 208.26,
                   "vlr_pago": 208.26
                 }
               ],
-              "vlr_empenhado": 9000.0,
+              "vlr_empenhado": 2667.86,
               "vlr_liquidado": 2667.86,
               "vlr_pago": 2667.86
             },
@@ -10297,9 +10303,15 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 360.0,
                   "vlr_pago": 360.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": -6000.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 8520.0,
+              "vlr_empenhado": 2520.0,
               "vlr_liquidado": 2520.0,
               "vlr_pago": 2520.0
             },
@@ -10393,9 +10405,15 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 225.0,
                   "vlr_pago": 225.0
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": -4030.0,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 5800.0,
+              "vlr_empenhado": 1770.0,
               "vlr_liquidado": 1770.0,
               "vlr_pago": 1770.0
             },
@@ -10413,9 +10431,15 @@
                   "vlr_empenhado": 0.0,
                   "vlr_liquidado": 1155.6,
                   "vlr_pago": 1155.6
+                },
+                {
+                  "mes": 12,
+                  "vlr_empenhado": -74.4,
+                  "vlr_liquidado": 0.0,
+                  "vlr_pago": 0.0
                 }
               ],
-              "vlr_empenhado": 1230.0,
+              "vlr_empenhado": 1155.6,
               "vlr_liquidado": 1155.6,
               "vlr_pago": 1155.6
             },
@@ -10504,12 +10528,12 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 0.0,
+                  "vlr_empenhado": -897.0,
                   "vlr_liquidado": 73.0,
                   "vlr_pago": 73.0
                 }
               ],
-              "vlr_empenhado": 1800.0,
+              "vlr_empenhado": 903.0,
               "vlr_liquidado": 903.0,
               "vlr_pago": 903.0
             },
@@ -10680,7 +10704,7 @@
               "vlr_pago": 108.39
             }
           ],
-          "vlr_empenhado": 762659.06,
+          "vlr_empenhado": 663177.9,
           "vlr_liquidado": 663177.9,
           "vlr_pago": 663177.9
         },
@@ -10895,17 +10919,17 @@
                 },
                 {
                   "mes": 12,
-                  "vlr_empenhado": 0.0,
+                  "vlr_empenhado": -523942.11,
                   "vlr_liquidado": 223256.25,
                   "vlr_pago": 223256.25
                 }
               ],
-              "vlr_empenhado": 1309900.0,
+              "vlr_empenhado": 785957.89,
               "vlr_liquidado": 785957.89,
               "vlr_pago": 785957.89
             }
           ],
-          "vlr_empenhado": 1309900.0,
+          "vlr_empenhado": 785957.89,
           "vlr_liquidado": 785957.89,
           "vlr_pago": 785957.89
         },
